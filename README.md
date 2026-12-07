@@ -35,7 +35,7 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **PWA:** Ana ekrana kurulur, kendi penceresinde açılır, internetsiz de çalışır.
 - **Varsayılan dil İngilizce:** Kayıtlı bir tercih yoksa uygulama İngilizce açılır; dil Ayarlar → Görünüm → Dil'den değiştirilir.
 - **Yüz taraması (Profil → "Cildini tara"):** Ön kamera, oval yüz kılavuzu ve tarama ışığıyla fotoğraf çekilir (ya da galeriden seçilir) ve cilt sorunları ile makyaj hakkında yorum için yapay zekaya gönderilir. Canlı cevaplar kapalıysa Ayarlar'a yönlendirir.
-- **Premium altın hüzme:** Premium açıkken satır ve ana düğmelere basınca altından altın bir ışık yükselir, kenarında ince bir parıltı dolaşır.
+- **Premium altın görünüm kapalı:** Altın renkler ve altın hüzme hiçbir durumda gösterilmez (geliştirici ayarlarındaki "Premium override" açılsa bile).
 
 ## Dosyalar
 
