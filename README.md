@@ -41,6 +41,8 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **Kredi kazanma görevleri:** Kısa reklam izle (+6, günde 3 kez; her izlemeden sonra kalan hak gösterilir), serini paylaş (+5), arkadaşını davet et (+10), bugünün görevlerini bitir (+5).
 - **Premium (aylık 6 €):** Sınırsız mesaj. "Premium'a geç" kredi panelinde ve Ayarlar'da; fiyat ekranı açılır. Ödeme henüz bağlı değil.
 - **Seri paylaşım kartı:** Seri sayfasındaki Paylaş düğmesi Adorn logolu, seri günü ve programı yazan bir görsel kart oluşturur.
+- **Profil resmi:** Cilt rengi yerine adın baş harfi görünür; Profil'de fotoğraf eklenebilir, değiştirilebilir, kaldırılabilir.
+- **Apple / Google ile giriş:** Profil'in başında "Apple ile devam et" ve "Google ile devam et" düğmeleri. Çalışması için `index.html` içindeki `window.ADORN_AUTH` satırına Google istemci kimliği ve Apple Services ID yazılmalı.
 
 ## Dosyalar
 

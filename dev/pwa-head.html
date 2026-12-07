@@ -8,6 +8,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Adorn" />
 <script>
+  // Apple / Google ile giriş ayarları. Kimlikler boşken giriş düğmeleri "yakında açılacak" der.
+  // googleClientId: Google Cloud Console > OAuth istemci kimliği (Web), yetkili kaynak: https://betylyildiz-tech.github.io
+  // appleClientId: Apple Developer > Services ID; appleRedirectURI: Apple'a kayıtlı dönüş adresi
+  window.ADORN_AUTH = { googleClientId: '', appleClientId: '', appleRedirectURI: 'https://betylyildiz-tech.github.io/My-app/' };
+</script>
+<script>
 (function () {
   // GitHub Pages statik barındırmadır, /api sunucusu yoktur. Uygulamanın /api isteklerini burada karşıla:
   // Ayarlar'da bir Claude API anahtarı kayıtlıysa sohbeti doğrudan Claude'a gönder (canlı yanıt),

@@ -1,0 +1,126 @@
+/* ===== Altıncı tur: baş harfli profil resmi, profil fotoğrafı, Apple / Google ile giriş ===== */
+
+/* Profil resmi: cilt rengi yerine baş harf ya da fotoğraf */
+.profile-avatar.has-initial {
+  display: inline-grid;
+  place-items: center;
+  background: #efe6d8;
+  color: #3c2a21;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--border);
+  user-select: none;
+}
+.profile-avatar.has-photo {
+  display: block;
+  object-fit: cover;
+  background: #efe6d8;
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--border);
+}
+:root[data-theme="dark"] .profile-avatar.has-initial { background: #3a2f27; color: #f1e6d6; }
+
+/* Hesap kartı */
+.account-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 2px 0 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 0 0 0.5px var(--line, var(--border));
+}
+.account-top { display: flex; align-items: center; gap: 16px; }
+.account-avatar {
+  all: unset;
+  position: relative;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.account-avatar:active { transform: scale(0.95); }
+.account-avatar:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.account-avatar .profile-avatar.is-empty { background: #f5efe6; }
+.account-avatar-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #3c2a21;
+  color: #fbf6ec;
+  box-shadow: 0 0 0 2px var(--card);
+}
+.account-avatar-badge svg { width: 16px; height: 16px; }
+.account-id { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.account-id strong { font-size: 18px; font-weight: 600; color: var(--foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-id small { font-size: 13px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-photo-actions { display: flex; gap: 14px; margin-top: 4px; }
+.account-photo-actions button {
+  all: unset;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.account-photo-actions button + button { color: var(--muted-foreground); }
+
+.account-auth { display: flex; flex-direction: column; gap: 8px; }
+.account-auth p { margin: 0 0 2px; font-size: 14px; color: var(--muted-foreground); }
+.auth-btn {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.5, 1), opacity 0.2s ease;
+}
+.auth-btn:active { transform: scale(0.98); }
+.auth-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.auth-btn:disabled { opacity: 0.55; cursor: default; }
+.auth-btn[aria-busy="true"] { opacity: 1; }
+.auth-btn[aria-busy="true"] .auth-logo { animation: adorn-fade 0.7s ease infinite alternate; }
+.auth-apple { background: #111; color: #fff; }
+.auth-google { background: #fff; color: #1f1f1f; box-shadow: inset 0 0 0 1px #d9d2c7; }
+:root[data-theme="dark"] .auth-apple { background: #fff; color: #111; }
+.auth-logo { display: inline-grid; place-items: center; width: 18px; height: 18px; }
+.auth-logo svg { width: 100%; height: 100%; }
+.auth-apple .auth-logo { margin-top: -3px; }
+
+.account-signout {
+  all: unset;
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.account-msg {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f5efe6;
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.45;
+}
+:root[data-theme="dark"] .account-msg { background: #2e2620; }
