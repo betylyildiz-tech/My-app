@@ -496,8 +496,3 @@ EXTRA_JS = r'''  function __GlowCard({ glow: e, onOpen: t }) {
   }
 '''
 p("extra-comps", """  function __FaceScan(""", EXTRA_JS + """  function __FaceScan(""")
-
-# ---------------------------------------------------------------- Premium altın görünümü kapalı
-# İstek üzerine altın renk hiçbir durumda görünmez (geliştirici ayarı açılsa bile).
-p("no-gold", """          (document.documentElement.dataset.gold = String(i.isPremium)),""",
-  """          (document.documentElement.dataset.gold = `false`),""")
