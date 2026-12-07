@@ -127,7 +127,7 @@ CREDITS_JS = r'''  var __adornPremium = !1,
     __adornShift = !1,
     __crL = new Set(),
     __crS = null,
-    __CR_DAILY = 24,
+    __CR_DAILY = 12,
     __IcShare = V(`share`, [
       [`path`, { d: `M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8`, key: `s1` }],
       [`polyline`, { points: `16 6 12 2 8 6`, key: `s2` }],
@@ -487,7 +487,7 @@ CREDITS_JS = r'''  var __adornPremium = !1,
                 (0, R.jsx)(`p`, {
                   className: `credits-note`,
                   children: I(
-                    `A short message uses 3 credits and a longer one up to 5. You get 24 free credits every day.`,
+                    `A short message uses 3 credits and a longer one up to 5. You get 12 free credits every day.`,
                   ),
                 }),
                 !p &&

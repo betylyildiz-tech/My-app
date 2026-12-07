@@ -37,7 +37,7 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **Yüz taraması (Profil → "Cildini tara"):** Ön kamera, oval yüz kılavuzu ve tarama ışığıyla fotoğraf çekilir (ya da galeriden seçilir) ve cilt sorunları ile makyaj hakkında yorum için yapay zekaya gönderilir. Canlı cevaplar kapalıysa Ayarlar'a yönlendirir.
 - **Premium altın hüzme:** Premium açıkken satır ve ana düğmelere basınca altından altın bir ışık yükselir, kenarında ince bir parıltı dolaşır.
 - **Enter ile gönderme:** Klavyedeki satır atlama tuşu mesajı gönderir (bilgisayarda Shift+Enter yeni satır açar).
-- **Krediler:** Kısa mesaj 3, uzun mesaj 5 kredi; fotoğraf analizi 5 kredi. Her gün 24 ücretsiz kredi. Krediler üst çubukta küçük "a" harfli altın para olarak görünür; bitince kredi paneli açılır.
+- **Krediler:** Kısa mesaj 3, uzun mesaj 5 kredi; fotoğraf analizi 5 kredi. Her gün 12 ücretsiz kredi. Krediler üst çubukta küçük "a" harfli altın para olarak görünür; bitince kredi paneli açılır.
 - **Kredi kazanma görevleri:** Kısa reklam izle (+6, günde 3 kez), serini paylaş (+5), arkadaşını davet et (+10), bugünün görevlerini bitir (+5).
 - **Premium (aylık 6 €):** Sınırsız mesaj. "Premium'a geç" kredi panelinde ve Ayarlar'da; fiyat ekranı açılır. Ödeme henüz bağlı değil.
 - **Seri paylaşım kartı:** Seri sayfasındaki Paylaş düğmesi Adorn logolu, seri günü ve programı yazan bir görsel kart oluşturur.
