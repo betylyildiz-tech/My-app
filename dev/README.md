@@ -14,7 +14,7 @@ open("app.js", "w", encoding="utf-8").write(s[a:e])
 PY
 tools/node_modules/.bin/prettier --parser babel app.js > app.pretty.js
 python3 patches.py app.pretty.js app.patched.js
-python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css pwa-head.html ../index.html
+python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css pwa-head.html ../index.html
 ```
 
 Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `CACHE` sürümünü bir artırın.
@@ -26,6 +26,8 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `patches3.py`: Üçüncü tur: varsayılan İngilizce, profilde yüz taraması (`patches.py` tarafından çalıştırılır).
 - `patches4.py`: Dördüncü tur: logo ile yeni sohbet, menüde seri, çoklu bütçe, tanıtım turu, kullanım politikaları, medikal uyarı, alev parıltıları (`patches.py` tarafından çalıştırılır).
 - `round4.css`: Dördüncü turun stilleri.
+- `patches5.py`: Beşinci tur: Enter ile gönderme, mesaj kredileri (altın para), kredi kazanma görevleri, Premium (aylık 6 €), seri paylaşım kartı (`patches.py` tarafından çalıştırılır).
+- `round5.css`: Beşinci turun stilleri.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.
 - `pwa-head.html`: `<head>` içine eklenen manifest, ikon ve servis çalışanı satırları. Ayrıca GitHub Pages'te `/api` sunucusu olmadığı için bu istekleri ağa göndermeden "kullanılamıyor" olarak yanıtlayan küçük kod.
