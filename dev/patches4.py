@@ -126,6 +126,20 @@ p("tray-no-streak", """                      items: [
                         (0, R.jsxs)(q, {""")
 
 # ---------------------------------------------------------------- Menü: kısa katalog üstte, seri altta
+# Katalog sabit bir çark gibi döner: yana kaydırma ve kayan "sohbet başlat" düğmesi yok; dokununca sohbet açılır.
+p("esc-nodrag", """          className: `esc-row ${u ? `is-dragging` : ``} ${p > 0.15 ? `is-revealed` : ``}`,
+          ...d,
+          style: { transform: `translateX(${c * 0.12}px)` },
+          onKeyDown: (e) => {
+            e.key === `ArrowLeft` && (e.preventDefault(), l(-150)),
+              e.key === `ArrowRight` && (e.preventDefault(), l(0));
+          },""", """          className: `esc-row`,""")
+p("esc-notalk", """        (0, R.jsx)(`button`, {
+          type: `button`,
+          className: `esc-talk ${u ? `is-dragging` : ``}`,""", """        !1 &&
+        (0, R.jsx)(`button`, {
+          type: `button`,
+          className: `esc-talk ${u ? `is-dragging` : ``}`,""")
 p("esc-peek", """                (0, R.jsx)(`strong`, { children: s }),
                 (0, R.jsx)(`p`, {
                   children: o ? a(`esc.trendingCard`) : a(`desc.${e}`) || Yc[e],
@@ -299,66 +313,33 @@ p("flame-sparks", """                  (0, R.jsx)(`ellipse`, {
 
 # ---------------------------------------------------------------- Yeni bileşenler
 EXTRA_JS = r'''  function __GlowCard({ glow: e, onOpen: t }) {
-    if (!e)
-      return (0, R.jsxs)(`button`, {
-        type: `button`,
-        className: `esc-glow is-empty`,
-        onClick: t,
-        children: [
-          (0, R.jsx)(`span`, {
-            className: `esc-glow-ring`,
-            children: (0, R.jsx)(__FlameRing, { progress: 0, today: 0, streak: 0 }),
-          }),
-          (0, R.jsxs)(`span`, {
-            className: `esc-glow-text`,
-            children: [
-              (0, R.jsx)(`strong`, { children: I(`Start a glow-up`) }),
-              (0, R.jsx)(`small`, {
-                children: I(`30-day programs for clearer, calmer, glowing skin and stronger hair.`),
-              }),
-            ],
-          }),
-          (0, R.jsx)(mo, { className: `esc-glow-chevron`, "aria-hidden": `true` }),
-        ],
-      });
-    let n = ru(),
-      r = e.done?.[n] ?? [],
-      i = ou(e.goal, uu(e), e.course),
-      a = i.filter((e) => r.includes(e.id)).length,
-      o = fu(e);
+    let n = e ? fu(e) : 0;
     return (0, R.jsxs)(`button`, {
       type: `button`,
-      className: `esc-glow`,
+      className: `esc-glow ${e ? `` : `is-empty`}`,
       onClick: t,
       children: [
-        (0, R.jsx)(`span`, {
-          className: `esc-glow-ring`,
-          children: (0, R.jsx)(__FlameRing, {
-            progress: lu(e),
-            today: i.length ? a / i.length : 0,
-            streak: o,
+        e &&
+          (0, R.jsx)(`span`, {
+            className: `esc-glow-count`,
+            children: n,
           }),
-        }),
         (0, R.jsxs)(`span`, {
           className: `esc-glow-text`,
-          children: [
-            (0, R.jsx)(`small`, {
-              className: `esc-glow-kicker`,
-              children: I($l[e.goal]?.name ?? `Start a glow-up`),
-            }),
-            (0, R.jsx)(`strong`, {
-              children:
-                o > 0
-                  ? he(o, `{n}-day streak`, `{n}-day streak`)
-                  : I(`Day {n} of 30`, { n: uu(e) }),
-            }),
-            (0, R.jsx)(`small`, {
-              children: [
-                o > 0 ? I(`Day {n} of 30`, { n: uu(e) }) + ` · ` : ``,
-                I(`{0} of {1} done today`, { 0: a, 1: i.length }),
-              ].join(``),
-            }),
-          ],
+          children: e
+            ? [(0, R.jsx)(`strong`, { children: I(`day streak`) }, `a`)]
+            : [
+                (0, R.jsx)(`strong`, { children: I(`Start a glow-up`) }, `a`),
+                (0, R.jsx)(
+                  `small`,
+                  {
+                    children: I(
+                      `30-day programs for clearer, calmer, glowing skin and stronger hair.`,
+                    ),
+                  },
+                  `b`,
+                ),
+              ],
         }),
         (0, R.jsx)(mo, { className: `esc-glow-chevron`, "aria-hidden": `true` }),
       ],

@@ -22,8 +22,8 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **Görünüm:** Yazma çubuğu tam yuvarlak ve yarı saydam. Satırlar, düğmeler ve sohbet balonları yumuşak, esnek animasyonlarla tepki verir. Sohbet ve seride dokunuşlara kısa bir titreşim eşlik eder. Palet beyaz, bej, siyah ve kahvedir; turuncu tonlar kaldırıldı.
 - **Üst düğmeler:** Geçmiş ve + (ürün ekle) düğmeleri kapalı tepside durur; ok işaretine dokununca ya da kaydırınca belirir.
 - **Logo:** Sol üstteki adorn yazısına dokununca her zaman yeni, konusuz bir sohbet (Good morning sayfası) açılır. Bir konu seçildiğinde konunun adı logonun yanında ince yazıyla görünür.
-- **Menü:** Konu kataloğu ekranın üst yarısında durur; üstteki ve alttaki seçenekler yarı saydam görünür.
-- **Onboarding:** Seçilen seçenekte çerçeve yoktur; seçenek hafifçe yukarı kalkar ve altı gölgelenir.
+- **Menü:** Konu kataloğu ekranın üst yarısında, düz bir çark gibi aşağı yukarı döner; satırlar yana kaymaz. Üstteki ve alttaki seçenekler yarı saydam görünür. Altındaki seri kartı yalnızca gün sayısını gösterir.
+- **Onboarding:** Seçilen seçenekte çerçeve yoktur; seçenek açık bej olur, hafifçe yukarı kalkar ve altı gölgelenir.
 - **Profil:** Bütçede birden fazla seçenek seçilebilir.
 - **Çanta bildirimi:** "Çantana eklendi" bildirimine dokununca çanta açılır.
 - **Tanıtım turu:** İlk açılışta dört adımlık kısa bir tur gösterilir; "Atla" ile geçilebilir.

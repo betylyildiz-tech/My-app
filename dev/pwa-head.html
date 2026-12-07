@@ -148,7 +148,7 @@
   }, true);
 
   // Premium: dokunulan düğmenin altından altın ışık hüzmesi
-  var BEAM = '.home-row, .glow-goal, .routine-list-item, .button-metal, .onboarding-option, .escalator-profile, .face-scan-entry, .charge-task';
+  var BEAM = '.home-row, .glow-goal, .routine-list-item, .button-metal, .escalator-profile, .face-scan-entry, .charge-task';
   document.addEventListener('pointerdown', function (e) {
     if (document.documentElement.dataset.gold !== 'true' || !e.target.closest) return;
     var el = e.target.closest(BEAM);
