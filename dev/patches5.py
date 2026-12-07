@@ -190,7 +190,7 @@ CREDITS_JS = r'''  var __adornPremium = !1,
       className: `adorn-coin`,
       "aria-hidden": `true`,
       style: { "--coin": `${e}px` },
-      children: `a`,
+      children: (0, R.jsx)(`span`, { className: `adorn-coin-a`, children: `a` }),
     });
   }
   function __CoinChip({ onOpen: e }) {
@@ -219,7 +219,7 @@ CREDITS_JS = r'''  var __adornPremium = !1,
           : I(`{n} credits`, { n: t.bal }),
         onClick: e,
         children: [
-          (0, R.jsx)(__Coin, { size: 18 }),
+          (0, R.jsx)(__Coin, { size: 21 }),
           (0, R.jsx)(`span`, {
             className: `coin-chip-n`,
             children: __adornPremium ? `∞` : t.bal,

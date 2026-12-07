@@ -3,26 +3,52 @@
 /* Menüdeki seri rakamı: daha yumuşak */
 :root:root:root .esc-glow-count { color: var(--ink-2, var(--muted-foreground)); font-weight: 300; opacity: 0.85; }
 
-/* Altın madeni para, üzerinde küçük "a" */
+/* Altın madeni para: kalın kenar, çukur yüz, kabartma "a" */
 .adorn-coin {
   --coin: 18px;
+  position: relative;
   width: var(--coin);
   height: var(--coin);
   flex: 0 0 auto;
   display: inline-grid;
   place-items: center;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #fff4cf 0, #f2d273 30%, #d4a63b 66%, #a97b22 100%);
-  box-shadow: inset 0 0 0 calc(var(--coin) * 0.07) rgba(255, 238, 186, 0.75), inset 0 calc(var(--coin) * -0.05) calc(var(--coin) * 0.1) rgba(110, 72, 10, 0.45), 0 1px 2px rgba(110, 72, 10, 0.3);
-  color: #7a5312;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: calc(var(--coin) * 0.6);
-  line-height: 1;
-  padding-bottom: calc(var(--coin) * 0.1);
   box-sizing: border-box;
-  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6);
+  /* Kenar: açık şampanya altını, sol üstte ışık */
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 250, 226, 0.95) 0, rgba(255, 250, 226, 0) 42%),
+    linear-gradient(150deg, #f6e6b4 0%, #e3c681 38%, #c9a660 72%, #b08f4e 100%);
+  box-shadow:
+    0 calc(var(--coin) * 0.05) 0 #a8884a,
+    0 calc(var(--coin) * 0.09) calc(var(--coin) * 0.16) rgba(90, 64, 20, 0.28),
+    inset 0 0 0 calc(var(--coin) * 0.02) rgba(255, 246, 214, 0.9);
   user-select: none;
+}
+/* Yüz: kenarın içinde hafif çukur */
+.adorn-coin::before {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 30%, #f8ebc2 0, #ead08e 45%, #d6b66f 100%);
+  box-shadow:
+    inset 0 calc(var(--coin) * 0.035) calc(var(--coin) * 0.05) rgba(120, 88, 32, 0.45),
+    inset 0 calc(var(--coin) * -0.03) calc(var(--coin) * 0.04) rgba(255, 248, 220, 0.85),
+    0 0 0 calc(var(--coin) * 0.018) rgba(176, 140, 72, 0.55);
+}
+/* Kabartma harf */
+.adorn-coin-a {
+  position: relative;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: calc(var(--coin) * 0.56);
+  line-height: 1;
+  margin-top: calc(var(--coin) * -0.07);
+  color: #dcbc74;
+  text-shadow:
+    calc(var(--coin) * -0.008) calc(var(--coin) * -0.012) calc(var(--coin) * 0.006) rgba(255, 249, 226, 0.95),
+    calc(var(--coin) * 0.012) calc(var(--coin) * 0.018) calc(var(--coin) * 0.014) rgba(122, 90, 34, 0.55);
 }
 
 /* Üst çubuktaki kredi göstergesi */
@@ -97,7 +123,7 @@
 .credits-head { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
 .credits-balance { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 0 10px; }
 .credits-balance strong { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--foreground); }
-.credits-balance span:last-child { font-size: 14px; color: var(--muted-foreground); }
+.credits-balance > span:last-child { font-size: 14px; color: var(--muted-foreground); }
 .credits-need {
   margin: 4px 0 10px;
   padding: 10px 14px;
