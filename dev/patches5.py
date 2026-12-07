@@ -393,7 +393,7 @@ CREDITS_JS = r'''  var __adornPremium = !1,
         {
           id: `ad`,
           title: I(`Watch a short ad`),
-          sub: I(`Up to 3 times a day`),
+          sub: f.ad ? (f.ad >= 3 ? I(`Come back tomorrow`) : I(`{n} left today`, { n: 3 - f.ad })) : I(`Up to 3 times a day`),
           amt: 6,
           cap: 3,
           ok: !0,
