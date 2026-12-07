@@ -14,19 +14,27 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **Akıcı sorular:** Onay butonu yok; seçeneğe dokununca bir sonraki soruya geçilir. Seçilen hafifçe büyür, diğerleri solar. Seçenekler yuvarlak hap biçimindedir.
 - **Tek seferlik karşılama:** "Hoş geldin! Ben Adorn, kişisel asistanınım. Birbirimizi tanıyalım mı?" Ardından Profil açılır. "Güzellik profili" başlığı "Profil" oldu.
 - **Ana sayfa:** "Odaklı sohbet" başlığı ve özet çipleri kaldırıldı. Konu seçilince yalnızca "Adorn sohbeti bu konuya odaklı tutacaktır." yazar.
-- **Seri:** Pencere yerine tüm ekranı kaplayan kendi sayfasında açılır.
+- **Seri:** Menüde (iki çizgi simgesi) kataloğun altında, profilin üstünde bir kart olarak durur; dokununca tüm ekranı kaplayan kendi sayfasında açılır.
   - **Programlar:** Genel bir şablon yerine belirli hedefler: Sivilcesiz cilt, Cam cilt, Hassas cilde huzur, Güçlü saçlar (makyaj yolunda ayrıca Makyaj glow-up'ı). Her biri 30 günlük, günde üç görevli.
-  - **Alev halkası:** Ortada alev biçiminde bir gösterge var. Günün görevleri tamamlandıkça alev alttan yukarı kahve tonlarında dolar. Çevresindeki halka 30 günlük ilerlemeyi gösterir.
+  - **Alev halkası:** Ortada alev biçiminde bir gösterge var. Günün görevleri tamamlandıkça alev alttan yukarı kahve tonlarında dolar; dolarken kısa bir titreme ve çevresinde yumuşak parıltılar olur. Çevresindeki açık tonlu halka 30 günlük ilerlemeyi gösterir.
   - **Görevler:** Dokununca kutu şarj gibi dolar, tok bir titreşim gelir. Parmak ekrandan kalkınca görev kaybolur.
-- **Gerçek yapay zeka (Claude):** Ayarlar → Rehberlik → "Claude bağlantısı" alanına bir Anthropic API anahtarı girilince sohbet ve fotoğraf yorumu Claude'dan canlı gelir (model: Claude Opus 5.5). Anahtar yalnızca o cihazda saklanır ve doğrudan Anthropic'e gönderilir. Anahtar yoksa uygulama yerleşik örnek yanıtlarla çalışır.
+- **Gerçek yapay zeka:** Ayarlar → Rehberlik → "Canlı cevaplar" alanına bir Anthropic API anahtarı girilince sohbet ve fotoğraf yorumu Claude'dan canlı gelir (model: Claude Opus 5.5). Anahtar yalnızca o cihazda saklanır ve doğrudan Anthropic'e gönderilir. Anahtar yoksa uygulama yerleşik örnek yanıtlarla çalışır.
 - **Görünüm:** Yazma çubuğu tam yuvarlak ve yarı saydam. Satırlar, düğmeler ve sohbet balonları yumuşak, esnek animasyonlarla tepki verir. Sohbet ve seride dokunuşlara kısa bir titreşim eşlik eder. Palet beyaz, bej, siyah ve kahvedir; turuncu tonlar kaldırıldı.
-- **Üst düğmeler:** Seri, geçmiş ve + düğmeleri kapalı tepside durur; ok işaretine dokununca ya da kaydırınca belirir.
+- **Üst düğmeler:** Geçmiş ve + (ürün ekle) düğmeleri kapalı tepside durur; ok işaretine dokununca ya da kaydırınca belirir.
+- **Logo:** Sol üstteki adorn yazısına dokununca her zaman yeni, konusuz bir sohbet (Good morning sayfası) açılır. Bir konu seçildiğinde konunun adı logonun yanında ince yazıyla görünür.
+- **Menü:** Konu kataloğu ekranın üst yarısında durur; üstteki ve alttaki seçenekler yarı saydam görünür.
+- **Onboarding:** Seçilen seçenekte çerçeve yoktur; seçenek hafifçe yukarı kalkar ve altı gölgelenir.
+- **Profil:** Bütçede birden fazla seçenek seçilebilir.
+- **Çanta bildirimi:** "Çantana eklendi" bildirimine dokununca çanta açılır.
+- **Tanıtım turu:** İlk açılışta dört adımlık kısa bir tur gösterilir; "Atla" ile geçilebilir.
+- **Medikal uyarı:** Yazma çubuğunun altında kısa "Tıbbi tavsiye değildir" yazar; dokununca açıklaması açılır.
+- **Kullanım politikaları:** Ayarlar'da yapay zekanın nasıl çalıştığı, tıbbi tavsiye olmadığı ve verilerin nasıl tutulduğu anlatılır. Uygulama içinde "Claude" ibaresi geçmez; yalnızca politika metni, mesajların gönderildiği sağlayıcı olarak Anthropic'i belirtir.
 - **Hayır yolu profilinde** göz rengi bölümü gösterilmez.
 - **14 dil:** İngilizce, Türkçe, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Rusça, Arapça, Çince, Japonca, Korece, Fince, İsveççe. Çeviriler `l10n/` içinde hazır durur; sunucu veya internet olmadan çalışır. Örnek sohbet yanıtları da çevrilir.
-- **Akıcılık:** Kaydırılan kartlardaki gereksiz bulanıklık efekti kaldırıldı; örnek yanıt beklemesi kısaldı. Telefonda alttan açılan paneller tam genişlikte açılır.
+- **Akıcılık:** Eski mesajlar okunurken üst çubuk ve yazma çubuğu ekranda kalır. Kaydırılan kartlardaki gereksiz bulanıklık efekti kaldırıldı; örnek yanıt beklemesi kısaldı. Telefonda alttan açılan paneller tam genişlikte açılır.
 - **PWA:** Ana ekrana kurulur, kendi penceresinde açılır, internetsiz de çalışır.
 - **Varsayılan dil İngilizce:** Kayıtlı bir tercih yoksa uygulama İngilizce açılır; dil Ayarlar → Görünüm → Dil'den değiştirilir.
-- **Yüz taraması (Profil → "Cildini tara"):** Ön kamera, oval yüz kılavuzu ve tarama ışığıyla fotoğraf çekilir (ya da galeriden seçilir) ve cilt sorunları ile makyaj hakkında yorum için Claude'a gönderilir. Claude bağlı değilse Ayarlar'a yönlendirir.
+- **Yüz taraması (Profil → "Cildini tara"):** Ön kamera, oval yüz kılavuzu ve tarama ışığıyla fotoğraf çekilir (ya da galeriden seçilir) ve cilt sorunları ile makyaj hakkında yorum için yapay zekaya gönderilir. Canlı cevaplar kapalıysa Ayarlar'a yönlendirir.
 - **Premium altın hüzme:** Premium açıkken satır ve ana düğmelere basınca altından altın bir ışık yükselir, kenarında ince bir parıltı dolaşır.
 
 ## Dosyalar
