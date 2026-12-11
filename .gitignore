@@ -4,3 +4,4 @@ dev/app.pretty.js
 dev/app.patched.js
 .DS_Store
 *.log
+dev/app.js
