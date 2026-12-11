@@ -1,0 +1,225 @@
+/* ===== Dokuzuncu tur: derin profil, "Bilmiyorum" testleri, tarama ışık bandı, klavye =====
+   Renkler prototipin kendi değişkenleridir; yeni renk eklenmez. */
+
+/* ---------------------------------------------------------------- Profil: alt etiketler */
+.profile-sub {
+  display: block;
+  margin: 14px 0 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+.profile-section-head + .profile-sub { margin-top: 0; }
+.profile-sub + .chip-row { margin-top: 0 !important; }
+
+/* ---------------------------------------------------------------- Bilmiyorum */
+.unsure { margin-top: 12px; }
+.unsure-btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 4px 10px 4px 4px;
+  margin-left: -4px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.32s var(--spring, ease);
+}
+.unsure-btn:hover { color: var(--foreground); }
+.unsure-btn:active { transform: scale(0.96); }
+.unsure-btn[aria-expanded="true"] { color: var(--foreground); }
+.unsure-q {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tint);
+  background: var(--btn-glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Yumuşak açılma: yükseklik 0fr → 1fr, içerik hafifçe yukarı süzülür */
+.unsure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s var(--spring-soft, ease), opacity 0.3s ease;
+}
+.unsure.is-open .unsure-panel { grid-template-rows: 1fr; opacity: 1; }
+.unsure-inner { overflow: hidden; min-height: 0; }
+.unsure-card {
+  margin-top: 8px;
+  padding: 16px 16px 14px;
+  border-radius: 20px;
+  background: var(--btn-glass);
+  box-shadow: inset 0 0 0 1px var(--line), var(--specular);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: translateY(6px);
+  transition: transform 0.5s var(--spring-soft, ease);
+}
+.unsure.is-open .unsure-card { transform: none; }
+.unsure-msg {
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+  color: var(--foreground);
+}
+.unsure-card small {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.unsure-start { align-self: flex-start; margin-top: 4px; }
+.unsure-step { animation: unsure-in 0.42s var(--spring-soft, ease) both; }
+@keyframes unsure-in {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: none; }
+}
+.unsure-progress { display: flex; gap: 4px; }
+.unsure-progress i {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+  transition: background-color 0.3s ease;
+}
+.unsure-progress i.is-on { background: var(--tint); }
+.unsure-count {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+.unsure-step > strong {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+.unsure-answers { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.unsure-answers.is-pair { flex-direction: row; }
+.unsure-answers.is-pair .unsure-answer { flex: 1; text-align: center; }
+.unsure-answer {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 19px;
+  text-align: left;
+  color: var(--foreground);
+  min-height: 44px;
+  padding: 11px 15px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+  transition: transform 0.32s var(--spring, ease), box-shadow 0.2s ease;
+}
+.unsure-answer:hover { box-shadow: inset 0 0 0 1.5px var(--accent-ink); }
+.unsure-answer:active { transform: scale(0.97); }
+.unsure-result { display: flex; flex-wrap: wrap; gap: 6px; }
+.unsure-result .chip { cursor: default; }
+.unsure-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 4px; }
+.unsure-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink-2);
+  padding: 6px 0;
+  min-height: 32px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.unsure-link:hover { color: var(--foreground); }
+@media (prefers-reduced-motion: reduce) {
+  .unsure-panel, .unsure-card, .unsure-step { transition: none; animation: none; }
+}
+
+/* ---------------------------------------------------------------- Cilt taraması: ışık bandı */
+.face-scan-band {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 380px);
+  padding: 12px 16px;
+  border-radius: 18px;
+  color: #fff;
+  background: rgba(20, 16, 14, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 30px -12px rgba(0, 0, 0, 0.5);
+  animation: fs-band-in 0.6s var(--spring-soft, ease) 0.25s both;
+}
+.face-scan-band p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.004em;
+  color: rgba(255, 255, 255, 0.94);
+  text-wrap: pretty;
+}
+.face-scan-band-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #f6e7cf;
+  background: rgba(255, 244, 225, 0.14);
+}
+.face-scan-band-icon svg { width: 18px; height: 18px; }
+@keyframes fs-band-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------------------------------------------------------- Klavye: çekmece klavyenin üstünde */
+/* Yalnızca "translate" (GPU) değişir; vaul'un sürükleme transform'u ile çakışmaz. */
+:root:root:root .dialog-content.is-drawer {
+  translate: 0 calc(-1 * var(--kb, 0px));
+  transition-property: transform, translate;
+  transition-duration: 0.5s, 0.3s;
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+:root:root:root.kb-open .dialog-content.is-drawer {
+  max-height: calc(var(--vvh, 100dvh) - env(safe-area-inset-top, 0px) - 12px);
+  padding-bottom: 10px;
+}
+/* Klavye açıkken ürün ekleme çubuğu en altta, klavyenin hemen üstünde durur;
+   son eklenenler sohbet gibi çubuğun üstünde görünür. */
+:root:root:root.kb-open .product-adder { display: flex; flex-direction: column; }
+:root:root:root.kb-open .product-adder > .dialog-description { order: 0; }
+:root:root:root.kb-open .product-adder > .adder-hint { order: 1; margin-top: 0; }
+:root:root:root.kb-open .product-adder > .adder-recent { order: 2; }
+:root:root:root.kb-open .product-adder > .form-error { order: 3; }
+:root:root:root.kb-open .product-adder > .adder-field {
+  order: 4;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 12px;
+}
