@@ -43,6 +43,7 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **Seri paylaşım kartı:** Seri sayfasındaki Paylaş düğmesi Adorn logolu, seri günü ve programı yazan bir görsel kart oluşturur.
 - **Profil resmi:** Cilt rengi yerine adın baş harfi görünür; Profil'de fotoğraf eklenebilir, değiştirilebilir, kaldırılabilir.
 - **Apple / Google ile giriş:** Profil'in başında "Apple ile devam et" ve "Google ile devam et" düğmeleri. Çalışması için `index.html` içindeki `window.ADORN_AUTH` satırına Google istemci kimliği ve Apple Services ID yazılmalı.
+- **Kısa cevaplar, "+" ile ayrıntı:** Sohbet cevabı önce yalnızca kısa bir giriş, rakamlar (ürün incelemesinde uygunluk puanı) ve ürünlerin uygunluk yüzdesini gösteren bir çizelgeyle gelir. Neden ve nasıl anlatan orta/uzun açıklama, ritüel adımları, yüz haritası ve ayrıntılı ürün kartları "Cevabın tamamını oku" (+) düğmesine basınca açılır. Canlı cevaplarda Claude kısa girişi ve uzun açıklamayı ayrı yazar; örnek cevaplar da aynı düzende.
 
 ## Dosyalar
 

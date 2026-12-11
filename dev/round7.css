@@ -1,0 +1,159 @@
+/* ===== Yedinci tur: kısa cevap, ürün uygunluk çizelgesi, "+" ile açılan uzun cevap ===== */
+
+/* Ürün çizelgesi: prototipteki .picks listesiyle aynı yüzey, çizgi ve köşe */
+.pick-table {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+  background: var(--surface, var(--card));
+  border: 1px solid var(--line, var(--border));
+  border-radius: 14px;
+  overflow: hidden;
+}
+.pick-table-head,
+.pick-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px 34px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 0 16px;
+}
+.pick-table-head {
+  padding-top: 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line, var(--border));
+  color: var(--ink-2, var(--muted-foreground));
+  font-size: 11.5px;
+}
+.pick-table-head span:last-child { grid-column: 2 / 4; }
+.pick-row {
+  padding-top: 11px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line, var(--border));
+}
+.pick-row:last-child { border-bottom: 0; }
+.pick-row-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pick-row-name small {
+  color: var(--ink-2, var(--muted-foreground));
+  font-size: 11px;
+}
+.pick-row-name strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.pick-row-name em {
+  margin-top: 2px;
+  color: var(--ink-2, var(--muted-foreground));
+  font-size: 11.5px;
+  font-style: normal;
+}
+/* Uygunluk: büyük rakam, altında ince çubuk (inceleme kartındaki .match-bars dili) */
+.pick-row-fit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+.pick-row-fit em {
+  font-style: normal;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink, var(--foreground));
+}
+.pick-row-fit em small {
+  margin: 0 1px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-2, var(--muted-foreground));
+}
+.pick-row-fit i {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--fill, var(--secondary));
+  overflow: hidden;
+}
+.pick-row-fit b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tint, var(--foreground));
+  transform-origin: 0;
+  animation: bar-grow .6s var(--ease-out, ease-out) both;
+}
+.pick-table .pick-add { background: var(--sunk, var(--secondary)); box-shadow: none; }
+
+/* "+" düğmesi: çizelgenin altında, ürünlere ekleme artısından ayrı dursun diye yazılı */
+.reply-more { margin-top: 12px; }
+.reply-more-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 16px 4px 4px;
+  border: 0;
+  border-radius: var(--r-pill, 999px);
+  background: var(--btn-glass, var(--secondary));
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--foreground);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.reply-more-toggle:focus-visible {
+  outline: 2px solid var(--accent-ink, var(--foreground));
+  outline-offset: 2px;
+}
+.reply-more-plus {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-ink, var(--foreground));
+  transition: transform .28s var(--ease-out, ease-out);
+}
+.reply-more-plus::before,
+.reply-more-plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--card, #fff);
+  transform: translate(-50%, -50%);
+}
+.reply-more-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.reply-more.is-open .reply-more-plus { transform: rotate(45deg); }
+
+.reply-more-body {
+  margin-top: 14px;
+  animation: reply-more-in .26s var(--ease-out, ease-out) both;
+}
+.reply-more-text {
+  display: block;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.reply-more-body > .routine-preview:first-child,
+.reply-more-body > .reply-more-text + * { margin-top: 14px; }
+@keyframes reply-more-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reply-more-plus { transition: none; }
+  .reply-more-body,
+  .pick-row-fit b { animation: none; }
+}

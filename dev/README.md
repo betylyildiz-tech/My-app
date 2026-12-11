@@ -14,7 +14,7 @@ open("app.js", "w", encoding="utf-8").write(s[a:e])
 PY
 tools/node_modules/.bin/prettier --parser babel app.js > app.pretty.js
 python3 patches.py app.pretty.js app.patched.js
-python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css pwa-head.html ../index.html
+python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css pwa-head.html ../index.html
 ```
 
 Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `CACHE` sürümünü bir artırın.
@@ -30,6 +30,8 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `round5.css`: Beşinci turun stilleri.
 - `patches6.py`: Altıncı tur: baş harfli profil resmi, profil fotoğrafı, Apple / Google ile giriş (`patches.py` tarafından çalıştırılır).
 - `round6.css`: Altıncı turun stilleri.
+- `patches7.py`: Yedinci tur: sohbet cevapları kısa bir girişle, rakamlarla ve ürün uygunluk çizelgesiyle başlar; uzun açıklama "+" düğmesiyle açılır (`patches.py` tarafından çalıştırılır).
+- `round7.css`: Yedinci turun stilleri.
 - Giriş kimlikleri `pwa-head.html` içindeki `window.ADORN_AUTH` satırında (`googleClientId`, `appleClientId`, `appleRedirectURI`). Boşken düğmeler "yakında açılacak" der.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.
