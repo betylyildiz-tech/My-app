@@ -14,7 +14,7 @@ open("app.js", "w", encoding="utf-8").write(s[a:e])
 PY
 tools/node_modules/.bin/prettier --parser babel app.js > app.pretty.js
 python3 patches.py app.pretty.js app.patched.js
-python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css,round9.css,round10.css pwa-head.html ../index.html
+python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css,round9.css,round10.css,round11.css pwa-head.html ../index.html
 ```
 
 Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `CACHE` sürümünü bir artırın.
@@ -39,6 +39,7 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `round9.css`: Dokuzuncu turun stilleri: "Bilmiyorum" paneli ve test adımları, tarama ışık bandı, klavyeye oturan çekmece.
 - `l10n_round9.py`: Dokuzuncu turun yeni metinlerini 13 dile ekler (Türkçede Curly/Coily → Kıvırcık/Afro).
 - `patches10.py` + `round10.css` + `l10n_round10.py`: Onuncu tur: seri ekranı (kalın kahve-altın halka, ışıldayan alev, rozet hapı, 30 günlük kapsül takvim, görev kartlarında kare ikon ve "Sor" kapsülü) ve kredi panelinde ince kapsül düğmeler. Geri almak için `patches.py` içindeki patches10 satırı ve `build.sh` içindeki round10.css çıkarılıp yeniden derlenir.
+- `round11.css`: On birinci tur: ölçü ve simetri geçişi. Metin renkleri tek sıcak tona (ana metin, %74 ve %60 ikincil) çekildi; yazı boyutları 11/13/15/17/22 ölçeğine, satır aralıkları 16/18/20/22 değerlerine oturtuldu; ana sayfa dipnotu kart kenarıyla hizalandı. Geri almak için `build.sh` içindeki round11.css çıkarılıp yeniden derlenir.
 - Giriş kimlikleri, sunucu adresi ve ödeme kimlikleri kökteki `config.js` dosyasında. Gizli anahtarlar oraya yazılmaz; bkz. `../docs/CANLIYA-GECIS.md`.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.

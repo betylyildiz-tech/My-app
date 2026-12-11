@@ -17,7 +17,7 @@ PY
 tools/node_modules/.bin/prettier --parser babel app.js > app.pretty.js
 python3 patches.py app.pretty.js app.patched.js
 
-CSS=additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css,round9.css,round10.css
+CSS=additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css,round9.css,round10.css,round11.css
 if [ "${1:-}" = "--check" ]; then
   tmp=$(mktemp)
   python3 build.py prototip.html app.patched.js "$CSS" pwa-head.html "$tmp" >/dev/null
