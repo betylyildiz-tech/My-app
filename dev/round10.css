@@ -1,0 +1,134 @@
+/* ===== Onuncu tur: seri ekranı ve kredi paneli görsel yenileme =====
+   Geri almak için bu dosya build.sh'teki CSS listesinden çıkarılır (patches10.py ile birlikte).
+   Palet aynı: kahve, bej, şampanya. */
+
+/* ---------------------------------------------------------------- Seri halkası ve alev */
+:root:root:root {
+  --fr-arc-1: #3c2a21;
+  --fr-arc-2: #bdb0a2;
+  --fr-track: #efe8de;
+  --fr-shell: #f3eee8;
+  --fr-glow: rgba(176, 164, 150, 0.32);
+}
+:root:root:root[data-theme="dark"] {
+  --fr-arc-1: #8a6e5a;
+  --fr-arc-2: #d9cfc4;
+  --fr-track: #2c251f;
+  --fr-shell: #3a2f26;
+  --fr-glow: rgba(217, 207, 196, 0.14);
+}
+:root:root:root .glow-v2 .fr-track,
+:root:root:root .glow-v2 .fr-arc { stroke-width: 10; }
+:root:root:root .glow-v2 .fr-flame { filter: drop-shadow(0 10px 18px var(--fr-glow)); }
+:root:root:root .glow-v2 .flame-ring-count strong { font-size: 48px; font-weight: 700; letter-spacing: -0.04em; }
+:root:root:root .glow-v2 .flame-ring-count small { font-size: 12.5px; letter-spacing: 0.02em; }
+/* Halkanın arkasında çok hafif sıcak bir hale */
+.glow-v2 .flame-ring::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--fr-glow) 0%, transparent 70%);
+  filter: blur(18px);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- Rozet hapı */
+.glow-badge {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 340px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 24px;
+  text-align: left;
+  background: var(--surface, var(--card));
+  box-shadow: inset 0 0 0 0.5px var(--line, var(--border)), var(--specular, none), 0 10px 24px -16px rgba(26, 18, 11, 0.45);
+}
+.glow-badge-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #3c2a21;
+  background: linear-gradient(145deg, #f7f3ee, #cfc4b8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.glow-badge-text { display: flex; flex-direction: column; min-width: 0; }
+:root:root:root .glow-badge-text small { font-size: 11.5px; line-height: 14px; color: var(--ink-2, var(--muted-foreground)); }
+.glow-badge-text strong { font-size: 13.5px; line-height: 18px; font-weight: 600; color: var(--foreground); }
+.glow-badge-bar { flex: none; width: 56px; height: 4px; border-radius: 4px; background: var(--fr-track); overflow: hidden; }
+.glow-badge-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--fr-arc-1), var(--fr-arc-2)); }
+
+/* ---------------------------------------------------------------- 30 günlük takvim */
+.glow-days {
+  margin-top: 18px;
+  padding: 14px 16px 16px;
+  border-radius: 22px;
+  background: var(--surface, var(--card));
+  box-shadow: inset 0 0 0 0.5px var(--line, var(--border)), var(--specular, none), 0 10px 30px -22px rgba(26, 18, 11, 0.5);
+}
+.glow-days-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.glow-days-head strong { font-size: 14px; font-weight: 600; }
+.glow-days-head span { font-size: 13px; color: var(--ink-2, var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.glow-days-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.glow-days-grid i {
+  height: 22px;
+  border-radius: 7px;
+  background: var(--fr-track);
+  transition: background-color 0.4s ease, transform 0.5s var(--spring, ease);
+}
+.glow-days-grid i.is-done { background: linear-gradient(160deg, color-mix(in oklab, var(--fr-arc-1) 80%, #fff), var(--fr-arc-1)); }
+.glow-days-grid i.is-missed { background: color-mix(in oklab, var(--fr-arc-2) 45%, var(--fr-track)); }
+.glow-days-grid i.is-today { background: var(--surface, var(--card)); box-shadow: inset 0 0 0 1.5px var(--fr-arc-1); }
+:root:root:root[data-theme="dark"] .glow-days-grid i.is-done { background: linear-gradient(160deg, var(--fr-arc-2), var(--fr-arc-1)); }
+
+/* ---------------------------------------------------------------- Görev kartları */
+:root:root:root .glow-v2 .charge-icon {
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--fr-arc-2) 22%, var(--surface, #fff));
+  color: var(--fr-arc-1);
+}
+:root:root:root[data-theme="dark"] .glow-v2 .charge-icon { color: var(--fr-arc-2); }
+:root:root:root .glow-v2 .charge-task.is-charged .charge-icon,
+:root:root:root .glow-v2 .charge-task.is-leaving .charge-icon { background: var(--tint); color: var(--tint-on); }
+:root:root:root .glow-v2 .glow-ask {
+  align-self: flex-start;
+  margin: 6px 0 0 !important;
+  height: 26px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  background: color-mix(in oklab, var(--fr-arc-2) 24%, var(--surface, #fff)) !important;
+  color: var(--fr-arc-1) !important;
+}
+:root:root:root[data-theme="dark"] .glow-v2 .glow-ask { color: var(--fr-arc-2) !important; }
+
+/* ---------------------------------------------------------------- Kredi paneli */
+:root:root:root .credits-tasks li > button {
+  min-width: 64px;
+  height: 32px !important;
+  padding: 0 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 600;
+}
+:root:root:root .credits-tasks li > button.is-claimed {
+  min-width: 32px;
+  width: 32px;
+  padding: 0 !important;
+  opacity: 1 !important;
+  color: var(--ink-2, var(--muted-foreground)) !important;
+  background: var(--fr-track) !important;
+}
+:root:root:root .credits-tasks li > button:disabled:not(.is-claimed) {
+  opacity: 0.55 !important;
+  box-shadow: inset 0 0 0 1px var(--line, var(--border)) !important;
+}
+/* Alev: yumuşak kenar */
+:root:root:root .fr-outline { stroke-linejoin: round; stroke-width: 0.6; }

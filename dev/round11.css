@@ -1,0 +1,141 @@
+/* ===== On birinci tur: ölçü ve simetri düzeltmesi =====
+   Ölçümle bulunan tutarsızlıklar (Playwright ile tüm metinlerin boyut, satır yüksekliği,
+   ağırlık ve renkleri listelendi):
+   - Ana sayfa soğuk nötr griler kullanıyordu (#171717, #737373, #a3a3a3, #6b6b6b);
+     uygulamanın geri kalanı sıcak kahve-mürekkep tonlarında. Hepsi aynı sıcak tonlara çekildi.
+   - Yazı boyutları 11 / 11.5 / 11.76 / 12 / 12.5 / 13 / 14 gibi yarım piksellerle dağılmıştı;
+     Apple HIG ölçeğine (11, 13, 15, 17, 22, 28) yuvarlandı.
+   - Satır yükseklikleri aynı boyutta 20 / 21 / 23.8 px arasında değişiyordu; her boyut tek
+     satır yüksekliğine bağlandı.
+   - Ana sayfa alt notu 2 px içerideydi; sol kenar 16 px'e hizalandı.
+   - Menüdeki seri kartında ince (300) büyük rakam ile kalın gri yazı yan yanaydı; tek ağırlık
+     ve tek renk ailesine çekildi.
+   - Menü ipucu 300 ağırlıkla diğer metinlerden zayıf kalıyordu.
+   Geri almak için bu dosya build.sh'teki CSS listesinden çıkarılır. */
+
+/* ---------------------------------------------------------------- Ortak sıcak metin tonları */
+:root:root:root {
+  --l-text: #1c1a18;
+  --l-text-2: rgba(60, 56, 52, 0.74);
+  --l-text-3: rgba(60, 56, 52, 0.6);
+}
+:root:root:root[data-theme="dark"] {
+  --l-text: #f2ede8;
+  --l-text-2: rgba(245, 240, 235, 0.72);
+  --l-text-3: rgba(245, 240, 235, 0.52);
+}
+
+/* ---------------------------------------------------------------- Tipografi ölçeği */
+/* Dipnot 13/18, Alt başlık 15/20, Gövde 17/22, Başlık 22/28, Büyük başlık 28/34 */
+:root:root:root .home-eyebrow,
+:root:root:root .home-label { font-size: 11px; line-height: 16px; letter-spacing: 0.06em; }
+:root:root:root .home-sub { font-size: 15px; line-height: 20px; }
+:root:root:root .home-row-text { font-size: 15px; line-height: 20px; letter-spacing: -0.006em; }
+:root:root:root .home-foot { margin: 14px 0 0; font-size: 13px; line-height: 18px; }
+:root:root:root .med-note-toggle { font-size: 11px; line-height: 16px; color: var(--l-text-3); }
+
+:root:root:root .escalator-tip { font-weight: 400; font-size: 13px; line-height: 18px; }
+:root:root:root .esc-info p { font-size: 13px; line-height: 18px; }
+:root:root:root .escalator-profile small { font-size: 13px; line-height: 18px; }
+
+/* Menüdeki seri kartı: rakam ve yazı aynı aile, aynı ton, ortak taban çizgisi */
+:root:root:root .esc-glow:not(.is-empty) { align-items: center; gap: 14px; }
+:root:root:root .esc-glow-count {
+  min-width: 48px;
+  font-family: inherit;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+  opacity: 1;
+}
+:root:root:root .esc-glow:not(.is-empty) .esc-glow-text strong {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+/* Diyaloglar: açıklama ve alan etiketleri */
+:root:root:root .dialog-description { font-size: 15px; line-height: 20px; }
+:root:root:root .profile-name > span,
+:root:root:root .field > span:not(.sr-only) {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+:root:root:root .profile-section-head h3 { font-size: 15px; line-height: 20px; letter-spacing: -0.006em; }
+:root:root:root .profile-section-head span { font-size: 13px; line-height: 18px; }
+:root:root:root .profile-hint { font-size: 13px; line-height: 18px; }
+:root:root:root .face-scan-entry-text small,
+:root:root:root .account-card small { font-size: 13px; line-height: 18px; }
+:root:root:root .credits-task-text small,
+:root:root:root .glow-hero-meta small { font-size: 13px; line-height: 18px; }
+:root:root:root .credits-task-text strong { font-size: 15px; line-height: 20px; }
+:root:root:root .charge-task .glow-task-text strong { font-size: 15px; line-height: 20px; }
+:root:root:root .charge-task .glow-task-text small { font-size: 13px; line-height: 18px; }
+:root:root:root .dialog-title { line-height: 34px; }
+:root:root:root .face-scan-entry-text strong { font-size: 17px; line-height: 22px; }
+:root:root:root .account-card strong { font-size: 17px; line-height: 22px; }
+:root:root:root .account-card p,
+:root:root:root .account-card button:not(.auth-btn) { font-size: 15px; line-height: 20px; }
+
+/* "Bilmiyorum" düğmesinin önündeki yuvarlak soru işareti kaldırıldı; yazı tek başına yeterli
+   ve kart kenarıyla aynı çizgide başlıyor. */
+.unsure-q { display: none; }
+.unsure-btn { padding: 4px 10px 4px 0; margin-left: 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.unsure-btn[aria-expanded="true"] { text-decoration-color: currentColor; }
+
+/* Saç rengi: üstte seçili tonun adı, altında aile sekmeleri, en altta büyük kaydırıcı.
+   bl bileşeninin kapsayıcısı display: contents ile açılıp parçalar sıraya dizilir. */
+.hair-sw { display: flex; flex-direction: column; }
+.hair-sw > .color-scale { display: contents; }
+.hair-sw .color-scale-top { order: 1; margin-bottom: 0; }
+.hair-sw .color-scale-name { font-size: 17px; line-height: 22px; font-weight: 600; }
+.hair-sw .color-scale-clear { font-size: 13px; line-height: 18px; }
+.hair-fam {
+  order: 2;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 12px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(60, 56, 52, .08);
+}
+.hair-fam button {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  height: 36px;
+  border-radius: 999px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--l-text-2, rgba(60, 56, 52, .74));
+  cursor: pointer;
+  transition: background-color .25s ease, color .2s ease, box-shadow .25s ease;
+}
+.hair-fam button.is-on {
+  background: #fff;
+  color: var(--foreground);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+}
+.hair-fam button:focus-visible { outline: 2px solid var(--foreground); outline-offset: -2px; }
+.hair-sw .color-scale-track { order: 3; height: 52px; margin: 16px 0 0; }
+.hair-sw .color-scale-thumb { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+.hair-ends {
+  order: 4;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 0 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--l-text-3, rgba(60, 56, 52, .6));
+}
+@media (prefers-color-scheme: dark) {
+  .hair-fam { background: rgba(245, 240, 235, .1); }
+  .hair-fam button.is-on { background: rgba(245, 240, 235, .2); }
+}
