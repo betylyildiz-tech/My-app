@@ -7,19 +7,24 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Adorn" />
-<script>
-  // Apple / Google ile giriş ayarları. Kimlikler boşken giriş düğmeleri "yakında açılacak" der.
-  // googleClientId: Google Cloud Console > OAuth istemci kimliği (Web), yetkili kaynak: https://betylyildiz-tech.github.io
-  // appleClientId: Apple Developer > Services ID; appleRedirectURI: Apple'a kayıtlı dönüş adresi
-  window.ADORN_AUTH = { googleClientId: '', appleClientId: '', appleRedirectURI: 'https://betylyildiz-tech.github.io/My-app/' };
-</script>
+<!-- Merkezi yapılandırma: anahtarlar, sunucu adresi, ödeme ve giriş kimlikleri (bkz. config.js) -->
+<script src="config.js"></script>
 <script>
 (function () {
   // GitHub Pages statik barındırmadır, /api sunucusu yoktur. Uygulamanın /api isteklerini burada karşıla:
   // Ayarlar'da bir Claude API anahtarı kayıtlıysa sohbeti doğrudan Claude'a gönder (canlı yanıt),
   // değilse "kullanılamıyor" de; uygulama kendi yerleşik örnek yanıtlarına geçer.
   var nativeFetch = window.fetch;
-  var MODEL = 'claude-opus-5-5';
+  var CFG = window.ADORN_CONFIG || {};
+  var API = CFG.api || {};
+  var MODEL = API.model || 'claude-opus-5-5';
+  // Yapay zeka veri izni: kullanıcı açıkça onay vermeden asistan verisi hiçbir yere gönderilmez
+  function aiConsent() {
+    try { var c = JSON.parse(localStorage.getItem('adorn:ai-consent') || 'null'); return !!(c && c.v === 1 && c.ok === true); } catch (e) { return false; }
+  }
+  function serverUrl(path) {
+    return API.baseUrl ? API.baseUrl.replace(/\/$/, '') + path : '';
+  }
   function apiKey() {
     try { return localStorage.getItem('adorn:claude-key') || ''; } catch (e) { return ''; }
   }
@@ -43,6 +48,7 @@
     return b;
   }
   function claude(req, signal) {
+    if (!aiConsent()) return Promise.resolve(json({ code: 'not_granted' }, 403));
     var key = apiKey();
     if (!key) return Promise.resolve(json({ code: 'not_granted' }, 503));
     var stream = req.format !== 'json';
@@ -116,6 +122,14 @@
     var url = typeof input === 'string' ? input : (input && input.url) || '';
     var path = url.replace(location.origin, '');
     if (path.indexOf('/api/') === 0) {
+      // Canlı mod: config.js'te sunucu adresi varsa istekler oraya gider (anahtar sunucuda durur)
+      if (API.baseUrl) {
+        if (path.indexOf('/api/chat') === 0 && !aiConsent()) return Promise.resolve(json({ code: 'not_granted' }, 403));
+        var map = { '/api/chat': API.chat, '/api/capabilities': API.capabilities };
+        var base = path.split('?')[0];
+        var target = serverUrl(map[base] || path);
+        return nativeFetch(target, Object.assign({}, init || {}, { credentials: 'include' }));
+      }
       if (path.indexOf('/api/capabilities') === 0) {
         return Promise.resolve(json(apiKey() ? { chat: true } : null));
       }

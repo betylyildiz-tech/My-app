@@ -14,7 +14,7 @@ open("app.js", "w", encoding="utf-8").write(s[a:e])
 PY
 tools/node_modules/.bin/prettier --parser babel app.js > app.pretty.js
 python3 patches.py app.pretty.js app.patched.js
-python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css pwa-head.html ../index.html
+python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css pwa-head.html ../index.html
 ```
 
 Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `CACHE` sürümünü bir artırın.
@@ -32,7 +32,10 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `round6.css`: Altıncı turun stilleri.
 - `patches7.py`: Yedinci tur: sohbet cevapları kısa bir girişle, rakamlarla ve ürün uygunluk çizelgesiyle başlar; uzun açıklama "+" düğmesiyle açılır (`patches.py` tarafından çalıştırılır).
 - `round7.css`: Yedinci turun stilleri.
-- Giriş kimlikleri `pwa-head.html` içindeki `window.ADORN_AUTH` satırında (`googleClientId`, `appleClientId`, `appleRedirectURI`). Boşken düğmeler "yakında açılacak" der.
+- `patches8.py`: Sekizinci tur: onboarding ilk karede açılır, WebGL arka planı onboarding sırasında başlamaz, yönlü yaylı geçişler, sıvı ışık zemin ve köşe logosu, yapay zeka onay paneli, Ayarlar → Veri ve gizlilik, hesap silme, geliştirici seçeneklerinin kaldırılması (`patches.py` tarafından çalıştırılır).
+- `round8.css`: Sekizinci turun stilleri: HIG tipografi ritmi, yaylı basma tepkileri, cam kenar ışığı, sıvı ışık, alt paneller.
+- `l10n_round8.py`: Sekizinci turun yeni metinlerini 13 dile ekler.
+- Giriş kimlikleri, sunucu adresi ve ödeme kimlikleri kökteki `config.js` dosyasında. Gizli anahtarlar oraya yazılmaz; bkz. `../docs/CANLIYA-GECIS.md`.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.
 - `pwa-head.html`: `<head>` içine eklenen manifest, ikon ve servis çalışanı satırları. Ayrıca GitHub Pages'te `/api` sunucusu olmadığı için bu istekleri ağa göndermeden "kullanılamıyor" olarak yanıtlayan küçük kod.
