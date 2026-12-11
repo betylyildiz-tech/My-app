@@ -42,13 +42,23 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **Premium (aylık 6 €):** Sınırsız mesaj. "Premium'a geç" kredi panelinde ve Ayarlar'da; fiyat ekranı açılır. Ödeme henüz bağlı değil.
 - **Seri paylaşım kartı:** Seri sayfasındaki Paylaş düğmesi Adorn logolu, seri günü ve programı yazan bir görsel kart oluşturur.
 - **Profil resmi:** Cilt rengi yerine adın baş harfi görünür; Profil'de fotoğraf eklenebilir, değiştirilebilir, kaldırılabilir.
-- **Apple / Google ile giriş:** Profil'in başında "Apple ile devam et" ve "Google ile devam et" düğmeleri. Çalışması için `index.html` içindeki `window.ADORN_AUTH` satırına Google istemci kimliği ve Apple Services ID yazılmalı.
+- **Apple / Google ile giriş:** Profil'in başında "Apple ile devam et" ve "Google ile devam et" düğmeleri. Çalışması için `config.js` içindeki `auth` bölümüne Google istemci kimliği ve Apple Services ID yazılmalı.
 - **Kısa cevaplar, "+" ile ayrıntı:** Sohbet cevabı önce yalnızca kısa bir giriş, rakamlar (ürün incelemesinde uygunluk puanı) ve ürünlerin uygunluk yüzdesini gösteren bir çizelgeyle gelir. Neden ve nasıl anlatan orta/uzun açıklama, ritüel adımları, yüz haritası ve ayrıntılı ürün kartları "Cevabın tamamını oku" (+) düğmesine basınca açılır. Canlı cevaplarda Claude kısa girişi ve uzun açıklamayı ayrı yazar; örnek cevaplar da aynı düzende.
+
+- **App Store cilası (8. tur):** Renk, logo, görseller ve yerleşim aynı kaldı. Yazı boyutları, satır yükseklikleri ve harf aralıkları Apple HIG ölçeğine göre dengelendi. Düğmeler basınca hızlıca küçülür, bırakınca yay gibi yerine oturur. Cam yüzeylerin üst kenarında ince bir ışık var.
+- **Onboarding:** İlk karede açılır; kayıtlı veri ya da sunucu beklenmez. Arka planda sabit buğulu görüntü yerine paletin tonlarıyla çok yavaş akan bir sıvı ışık var (yalnızca CSS, WebGL yok). WebGL arka planı onboarding bitince başlar. Sorular arası geçiş yönlüdür (ileri sağdan, geri soldan) ve yaylıdır. Sorular sırasında sol altta küçük, soluk bir adorn logosu durur.
+- **Yapay zeka onayı:** Asistan ilk kullanılmadan önce bir onay paneli çıkar: "Sohbet ve asistan deneyimini sunabilmek için yazdığınız mesajlar ve ilgili bağlam verileri, yapay zeka işleme ortağı olarak Anthropic (Claude API) sunucularına güvenli şekilde iletilmektedir." Onay verilmeden hiçbir mesaj ya da fotoğraf gönderilmez (arayüzde ve ağ katmanında engellenir).
+- **Ayarlar → Veri ve gizlilik:** Gizlilik ve veri politikası, "Yapay zeka veri paylaşımı" anahtarı ve "Hesabı sil". Hesap silme ne silineceğini gösterir, onay ister, tüm verileri kalıcı olarak siler ve uygulamayı sıfırdan açar.
+- **Temizlik:** Gizli geliştirici seçenekleri ve sahte premium anahtarı kaldırıldı. Ayarlar'daki "Premium'a geç" artık kredi panelini çekmecenin arkasında açmıyor (önceden paneldeki düğmelere dokunulamıyordu).
+- **Merkezi yapılandırma:** `config.js` tüm herkese açık ayarları (sunucu adresi, giriş kimlikleri, ödeme kimlikleri, gizlilik politikası adresi) tek yerde tutar. Gizli anahtarlar sunucudaki `.env` dosyasına yazılır (şablon: `.env.example`). Adımlar: `docs/CANLIYA-GECIS.md`.
 
 ## Dosyalar
 
 ```
 index.html             Uygulama (prototip + değişiklikler, tek dosya)
+config.js              Merkezi yapılandırma: yalnızca herkese açık değerler
+.env.example           Sunucu sırları için şablon (gerçek .env repoya girmez)
+docs/                  Canlıya geçiş rehberi
 l10n/                  13 dilin hazır çevirileri
 manifest.webmanifest   Uygulama adı, ikonlar, görünüm
 sw.js                  Servis çalışanı: önbellek, internetsiz açılış
