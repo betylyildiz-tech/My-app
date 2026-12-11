@@ -87,30 +87,44 @@
 .unsure-btn { padding: 4px 10px 4px 0; margin-left: 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 .unsure-btn[aria-expanded="true"] { text-decoration-color: currentColor; }
 
-/* Saç rengi ızgarası: 5 aile × 3 kademe, eşit aralıklı yuvarlak örnekler. */
+/* Saç rengi paleti: 5 aile (sütun) × 3 kademe (satır, koyudan açığa) tek parça bir
+   karo; hücreler arasında boşluk yok. Seçili hücrede küçük bir işaret noktası durur. */
 .hair-sw-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 12px 0;
-  justify-items: center;
+  grid-auto-rows: 36px;
   margin-top: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(60, 56, 52, .12);
 }
 .hair-sw-dot {
   appearance: none;
   border: 0;
   padding: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  margin: 0;
+  border-radius: 0;
   background: var(--sw);
-  box-shadow: inset 0 0 0 1px rgba(60, 56, 52, .14), 0 1px 2px rgba(60, 56, 52, .12);
   cursor: pointer;
   position: relative;
-  transition: transform .32s var(--spring, ease), box-shadow .2s ease;
+  transition: filter .2s ease;
 }
-.hair-sw-dot { overflow: visible; }
-.hair-sw-dot.is-picked {
-  box-shadow: inset 0 0 0 1px rgba(60, 56, 52, .14), 0 0 0 4px var(--background), 0 0 0 5.5px var(--foreground);
+.hair-sw-dot::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .18);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .2s ease, transform .32s var(--spring, ease);
 }
-.hair-sw-dot:active { transform: scale(.92); }
-.hair-sw-dot:focus-visible { outline: 2px solid var(--foreground); outline-offset: 6px; }
+.hair-sw-dot.is-picked::after { opacity: 1; transform: none; }
+.hair-sw-dot:active { filter: brightness(.94); }
+.hair-sw-dot:focus-visible { outline: 2px solid var(--foreground); outline-offset: -2px; }
