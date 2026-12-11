@@ -5,17 +5,17 @@
 /* ---------------------------------------------------------------- Seri halkası ve alev */
 :root:root:root {
   --fr-arc-1: #3c2a21;
-  --fr-arc-2: #c9a46b;
+  --fr-arc-2: #bdb0a2;
   --fr-track: #efe8de;
-  --fr-shell: #f6ead6;
-  --fr-glow: rgba(201, 164, 107, 0.42);
+  --fr-shell: #f3eee8;
+  --fr-glow: rgba(176, 164, 150, 0.32);
 }
 :root:root:root[data-theme="dark"] {
   --fr-arc-1: #8a6e5a;
-  --fr-arc-2: #ecd3a6;
+  --fr-arc-2: #d9cfc4;
   --fr-track: #2c251f;
   --fr-shell: #3a2f26;
-  --fr-glow: rgba(236, 211, 166, 0.18);
+  --fr-glow: rgba(217, 207, 196, 0.14);
 }
 :root:root:root .glow-v2 .fr-track,
 :root:root:root .glow-v2 .fr-arc { stroke-width: 10; }
@@ -55,8 +55,8 @@
   display: grid;
   place-items: center;
   font-size: 13px;
-  color: #5a3d1e;
-  background: linear-gradient(145deg, #f6e6c8, #c9a46b);
+  color: #3c2a21;
+  background: linear-gradient(145deg, #f7f3ee, #cfc4b8);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 .glow-badge-text { display: flex; flex-direction: column; min-width: 0; }
@@ -84,7 +84,7 @@
   transition: background-color 0.4s ease, transform 0.5s var(--spring, ease);
 }
 .glow-days-grid i.is-done { background: linear-gradient(160deg, color-mix(in oklab, var(--fr-arc-1) 80%, #fff), var(--fr-arc-1)); }
-.glow-days-grid i.is-missed { background: color-mix(in oklab, var(--fr-arc-2) 30%, var(--fr-track)); }
+.glow-days-grid i.is-missed { background: color-mix(in oklab, var(--fr-arc-2) 45%, var(--fr-track)); }
 .glow-days-grid i.is-today { background: var(--surface, var(--card)); box-shadow: inset 0 0 0 1.5px var(--fr-arc-1); }
 :root:root:root[data-theme="dark"] .glow-days-grid i.is-done { background: linear-gradient(160deg, var(--fr-arc-2), var(--fr-arc-1)); }
 
