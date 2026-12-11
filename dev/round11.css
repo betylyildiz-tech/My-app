@@ -80,3 +80,9 @@
 :root:root:root .account-card strong { font-size: 17px; line-height: 22px; }
 :root:root:root .account-card p,
 :root:root:root .account-card button:not(.auth-btn) { font-size: 15px; line-height: 20px; }
+
+/* "Bilmiyorum" düğmesinin önündeki yuvarlak soru işareti kaldırıldı; yazı tek başına yeterli
+   ve kart kenarıyla aynı çizgide başlıyor. */
+.unsure-q { display: none; }
+.unsure-btn { padding: 4px 10px 4px 0; margin-left: 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.unsure-btn[aria-expanded="true"] { text-decoration-color: currentColor; }
