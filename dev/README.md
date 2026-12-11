@@ -14,7 +14,7 @@ open("app.js", "w", encoding="utf-8").write(s[a:e])
 PY
 tools/node_modules/.bin/prettier --parser babel app.js > app.pretty.js
 python3 patches.py app.pretty.js app.patched.js
-python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css pwa-head.html ../index.html
+python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css,round9.css pwa-head.html ../index.html
 ```
 
 Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `CACHE` sürümünü bir artırın.
@@ -35,6 +35,9 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `patches8.py`: Sekizinci tur: onboarding ilk karede açılır, WebGL arka planı onboarding sırasında başlamaz, yönlü yaylı geçişler, sıvı ışık zemin ve köşe logosu, yapay zeka onay paneli, Ayarlar → Veri ve gizlilik, hesap silme, geliştirici seçeneklerinin kaldırılması (`patches.py` tarafından çalıştırılır).
 - `round8.css`: Sekizinci turun stilleri: HIG tipografi ritmi, yaylı basma tepkileri, cam kenar ışığı, sıvı ışık, alt paneller.
 - `l10n_round8.py`: Sekizinci turun yeni metinlerini 13 dile ekler.
+- `patches9.py`: Dokuzuncu tur: derin profil alanları (cilt endişeleri, saç teli, saç derisi, işlemler, göz-dudak hassasiyeti), her analiz kartında "Bilmiyorum" ve kart içi mini testler, cilt taramasında ışık rehberi bandı, yeni kredi dengesi (reklam 4, glow-up 2, günlük giriş 2, seri paylaşımı ödülsüz), "Ürün ekle" klavye düzeltmesi (`patches.py` tarafından çalıştırılır).
+- `round9.css`: Dokuzuncu turun stilleri: "Bilmiyorum" paneli ve test adımları, tarama ışık bandı, klavyeye oturan çekmece.
+- `l10n_round9.py`: Dokuzuncu turun yeni metinlerini 13 dile ekler (Türkçede Curly/Coily → Kıvırcık/Afro).
 - Giriş kimlikleri, sunucu adresi ve ödeme kimlikleri kökteki `config.js` dosyasında. Gizli anahtarlar oraya yazılmaz; bkz. `../docs/CANLIYA-GECIS.md`.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.

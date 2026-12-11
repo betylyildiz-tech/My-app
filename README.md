@@ -38,7 +38,7 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **Premium altın hüzme:** Premium açıkken satır ve ana düğmelere basınca altından altın bir ışık yükselir, kenarında ince bir parıltı dolaşır.
 - **Enter ile gönderme:** Klavyedeki satır atlama tuşu mesajı gönderir (bilgisayarda Shift+Enter yeni satır açar).
 - **Krediler:** Kısa mesaj 3, uzun mesaj 5 kredi; fotoğraf analizi 5 kredi. Her gün 12 ücretsiz kredi. Krediler üst çubukta küçük "a" harfli altın para olarak görünür; bitince kredi paneli açılır.
-- **Kredi kazanma görevleri:** Kısa reklam izle (+6, günde 3 kez; her izlemeden sonra kalan hak gösterilir), serini paylaş (+5), arkadaşını davet et (+10), bugünün görevlerini bitir (+5).
+- **Kredi kazanma görevleri:** Kısa reklam izle (+4, günde 3 kez; her izlemeden sonra kalan hak gösterilir), günlük giriş (+2, günde bir kez), arkadaşını davet et (+10), bugünün glow-up görevlerini bitir (+2). Seri paylaşmak artık kredi vermez.
 - **Premium (aylık 6 €):** Sınırsız mesaj. "Premium'a geç" kredi panelinde ve Ayarlar'da; fiyat ekranı açılır. Ödeme henüz bağlı değil.
 - **Seri paylaşım kartı:** Seri sayfasındaki Paylaş düğmesi Adorn logolu, seri günü ve programı yazan bir görsel kart oluşturur.
 - **Profil resmi:** Cilt rengi yerine adın baş harfi görünür; Profil'de fotoğraf eklenebilir, değiştirilebilir, kaldırılabilir.
@@ -51,6 +51,10 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **Ayarlar → Veri ve gizlilik:** Gizlilik ve veri politikası, "Yapay zeka veri paylaşımı" anahtarı ve "Hesabı sil". Hesap silme ne silineceğini gösterir, onay ister, tüm verileri kalıcı olarak siler ve uygulamayı sıfırdan açar.
 - **Temizlik:** Gizli geliştirici seçenekleri ve sahte premium anahtarı kaldırıldı. Ayarlar'daki "Premium'a geç" artık kredi panelini çekmecenin arkasında açmıyor (önceden paneldeki düğmelere dokunulamıyordu).
 - **Merkezi yapılandırma:** `config.js` tüm herkese açık ayarları (sunucu adresi, giriş kimlikleri, ödeme kimlikleri, gizlilik politikası adresi) tek yerde tutar. Gizli anahtarlar sunucudaki `.env` dosyasına yazılır (şablon: `.env.example`). Adımlar: `docs/CANLIYA-GECIS.md`.
+- **Derin profil (9. tur):** Profil'e cilt endişeleri (akne, leke, gözenek, kuruluk, kızarıklık, ince çizgiler), saç teli kalınlığı, saç derisi (çabuk yağlanan / normal / kuru-kepekli), saç işlemleri (boyalı, açıcı/röfle, ısı yıpranması, doğal) ve göz-dudak hassasiyeti eklendi. Türkçede saç yapısı Düz / Dalgalı / Kıvırcık / Afro. Seçilen her şey asistanın profil bağlamına girer.
+- **"Bilmiyorum":** Cilt tonu, cilt tipi, cilt endişeleri, saç, saç derisi, makyaj ve göz-dudak kartlarının altında. Dokununca "Hiç sorun değil, haydi teste başlayalım!" yumuşakça açılır; kartın içinde 2–6 soruluk mini test çözülür ve sonuç profile yazılır (kaydetmek için "Profili kaydet").
+- **Cilt taraması ışık bandı:** Kamera açıkken altta yarı saydam bir bant: "Asistanının seni daha iyi analiz edebilmesi için yüzünü gün ışığında veya beyaz ışıkta paylaş."
+- **Ürün ekle ve klavye:** Telefonda klavye açılınca ekleme çubuğu klavyenin hemen üstüne oturur, son eklenenler çubuğun üstünde görünür. Çekmece yalnızca GPU ile kayar; eski yeniden boyutlandırma (ekranın tepesine kaçma ve takılma) kaldırıldı.
 
 ## Dosyalar
 
