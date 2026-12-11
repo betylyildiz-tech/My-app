@@ -86,3 +86,31 @@
 .unsure-q { display: none; }
 .unsure-btn { padding: 4px 10px 4px 0; margin-left: 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 .unsure-btn[aria-expanded="true"] { text-decoration-color: currentColor; }
+
+/* Saç rengi ızgarası: 5 aile × 3 kademe, eşit aralıklı yuvarlak örnekler. */
+.hair-sw-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px 0;
+  justify-items: center;
+  margin-top: 10px;
+}
+.hair-sw-dot {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(60, 56, 52, .14), 0 1px 2px rgba(60, 56, 52, .12);
+  cursor: pointer;
+  position: relative;
+  transition: transform .32s var(--spring, ease), box-shadow .2s ease;
+}
+.hair-sw-dot { overflow: visible; }
+.hair-sw-dot.is-picked {
+  box-shadow: inset 0 0 0 1px rgba(60, 56, 52, .14), 0 0 0 4px var(--background), 0 0 0 5.5px var(--foreground);
+}
+.hair-sw-dot:active { transform: scale(.92); }
+.hair-sw-dot:focus-visible { outline: 2px solid var(--foreground); outline-offset: 6px; }
