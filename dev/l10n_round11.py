@@ -3,21 +3,21 @@
 import json, os
 
 L10N = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "l10n")
-K = ["Tap the shade closest to yours"]
+K = ["Brunette", "Ginger", "Darker", "Lighter"]
 T = {
-    "tr": ["Sana en yakın tona dokun"],
-    "de": ["Tippe auf den Ton, der deinem am nächsten ist"],
-    "es": ["Toca el tono más parecido al tuyo"],
-    "fr": ["Touche la nuance la plus proche de la tienne"],
-    "it": ["Tocca la tonalità più vicina alla tua"],
-    "pt": ["Toque no tom mais próximo do seu"],
-    "ru": ["Нажми на оттенок, ближайший к твоему"],
-    "ar": ["اضغط على الدرجة الأقرب إلى لونك"],
-    "zh": ["点选最接近你的色调"],
-    "ja": ["あなたに一番近い色をタップ"],
-    "ko": ["나와 가장 가까운 색을 눌러 줘"],
-    "fi": ["Napauta sävyä, joka on lähimpänä omaasi"],
-    "sv": ["Tryck på nyansen som liknar din mest"],
+    "tr": ["Kahve", "Kızıl", "Koyu", "Açık"],
+    "de": ["Braun", "Rot", "Dunkler", "Heller"],
+    "es": ["Castaño", "Pelirrojo", "Más oscuro", "Más claro"],
+    "fr": ["Brun", "Roux", "Plus foncé", "Plus clair"],
+    "it": ["Castano", "Rosso", "Più scuro", "Più chiaro"],
+    "pt": ["Castanho", "Ruivo", "Mais escuro", "Mais claro"],
+    "ru": ["Каштан", "Рыжий", "Темнее", "Светлее"],
+    "ar": ["بني", "أحمر", "أغمق", "أفتح"],
+    "zh": ["棕色", "红色", "更深", "更浅"],
+    "ja": ["ブラウン", "レッド", "濃い", "明るい"],
+    "ko": ["브라운", "레드", "어둡게", "밝게"],
+    "fi": ["Ruskea", "Punainen", "Tummempi", "Vaaleampi"],
+    "sv": ["Brunt", "Rött", "Mörkare", "Ljusare"],
 }
 for lang, vals in T.items():
     path = os.path.join(L10N, f"{lang}.json")
@@ -26,3 +26,9 @@ for lang, vals in T.items():
         d.setdefault(k, v)
     open(path, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
 print(f"{len(T)} dil, {len(K)} metin")
+
+# Türkçede saç rengi "Red" → "Kızıl" (Kırmızı saç için doğal değil).
+p = os.path.join(L10N, "tr.json")
+d = json.load(open(p, encoding="utf-8"))
+d["Red"] = "Kızıl"
+open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
