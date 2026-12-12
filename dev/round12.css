@@ -1,0 +1,17 @@
+/* On ikinci tur: seri rozeti yıldızı ve göz rengi seçicisi.
+   Geri almak için build.sh içindeki CSS listesinden round12.css çıkarılır. */
+
+/* Rozet simgesi: yazı karakteri yerine SVG; dairenin tam ortasında, biraz daha büyük. */
+.glow-badge-icon { width: 36px; height: 36px; line-height: 0; color: #4a3a30; }
+.glow-badge-icon svg { display: block; }
+
+/* Göz kartında sekmelerin üstünde boşluk; saç kartındaki alt başlığın yerini tutar. */
+.hair-sw:first-child .color-scale-top { margin-top: 2px; }
+
+/* Aile + ton seçicisinde ara çentikleri gizle; ton sayısı aileye göre değişse de
+   şerit sade kalsın. Koyu/Açık satırının altında, diğer sorularla aynı nefes payı. */
+.hair-sw .color-scale-ticks { display: none; }
+.hair-ends { padding-bottom: 10px; }
+
+/* Test kartındaki "Teste başla" düğmesi kartın başlığından büyük görünüyordu. */
+.unsure-card .unsure-start { height: 36px !important; padding: 0 16px !important; font-size: 15px !important; line-height: 20px !important; font-weight: 600 !important; }
