@@ -1,0 +1,5 @@
+/* On altıncı tur: koyu temada kredi kazanma düğmeleri beyaz (bej yerine) */
+:root:root:root[data-theme="dark"] .credits-tasks li > button:not(:disabled):not(.is-claimed) {
+  background: #ffffff !important;
+  color: #1c1714 !important;
+}
