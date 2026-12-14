@@ -453,12 +453,12 @@ p("r18c-howto", """      Lipstick: `Line just outside the natural edge, fill in,
 # ld(): "ne almalıyım" bağlamı, bütçe üstü notu, alt ton ve koyu ten cümleleri, göz rengi cümlesi.
 p("r18c-ld-tone", """            : I(
                 `For {tone} skin, look for shades named in that family and test along the jaw in daylight.`,
-                { tone: __lc(I(f)) },
+                { tone: __lc(__Ic(`tone`, f)) },
               ),
       );
     }""", """            : I(
                 `For {tone} skin, look for shades named in that family and test along the jaw in daylight.`,
-                { tone: __lc(I(f)) },
+                { tone: __lc(__Ic(`tone`, f)) },
               ),
       );
       e === `Olive`
