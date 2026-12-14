@@ -1,0 +1,22 @@
+/* On yedinci tur: üst çubuktaki ok tepsisi açılırken kredi parası tamamen gizlenir.
+   Eskiden ok çekilince ya da dokununca tepsideki düğmeler saydam hâlde kredi
+   kapsülünün üstüne biniyordu. Artık tepsi sürüklenirken veya açıkken kapsül
+   kısa bir solmayla kaybolur, tepsi kapanınca geri gelir. Renkler değişmez. */
+:root:root:root:root .coin-chip {
+  transition:
+    transform 0.38s cubic-bezier(0.34, 1.4, 0.5, 1),
+    opacity 0.18s ease,
+    visibility 0s linear 0s;
+}
+:root:root:root:root .app-header:has(.header-tray.is-open, .header-tray.is-dragging) .coin-chip {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.38s cubic-bezier(0.34, 1.4, 0.5, 1),
+    opacity 0.12s ease,
+    visibility 0s linear 0.12s;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root .coin-chip { transition: none !important; }
+}
