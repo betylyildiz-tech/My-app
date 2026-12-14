@@ -1,0 +1,4 @@
+/* On üçüncü tur: reklam kutusunda izleme ilerlemesi (seri rozeti çubuğuyla aynı stil) */
+.credits-ad-box { position: relative; overflow: hidden; }
+.credits-ad-bar { position: absolute; left: 14px; right: 14px; bottom: 12px; height: 4px; border-radius: 4px; background: var(--fr-track); overflow: hidden; }
+.credits-ad-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--fr-arc-1), var(--fr-arc-2)); transition: width 0.25s linear; }
