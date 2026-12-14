@@ -63,7 +63,7 @@ T = {
         "Apple ve Google ile giriş yakında geliyor. O zamana kadar her şey bu cihazda kalır.",
         "Gönderilenler: mesajın, o ana kadarki sohbet ve Adorn'un cevabı sana göre ayarlamak için kullandığı profil, çanta ve tercih bilgileri; eklediğin alerji ya da cilt rahatsızlığı gibi sağlık bilgileri de buna dahildir. Fotoğraflar yalnızca Adorn'dan birine bakmasını istediğinde gönderilir.",
         "Anthropic bu verileri ABD'deki sunucularda işler; yani veriler ülken dışına aktarılır.",
-        "16 yaşından büyüğüm",
+        "16 yaşında ya da daha büyüğüm",
         "Çantan, ritüellerin ve ışıltı serin",
         "Kredi bakiyen ve bugünkü ücretsiz kredi kullanımın bu cihazda kalır; silmek bunları sıfırlamaz.",
         "Canlı cevaplar kapalıyken hiçbir şey gönderilmez: Adorn, kredi harcamayan yerleşik örnek cevaplar gösterir.",

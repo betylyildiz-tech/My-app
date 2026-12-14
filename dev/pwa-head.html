@@ -20,7 +20,7 @@
   var MODEL = API.model || 'claude-opus-5-5';
   // Yapay zeka veri izni: kullanıcı açıkça onay vermeden asistan verisi hiçbir yere gönderilmez
   function aiConsent() {
-    try { var c = JSON.parse(localStorage.getItem('adorn:ai-consent') || 'null'); return !!(c && c.v === 1 && c.ok === true); } catch (e) { return false; }
+    try { var c = JSON.parse(localStorage.getItem('adorn:ai-consent') || 'null'); return !!(c && c.v === 2 && c.ok === true && c.age16 === true); } catch (e) { return false; }
   }
   function serverUrl(path) {
     return API.baseUrl ? API.baseUrl.replace(/\/$/, '') + path : '';

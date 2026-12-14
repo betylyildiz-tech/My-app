@@ -6,7 +6,7 @@
 #   saat geri alınınca günlük haklar yeniden açılmaz; hesap silme ve "Her şeyi temizle" kredi sayacını korur.
 # - Günlük metin dürüst ("12'ye tamamlanır"), kısa selam/teşekkür 1 kredi, kredi azalınca nazik uyarı,
 #   günlük giriş takvim gününe bağlı.
-# - Onay paneli sağlık verisini ve ABD'ye aktarımı açıkça söyler, "16 yaşından büyüğüm" onayı ister.
+# - Onay paneli sağlık verisini ve ABD'ye aktarımı açıkça söyler, "16 yaşında ya da daha büyüğüm" onayı ister.
 # - "Her şeyi temizle" önce onay sorar ve fotoğraf/anahtar/onay dahil kişisel veriyi siler.
 # - Ayarlar → Veri ve gizlilik: uygulama içi Gizlilik politikası, Kullanım şartları, Destek.
 # - Premium/giriş/reklam arayüzü dürüst: "yakında" ve "demo reklam" ibareleri.
