@@ -1,12 +1,16 @@
 /* Adorn servis çalışanı: uygulamayı önbelleğe alır, internetsiz de açılır. */
 const CACHE = 'adorn-v31';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png'];
+// Çeviri dosyaları: internetsiz dil değişiminde de arayüz çevrili kalsın
+const L10N = ['tr', 'de', 'es', 'fr', 'it', 'pt', 'ru', 'ar', 'zh', 'ja', 'ko', 'fi', 'sv'].map((l) => `l10n/${l}.json`);
 
 self.addEventListener('install', (e) => {
   // Tarayıcının HTTP önbelleğini atla: kurulumda her zaman güncel dosyaları al
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))
+      .then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))
+        // Çeviriler de kurulumda alınır; biri alınamazsa kurulum yine de tamamlanır
+        .then(() => Promise.all(L10N.map((f) => c.add(new Request(f, { cache: 'reload' })).catch(() => {})))))
       .then(() => self.skipWaiting())
   );
 });
