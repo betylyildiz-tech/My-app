@@ -1,1 +1,48 @@
 /* 19. tur (g) — ikinci test turunda kalan sorunlar. Renk paleti değişmez. */
+
+/* Saç ve göz rengi aile sekmeleri: sığmayan sekme ekran dışında kalmaz, alt satıra sarar.
+   Tek satırda kapsül görünümü aynı kalır (44 px yükseklik, 22 px köşe). */
+:root:root .hair-fam {
+  flex-wrap: wrap;
+  overflow: visible;
+  border-radius: 22px;
+  row-gap: 2px;
+}
+:root:root .hair-fam button {
+  flex: 1 1 auto;
+  min-height: 36px;
+  height: auto;
+  max-width: 100%;
+  padding: 0 10px;
+}
+
+/* Ayarlar satırlarındaki düğmeler (Premium, Sil, Her şeyi temizle) hiçbir dilde kesilmez:
+   düğme daralmaz, metni sarabilir; yer yoksa satır düğmeyi alta alır. */
+:root:root:root:root .settings-row:has(> button) { flex-wrap: wrap; row-gap: 8px; }
+:root:root:root:root .settings-row:has(> button) > .settings-label,
+:root:root:root:root .settings-row:has(> button) > span:first-child { flex: 1 1 160px; min-width: 0; }
+:root:root:root:root .settings-row > button {
+  flex: 0 0 auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  text-align: center;
+  line-height: 1.25;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  margin-inline-start: auto;
+}
+:root:root:root:root .settings-row > button.premium-go { font-size: var(--text-sm, 0.875rem); }
+
+/* Arapça: glow-up penceresinin başlığı sağda (satır başı), kapatma düğmesi solda. */
+.glow-page-head > .dialog-title { margin-inline-end: auto; margin-inline-start: 0; text-align: start; }
+:root[dir=rtl] .glow-page-head { direction: rtl; }
+
+/* Ses stili satırı (seçici + örnek düğmesi): dar ekranda ve büyük yazıda alta sarar. */
+:root:root:root:root .settings-row:has(> .settings-inline) { flex-wrap: wrap; row-gap: 8px; }
+:root:root:root:root .settings-row > .settings-inline { max-width: 100%; min-width: 0; margin-inline-start: auto; }
+:root:root:root:root .settings-row > .settings-inline > select { min-width: 0; max-width: 100%; flex: 1 1 auto; }
+:root:root:root:root .settings-row > .settings-inline > button { flex: 0 0 auto; }
