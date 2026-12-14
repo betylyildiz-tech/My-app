@@ -1,0 +1,131 @@
+/* ===== On altıncı tur: referans görsellerinin stili, uygulamanın kendi renkleriyle =====
+   Kaynak: dört referans görseli (koyu "Gems" ekranı, pembe zemin üstünde cam kartlar,
+   "Frosted / Clear / Blur" buzlu cam örneği, ay kartları konsepti).
+   Renk paleti DEĞİŞMEZ: kahve, bej, mürekkep ve altın para olduğu gibi kalır. Alınan yalnızca
+   stil ve tarz:
+   - Buzlu cam kartlar: yarı saydam dolgu, arka plan bulanıklığı, üstten vuran ince ışık kenarı,
+     altında yumuşak, geniş gölge.
+   - Daha yuvarlak köşeler (22 px), kartlar arasında daha çok nefes.
+   - Kapsül düğmeler: açık temada kahve kapsül + beyaz yazı, koyu temada beyaz kapsül + koyu yazı.
+   - Premium kartında sağda beyaz, yuvarlak bir ok düğmesi ve kartın renginde hafif bir ışıma.
+   - Arkada, uygulamanın kendi tonlarında tek ve çok yumuşak bir ışık.
+   - Büyük, sıkı aralıklı başlık; büyük harfli küçük etiketler cümle düzeninde başlık oldu.
+   Geri almak için bu dosya build.sh'teki CSS listesinden çıkarılıp yeniden derlenir. */
+
+/* ---------------------------------------------------------------- Stil değişkenleri (renkler uygulamanınkiler) */
+:root:root:root:root {
+  --r16-glass: color-mix(in oklab, var(--surface, #fff) 64%, transparent);
+  --r16-edge: rgba(255, 255, 255, 0.9);
+  --r16-hair: var(--line);
+  --r16-shadow: 0 1px 1px rgba(26, 18, 11, 0.04), 0 18px 40px -26px rgba(26, 18, 11, 0.32);
+  --r16-pill: var(--tint);
+  --r16-pill-ink: var(--tint-on);
+  --r16-glow: color-mix(in oklab, var(--linen, #ead8c0) 55%, transparent);
+}
+:root:root:root:root[data-theme="dark"] {
+  --r16-glass: rgba(255, 255, 255, 0.06);
+  --r16-edge: rgba(255, 255, 255, 0.1);
+  --r16-shadow: 0 20px 40px -26px rgba(0, 0, 0, 0.9);
+  /* Koyu temada kapsül beyaz: bej kapsül yerine */
+  --r16-pill: #ffffff;
+  --r16-pill-ink: #15110e;
+  --r16-glow: rgba(60, 42, 33, 0.55);
+}
+
+/* ---------------------------------------------------------------- Zemin: tek, çok yumuşak ışık */
+:root:root:root:root .adorn-app {
+  background-image: radial-gradient(110% 48% at 85% -12%, var(--r16-glow), transparent 62%);
+  background-attachment: fixed;
+}
+
+/* ---------------------------------------------------------------- Buzlu cam yüzeyler */
+:root:root:root:root :is(.home-row, .credits-tasks li, .charge-task, .esc-glow, .escalator-profile, .account-card, .face-scan-entry, .glow-goal, .routine-list-item) {
+  background: var(--r16-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--r16-hair), inset 0 1px 0 var(--r16-edge), var(--r16-shadow);
+}
+:root:root:root:root :is(.home-row, .credits-tasks li) { border-radius: 22px; }
+:root:root:root:root .home-rows { gap: 10px; }
+:root:root:root:root .home-row { min-height: 58px; padding-inline: 16px 14px; }
+:root:root:root:root .home-row-icon { border-radius: 12px; }
+
+/* Paneller: renk aynı, üst kenarda ince ışık */
+:root:root:root:root :is(.credits-sheet, .welcome-card) {
+  box-shadow: inset 0 1px 0 var(--r16-edge), inset 0 0 0 1px var(--r16-hair), 0 30px 60px -30px rgba(26, 18, 11, 0.45);
+}
+
+/* Yazma çubuğu ve kredi sayacı: cam */
+:root:root:root:root .composer {
+  background: var(--r16-glass);
+  border-color: var(--r16-hair);
+  box-shadow: inset 0 1px 0 var(--r16-edge), var(--r16-shadow);
+}
+:root:root:root:root .coin-chip {
+  background: var(--r16-glass);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 0 0 1px var(--r16-hair), inset 0 1px 0 var(--r16-edge);
+}
+
+/* ---------------------------------------------------------------- Kapsül düğmeler */
+:root:root:root:root .credits-tasks li > button:not(:disabled) {
+  background: var(--r16-pill);
+  color: var(--r16-pill-ink);
+  border-radius: 999px;
+  box-shadow: none;
+  font-weight: 600;
+}
+:root:root:root:root .credits-tasks li > button { min-width: 76px; min-height: 36px; padding-inline: 18px; }
+:root:root:root:root .credits-tasks li > button:disabled {
+  background: var(--fill);
+  color: var(--ink-3);
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------- Premium kartı: yuvarlak ok ve ışıma */
+:root:root:root:root .credits-premium {
+  border-radius: 26px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 22px 50px -24px rgba(60, 42, 33, 0.8);
+}
+:root:root:root:root .credits-premium svg {
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3c2a21;
+}
+
+/* ---------------------------------------------------------------- Tipografi */
+/* Büyük, sıkı başlık; büyük harfli küçük etiketler cümle düzenine */
+:root:root:root:root .home-title {
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+:root:root:root:root .home-eyebrow {
+  text-transform: none;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+:root:root:root:root :is(.home-label, .credits-h) {
+  text-transform: none;
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+  color: var(--ink);
+}
+:root:root:root:root .credits-balance strong { letter-spacing: -0.04em; }
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:root:root:root :is(.home-row, .credits-tasks li, .composer, .coin-chip) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface);
+  }
+}
