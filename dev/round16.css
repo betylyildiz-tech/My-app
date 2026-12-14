@@ -1,0 +1,23 @@
+/* On altıncı tur: kredi kazanma düğmeleri.
+   Yazı 18 px'lik satır kutusunda yukarıda kalıyordu (üstte 7, altta 9 px); satır
+   yüksekliği yazı boyuna çekildi, harfler düğmenin tam ortasında. Düğmeler de
+   farklı genişlikteydi (İzle geniş, Al dar); hepsi aynı genişlikte, tek sütunda. */
+:root:root:root .credits-tasks li > button:not(.is-claimed) {
+  width: 84px !important;
+  min-width: 84px !important;
+  line-height: 1 !important;
+  padding: 1px 0 0 !important;
+  align-items: center;
+  justify-content: center;
+}
+/* Koyu temada bej yerine porselen: soğuk-nötr beyazdan açık griye inen hafif
+   bir parlaklık, üstte ince ışık kenarı. Düz kâğıt beyazı değil. */
+:root:root:root[data-theme="dark"] .credits-tasks li > button:not(:disabled):not(.is-claimed) {
+  background: linear-gradient(180deg, #fbfbfc 0%, #e4e4e8 100%) !important;
+  color: #1c1714 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.28) !important;
+}
