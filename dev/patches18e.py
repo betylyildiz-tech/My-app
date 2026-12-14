@@ -493,8 +493,8 @@ p("18e-kurslar-aciklama", """                          className: `sr-only`,
                           ),""")
 
 # Menü bir kaplama paneli: ekran okuyucuya ve odak yöneticisine modal diyalog olarak tanıtılır.
-p("18e-menu-diyalog", """            className: `escalator-panel ${t ? `is-closing` : ``}`,
-            "aria-label": I(`Beauty areas`),""", """            className: `escalator-panel ${t ? `is-closing` : ``}`,
+p("18e-menu-diyalog", """            className: `escalator-panel ${t ? `is-closing` : ``} ${h.length <= 3 ? `is-few` : ``}`,
+            "aria-label": I(`Beauty areas`),""", """            className: `escalator-panel ${t ? `is-closing` : ``} ${h.length <= 3 ? `is-few` : ``}`,
             role: `dialog`,
             "aria-modal": `true`,
             "aria-label": I(`Beauty areas`),""")
