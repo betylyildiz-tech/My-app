@@ -14,7 +14,7 @@ open("app.js", "w", encoding="utf-8").write(s[a:e])
 PY
 tools/node_modules/.bin/prettier --parser babel app.js > app.pretty.js
 python3 patches.py app.pretty.js app.patched.js
-python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css,round9.css,round10.css,round11.css,round12.css,round13.css pwa-head.html ../index.html
+python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css,round9.css,round10.css,round11.css,round12.css,round13.css,round15.css pwa-head.html ../index.html
 ```
 
 Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `CACHE` sürümünü bir artırın.
@@ -42,6 +42,8 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `patches11.py` + `round11.css` + `l10n_round11.py`: On birinci tur: saç renginde önce aile sekmesi (siyah, kahve, sarı, kızıl, gri), sonra o ailenin koyudan açığa üç tonluk büyük kaydırıcısı; "Bilmiyorum" önündeki soru işareti kaldırıldı; ölçü ve simetri geçişi. Metin renkleri tek sıcak tona (ana metin, %74 ve %60 ikincil) çekildi; yazı boyutları 11/13/15/17/22 ölçeğine, satır aralıkları 16/18/20/22 değerlerine oturtuldu; ana sayfa dipnotu kart kenarıyla hizalandı. Geri almak için `patches.py` içindeki patches11 satırı ve `build.sh` içindeki round11.css çıkarılıp yeniden derlenir.
 - `patches12.py` + `round12.css` + `l10n_round12.py`: On ikinci tur: göz rengine de aile + ton seçicisi (kahve, ela, yeşil, gri, mavi); "Bilmiyorum" testleri ait oldukları sorunun hemen altına taşındı (saç ve saç derisi testleri ikiye bölündü, makyaj kartına alt başlıklar eklendi); seri rozetindeki yıldız yumuşak, ortalı bir SVG oldu. Geri almak için `patches.py` içindeki patches12 satırı ve `build.sh` içindeki round12.css çıkarılıp yeniden derlenir.
 - `patches13.py` + `round13.css` + `l10n_round13.py`: On üçüncü tur: kredi ödülleri gerçek koşula bağlandı. Davet yalnızca Web Share başarılı dönerse, günlük giriş son alımdan tam 24 saat sonra (`adorn:checkin-at`), reklam 15 sn sayfa görünürken izlenirse, glow-up tıklama anında yeniden denetlenince kredi verir. Reklam kutusuna ilerleme çubuğu eklendi. Geri almak için `patches.py` içindeki patches13 satırı ve `build.sh` içindeki round13.css çıkarılıp yeniden derlenir.
+- `patches14.py` + `l10n_round14.py`: On dördüncü tur: kredi panelindeki günlük ödül satırı "Finish today’s glow-up" yerine "Complete today’s streak". Geri almak için `patches.py` içindeki patches14 satırı çıkarılıp yeniden derlenir.
+- `round15.css`: On beşinci tur (yalnızca CSS): kredi parası ortalandı ve kalınlığı inceltildi, "a" harfi gömülü sabit yazı tipiyle ("Adorn Num", Nunito ExtraBold, SIL OFL, birkaç karaktere indirilmiş); kredi ve seri rakamları kahve tonunda, yarı kalın. Geri almak için `build.sh` içindeki round15.css çıkarılıp yeniden derlenir.
 - Giriş kimlikleri, sunucu adresi ve ödeme kimlikleri kökteki `config.js` dosyasında. Gizli anahtarlar oraya yazılmaz; bkz. `../docs/CANLIYA-GECIS.md`.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.
