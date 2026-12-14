@@ -1,1 +1,82 @@
 /* 19. tur (h) — ikinci test turunda kalan sorunlar. Renk paleti değişmez. */
+
+/* ---------------------------------------------------------------- onay paneli: yaş kutusu yapışkan çubukta */
+:root:root:root:root .adorn-sheet-actions.has-age { padding-top: 6px; }
+:root:root:root:root .adorn-sheet-actions .adorn-sheet-age {
+  margin: 0 0 4px; padding: 10px 14px; min-height: 44px; box-sizing: border-box;
+  border: 1.5px solid transparent;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+:root:root:root:root .adorn-sheet-age.is-nudged {
+  border-color: var(--tint, var(--primary));
+  background: color-mix(in srgb, var(--tint, var(--primary)) 10%, transparent);
+  animation: adorn-age-nudge .36s ease;
+}
+.adorn-sheet-hint {
+  margin: 0 4px 2px; font-size: 13px; line-height: 18px; font-weight: 500;
+  color: var(--tint, var(--foreground));
+}
+/* Pasif görünür ama basılabilir: basınca ipucu çıkar. */
+:root:root:root:root .adorn-sheet-actions button.is-waiting { opacity: 0.55; }
+@keyframes adorn-age-nudge { 0%, 100% { transform: none; } 30% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .adorn-sheet-age.is-nudged { animation: none; } }
+/* Kısa ve yatay ekranda çubuk alçak kalsın: düğmeler yan yana. */
+@media (max-height: 520px) {
+  :root:root:root:root .adorn-sheet-actions.has-age { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; row-gap: 6px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  :root:root:root:root .adorn-sheet-actions.has-age > :is(.adorn-sheet-age, .adorn-sheet-hint) { grid-column: 1 / -1; }
+  :root:root:root:root .adorn-sheet-actions.has-age button { min-height: 44px; }
+}
+
+/* ---------------------------------------------------------------- menü altı: simge + küçük görünür etiket */
+:root:root:root:root .escalator-tools { gap: 4px; }
+:root:root:root:root .escalator-tools button.esc-tool {
+  width: auto; height: auto; min-width: 48px; min-height: 44px; padding: 4px 6px 2px;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-radius: 14px !important;
+}
+.esc-tool-label {
+  font-size: 11px; line-height: 13px; font-weight: 500; letter-spacing: 0;
+  color: var(--muted-foreground); white-space: nowrap; max-width: 76px; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------------- tepsi tutamacı: üç nokta → ok çapraz geçişi */
+:root:root:root:root .header-tray-handle > svg { grid-area: 1 / 1; }
+:root:root:root:root .header-tray-handle > .tray-dots { width: 20px; height: 20px; rotate: none; opacity: calc(1 - var(--p, 0)); }
+:root:root:root:root .header-tray-handle > .tray-chev { opacity: var(--p, 0); }
+
+/* ---------------------------------------------------------------- profil: hap ve alt düğmeler en az 44 pt */
+:root:root:root:root :is(.chip-row, .chips) { row-gap: 10px; }
+:root:root:root:root :is(.chip-row, .chips) .chip { position: relative; overflow: visible; }
+:root:root:root:root :is(.chip-row, .chips) .chip::before {
+  content: ""; display: block; position: absolute; pointer-events: auto; background: none;
+  left: 0; right: 0; top: min(0px, calc(50% - 22px)); bottom: min(0px, calc(50% - 22px));
+}
+:root:root:root:root .form-actions button { min-height: 44px; height: auto; }
+
+/* ---------------------------------------------------------------- %200 yakınlaştırma: yazma ipucu kesilmez
+   Çok dar genişlikte yazı alanı tam satır, düğmeler altında sağa yaslı. */
+@media (max-width: 260px) {
+  :root:root:root:root .composer { flex-wrap: wrap; row-gap: 2px; }
+  :root:root:root:root .composer textarea { flex: 1 0 100%; min-width: 0; padding-right: 8px; }
+  :root:root:root:root .composer textarea + button, :root:root:root:root .composer textarea ~ input + button { margin-left: auto; }
+}
+
+/* ---------------------------------------------------------------- bildirimler paneli örtmesin */
+/* Paylaşım kartı açıkken bildirim gizlenir (kaybolmaz; kart kapanınca görünür). */
+body:has(.share-overlay) [data-sonner-toaster] { visibility: hidden; }
+/* Tanıtım turu açıkken bildirim ekranın üstüne taşınır; tur kartı ve düğmeleri açıkta kalır. */
+body:has(.tour) [data-sonner-toaster][data-y-position=bottom] {
+  bottom: auto !important; top: calc(env(safe-area-inset-top, 0px) + 64px) !important;
+}
+body:has(.tour) [data-sonner-toaster][data-y-position=bottom] [data-sonner-toast] { bottom: auto; top: 0; --lift: 1; }
+
+/* ---------------------------------------------------------------- ana ekranın altında menü kısayolu */
+.home-menu-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 14px 0 0; padding: 0 16px 0 12px;
+  width: fit-content; max-width: 100%; align-self: flex-start; justify-self: start;
+  border: 0; border-radius: var(--r-pill, 999px); cursor: pointer;
+  background: var(--l-card, var(--secondary)); box-shadow: inset 0 0 0 1px var(--l-border, transparent);
+  color: var(--foreground); font: inherit; font-size: 15px; line-height: 20px; font-weight: 500;
+}
+.home-menu-link svg { width: 18px; height: 18px; color: var(--muted-foreground); flex: none; }
+.home-menu-link:focus-visible { outline: 2px solid var(--tint, var(--ring)); outline-offset: 2px; }
