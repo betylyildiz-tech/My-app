@@ -1,6 +1,6 @@
 /* Adorn servis çalışanı: uygulamayı önbelleğe alır, internetsiz de açılır. */
 const CACHE = 'adorn-v33';
-const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png'];
+const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png', 'privacy.html', 'terms.html'];
 // Çeviri dosyaları: internetsiz dil değişiminde de arayüz çevrili kalsın
 const L10N = ['tr', 'de', 'es', 'fr', 'it', 'pt', 'ru', 'ar', 'zh', 'ja', 'ko', 'fi', 'sv'].map((l) => `l10n/${l}.json`);
 
