@@ -54,9 +54,14 @@ window.ADORN_CONFIG = {
   },
 
   legal: {
-    // App Store, gizlilik politikası ve destek için herkese açık bir adres ister
-    privacyPolicyUrl: '',
-    termsUrl: '',
+    // App Store, gizlilik politikası ve destek için herkese açık bir adres ister.
+    // privacy.html / terms.html bu config'i okur; aşağıdaki alanlar boşken "uygulama içi Destek"e yönlendirir.
+    privacyPolicyUrl: 'https://betylyildiz-tech.github.io/My-app/privacy.html',
+    termsUrl: 'https://betylyildiz-tech.github.io/My-app/terms.html',
+    // Veri sorumlusunun adı ve adresi (KVKK / GDPR). Doluyken politika sayfalarında ve uygulamada gösterilir.
+    controllerName: '',
+    controllerAddress: '',
+    // Gizlilik başvuruları ve destek için e-posta
     supportEmail: ''
   },
 

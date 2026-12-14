@@ -10,6 +10,46 @@
 <!-- Merkezi yapılandırma: anahtarlar, sunucu adresi, ödeme ve giriş kimlikleri (bkz. config.js) -->
 <script src="config.js"></script>
 <script>
+// İçerik güvenlik politikası (CSP): sayfa yalnızca kendi dosyalarını, Claude API'sini ve config.js'te
+// tanımlı sunucuyu kullanabilir. config.js'e göre kurulduğu için meta etiketi burada üretilir.
+// (frame-ancestors / report-uri meta etiketinde geçersizdir, bu yüzden yoktur.)
+(function () {
+  var C = window.ADORN_CONFIG || {}, api = C.api || {}, auth = C.auth || {};
+  var origin = function (u) { try { return new URL(u).origin; } catch (e) { return ''; } };
+  var connect = ["'self'", 'https://api.anthropic.com'], script = ["'self'", "'unsafe-inline'"];
+  var style = ["'self'", "'unsafe-inline'"], img = ["'self'", 'data:', 'blob:'], frame = [], form = ["'self'"];
+  if (api.baseUrl && origin(api.baseUrl)) connect.push(origin(api.baseUrl));
+  if (auth.googleClientId) {
+    script.push('https://accounts.google.com'); style.push('https://accounts.google.com');
+    connect.push('https://accounts.google.com', 'https://www.googleapis.com');
+    frame.push('https://accounts.google.com'); img.push('https://*.googleusercontent.com');
+  }
+  if (auth.appleClientId) {
+    script.push('https://appleid.cdn-apple.com'); frame.push('https://appleid.apple.com');
+    form.push('https://appleid.apple.com');
+  }
+  var csp = [
+    "default-src 'self'",
+    'script-src ' + script.join(' '),
+    'style-src ' + style.join(' '),
+    'img-src ' + img.join(' '),
+    "font-src 'self' data:",
+    "media-src 'self' data: blob:",
+    'connect-src ' + connect.join(' '),
+    "worker-src 'self'",
+    "manifest-src 'self'",
+    'frame-src ' + (frame.length ? frame.join(' ') : "'none'"),
+    "object-src 'none'",
+    "base-uri 'self'",
+    'form-action ' + form.join(' ')
+  ].join('; ');
+  var m = document.createElement('meta');
+  m.httpEquiv = 'Content-Security-Policy';
+  m.content = csp;
+  document.head.appendChild(m);
+})();
+</script>
+<script>
 (function () {
   // GitHub Pages statik barındırmadır, /api sunucusu yoktur. Uygulamanın /api isteklerini burada karşıla:
   // Ayarlar'da bir Claude API anahtarı kayıtlıysa sohbeti doğrudan Claude'a gönder (canlı yanıt),
