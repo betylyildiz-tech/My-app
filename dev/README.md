@@ -14,7 +14,7 @@ open("app.js", "w", encoding="utf-8").write(s[a:e])
 PY
 tools/node_modules/.bin/prettier --parser babel app.js > app.pretty.js
 python3 patches.py app.pretty.js app.patched.js
-python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css,round9.css,round10.css,round11.css,round12.css,round13.css,round15.css,round16.css pwa-head.html ../index.html
+python3 build.py prototip.html app.patched.js additions.css,face.css,round4.css,round5.css,round6.css,round7.css,round8.css,round9.css,round10.css,round11.css,round12.css,round13.css,round15.css,round16.css,round17.css pwa-head.html ../index.html
 ```
 
 Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `CACHE` sürümünü bir artırın.
@@ -45,6 +45,7 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `patches14.py` + `l10n_round14.py`: On dördüncü tur: kredi panelindeki günlük ödül satırı "Finish today’s glow-up" yerine "Complete today’s streak". Geri almak için `patches.py` içindeki patches14 satırı çıkarılıp yeniden derlenir.
 - `round15.css`: On beşinci tur (yalnızca CSS): kredi parası ortalandı ve kalınlığı inceltildi, "a" harfi gömülü sabit yazı tipiyle ("Adorn Num", Nunito ExtraBold, SIL OFL, birkaç karaktere indirilmiş); kredi ve seri rakamları kahve tonunda, yarı kalın. Geri almak için `build.sh` içindeki round15.css çıkarılıp yeniden derlenir.
 - `round16.css`: On altıncı tur (yalnızca CSS): "Referans" görsellerinin stili, uygulamanın kendi renkleriyle. Palet değişmez; buzlu cam kartlar, 22 px köşeler, kapsül kredi düğmeleri (koyu temada beyaz), Premium kartında yuvarlak ok, hafif arka plan ışığı, cümle düzeninde bölüm başlıkları. Geri almak için `build.sh` içindeki round16.css çıkarılıp yeniden derlenir.
+- `patches15.py` + `round17.css` + `l10n_round17.py`: On yedinci tur: üst çubuktaki ok tepsisi sürüklenirken veya açıkken kredi parası (`.coin-chip`) tamamen gizlenir, üst üste binme olmaz; ürün ekleme alanındaki kamera düğmesi imza kamera simgesini (`yc`, `camera`) kullanır; ürün adı yer tutucusu marka örneği yerine yalnızca "Product name". Geri almak için `patches.py` içindeki patches15 satırı ve `build.sh` içindeki round17.css çıkarılıp yeniden derlenir.
 - Giriş kimlikleri, sunucu adresi ve ödeme kimlikleri kökteki `config.js` dosyasında. Gizli anahtarlar oraya yazılmaz; bkz. `../docs/CANLIYA-GECIS.md`.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.
