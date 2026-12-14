@@ -26,17 +26,16 @@
   margin-top: calc(var(--coin) * -0.04);
 }
 
-/* Rakamlar: sistem yazısı kalır; saf siyah ve kalın yerine sıcak kahve ve normal ağırlık */
+/* Rakamlar: sistem yazısı kalır; saf siyah ve kalın yerine sıcak kahve ve yarı kalın */
 :root:root:root .credits-balance strong,
 :root:root:root .flame-ring-count strong,
 :root:root:root .glow-v2 .flame-ring-count strong,
 :root:root:root .esc-glow-count {
-  font-weight: 400;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: #4a3328;
 }
-:root:root:root .credits-balance strong { font-size: 52px; }
 :root:root:root[data-theme="dark"] .credits-balance strong,
 :root:root:root[data-theme="dark"] .flame-ring-count strong,
 :root:root:root[data-theme="dark"] .glow-v2 .flame-ring-count strong,
