@@ -1,23 +1,23 @@
-# On dördüncü turun yeni metinlerini l10n/*.json dosyalarına ekler (İngilizce metin → çeviri).
+# On dördüncü turun yeni metnini l10n/*.json dosyalarına ekler (İngilizce metin → çeviri).
 # Kullanım: python3 dev/l10n_round14.py   (tekrar çalıştırmak güvenlidir)
 import json, os
 
 L10N = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "l10n")
-K = ["Your streak", "Start your streak", "Start a streak"]
+K = ["Complete today’s streak"]
 T = {
-    "tr": ["Serin", "Serini başlat", "Seri başlat"],
-    "de": ["Deine Serie", "Starte deine Serie", "Serie starten"],
-    "es": ["Tu racha", "Empieza tu racha", "Empezar una racha"],
-    "fr": ["Ta série", "Commence ta série", "Commencer une série"],
-    "it": ["La tua serie", "Inizia la tua serie", "Inizia una serie"],
-    "pt": ["Sua sequência", "Comece sua sequência", "Começar uma sequência"],
-    "ru": ["Твоя серия", "Начни свою серию", "Начать серию"],
-    "ar": ["سلسلتك", "ابدأ سلسلتك", "ابدأ سلسلة"],
-    "zh": ["你的连续打卡", "开始连续打卡", "开始连续打卡"],
-    "ja": ["あなたの連続記録", "連続記録をはじめる", "連続記録をはじめる"],
-    "ko": ["나의 연속 기록", "연속 기록 시작하기", "연속 기록 시작"],
-    "fi": ["Sarjasi", "Aloita sarja", "Aloita sarja"],
-    "sv": ["Din streak", "Starta din streak", "Starta en streak"],
+    "tr": ["Bugünkü serini tamamla"],
+    "de": ["Schließe die heutige Serie ab"],
+    "es": ["Completa la racha de hoy"],
+    "fr": ["Termine la série du jour"],
+    "it": ["Completa la serie di oggi"],
+    "pt": ["Complete a sequência de hoje"],
+    "ru": ["Заверши сегодняшнюю серию"],
+    "ar": ["أكمل سلسلة اليوم"],
+    "zh": ["完成今天的连续打卡"],
+    "ja": ["今日の連続記録を達成"],
+    "ko": ["오늘의 연속 기록 완료하기"],
+    "fi": ["Täytä päivän sarja"],
+    "sv": ["Klara dagens streak"],
 }
 for lang, vals in T.items():
     path = os.path.join(L10N, f"{lang}.json")
