@@ -1,0 +1,196 @@
+/* 18. tur (e) — 100 sanal kullanıcı testinin düzeltmeleri. Renk paleti değişmez. */
+/* Alan: yerleşim, tema ve erişilebilirlik. Yüksek özgüllük (:root x4) önceki turların kurallarını geçmek için. */
+
+/* ---------------------------------------------------------------- yazı boyutu
+   Kök yazı boyutu tarayıcı/sistem ayarından gelir (100%). CSS'teki px yazı boyutları açılışta rem'e çevrilir
+   (patches18e: __remify), bu yüzden ölçek (11/13/15/17/22) oranlarıyla birlikte büyür.
+   Ayarlar → Yazı boyutu: Standart / Büyük / Çok büyük. */
+html { font-size: 100%; }
+html[data-text-size="large"] { font-size: 112.5%; }
+html[data-text-size="xlarge"] { font-size: 125%; }
+
+.ts-glyph { display: inline-block; width: 1em; font-weight: 650; line-height: 1; text-align: center; }
+.ts-glyph.ts-standard { font-size: 0.6875rem; }
+.ts-glyph.ts-large { font-size: 0.8125rem; }
+.ts-glyph.ts-xlarge { font-size: 0.9375rem; }
+
+/* ---------------------------------------------------------------- Ayarlar: tema ve yazı boyutu satırları
+   Üç seçenekli seçiciler etiketin altına, tam genişlikte; dar ekranda ve büyük yazıda taşmaz. */
+:root:root:root:root .settings-row:has(> .theme-selector) { flex-direction: column; align-items: stretch; gap: 10px; }
+:root:root:root:root .settings-row > .theme-selector {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; box-sizing: border-box;
+}
+:root:root:root:root .settings-row > .theme-selector button {
+  min-width: 0; height: auto; min-height: 36px; padding: 6px 6px; white-space: normal; line-height: 1.2; text-align: center;
+  flex-direction: column; gap: 2px;
+}
+/* Dil seçicisi gibi satırlar sığmazsa alt satıra geçer; etiket seçicinin altında ezilmez. */
+:root:root:root:root .settings-row:has(> select) { flex-wrap: wrap; row-gap: 8px; }
+:root:root:root:root .settings-row:has(> select) > span { flex: 1 0 auto; }
+:root:root:root:root .settings-row > select { max-width: 100%; min-width: 0; }
+:root:root:root:root .settings-row > .settings-label { min-width: 0; flex: 1 1 auto; }
+
+/* ---------------------------------------------------------------- ana sayfa: Quick start satırları iki satıra sarar */
+:root:root:root:root .home-row-text {
+  white-space: normal; text-overflow: clip; overflow-wrap: break-word;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+:root:root:root:root .home-row { height: auto; }
+
+/* ---------------------------------------------------------------- sohbet: ürün tablosu
+   Ürün adları harf harf bölünmez; dar tabloda (büyük yazı, %200 yakınlaştırma) uygunluk çubuğu adın altına iner. */
+:root:root:root:root .pick-table { container-type: inline-size; }
+:root:root:root:root .pick-row-name strong { overflow-wrap: break-word; hyphens: auto; }
+:root:root:root:root .pick-row-name :is(small, em) { overflow-wrap: break-word; }
+@container (max-width: 330px) {
+  :root:root:root:root .pick-table-head { grid-template-columns: minmax(0, 1fr) auto; }
+  :root:root:root:root .pick-table-head span:last-child { grid-column: auto; }
+  :root:root:root:root .pick-row {
+    grid-template-columns: minmax(0, 1fr) 34px;
+    grid-template-areas: "name add" "fit fit";
+    row-gap: 8px;
+  }
+  :root:root:root:root .pick-row > :nth-child(1) { grid-area: name; }
+  :root:root:root:root .pick-row > :nth-child(2) { grid-area: fit; }
+  :root:root:root:root .pick-row > :nth-child(3) { grid-area: add; align-self: start; }
+  :root:root:root:root .pick-row-fit { flex-direction: row-reverse; align-items: center; gap: 10px; }
+  :root:root:root:root .pick-row-fit i { flex: 1 1 auto; width: auto; }
+}
+
+/* ---------------------------------------------------------------- yapay zekâ onayı ve karşılama: düğmeler hep görünür
+   Metin kaydırılan alanda kalır, eylem düğmeleri panelin altına yapışır. */
+:root:root:root:root .adorn-sheet { padding-bottom: 0; }
+:root:root:root:root .adorn-sheet-actions {
+  position: sticky; bottom: 0; z-index: 2;
+  margin: 22px -24px 0; padding: 10px 24px calc(18px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface, var(--card));
+}
+:root:root:root:root .adorn-sheet-actions::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 22px; pointer-events: none;
+  background: linear-gradient(to top, var(--surface, var(--card)), transparent);
+}
+:root:root:root:root .welcome-card { max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; padding-bottom: 0; }
+:root:root:root:root .welcome-actions {
+  position: sticky; bottom: 0; z-index: 2;
+  margin: 18px -24px 0; padding: 10px 24px 22px;
+  background: var(--paper, var(--card));
+}
+:root:root:root:root .welcome-actions::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 18px; pointer-events: none;
+  background: linear-gradient(to top, var(--paper, var(--card)), transparent);
+}
+
+/* Uzun çeviri ya da büyük yazıda düğme metni kırpılmaz, iki satıra sarar. */
+:root:root:root:root :is(.adorn-sheet-actions, .welcome-actions) button { white-space: normal; height: auto; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; }
+
+/* ---------------------------------------------------------------- kredi paneli: dar ekranda görev satırı sarar,
+   metin kelime kelime kırılmaz */
+:root:root:root:root .credits-tasks li { flex-wrap: wrap; row-gap: 8px; }
+:root:root:root:root .credits-task-text { flex: 1 1 8.5rem; }
+:root:root:root:root .credits-tasks li > .credits-reward { margin-left: auto; }
+
+/* ---------------------------------------------------------------- onboarding: kısa ekranda sıkı düzen,
+   yatay telefonda iki seçenek yan yana */
+@media (max-height: 480px) {
+  :root:root:root:root .onboarding-step { padding-top: 4px; }
+  :root:root:root:root .onboarding-step > .wordmark { margin-bottom: 14px; }
+  :root:root:root:root .onboarding-options { margin-top: 16px; }
+}
+@media (max-height: 480px) and (min-width: 560px) {
+  :root:root:root:root .onboarding-options { flex-direction: row; align-items: stretch; margin-top: 16px; }
+  :root:root:root:root .onboarding-options > * { flex: 1 1 0; min-width: 0; }
+}
+
+/* ---------------------------------------------------------------- üst çubuk: çok dar ekranda (%200) logo paranın altına girmez */
+:root:root:root:root .header-brand { flex-shrink: 0; }
+:root:root:root:root .header-brand .header-icon { flex-shrink: 0; }
+@media (max-width: 250px) {
+  :root:root:root:root .app-header { padding-left: 6px; padding-right: 6px; gap: 4px; }
+  :root:root:root:root .header-brand { gap: 2px; }
+  :root:root:root:root .coin-chip { padding-left: 5px; padding-right: 7px; gap: 4px; }
+}
+
+/* ---------------------------------------------------------------- menü: konu kartı ve alt satır dar ekranda sığar */
+/* Kaydırıcı konumlandırılmış kap olur: odaklı kart (offsetTop) panelin değil kaydırıcının içinde ölçülür,
+   böylece kısa ekranda kart ortalanır, üstten kırpılmaz. */
+:root:root:root:root .escalator { position: relative; }
+:root:root:root:root .escalator { --slot: max(88px, calc(88px + (1rem - 16px) * 6)); }
+:root:root:root:root .esc-info { flex: 0 1 auto; min-width: 0; max-width: 220px; margin-right: 56px; overflow-wrap: break-word; }
+:root:root:root:root .escalator-foot { flex-wrap: wrap; row-gap: 8px; }
+:root:root:root:root .escalator-profile { flex: 1 1 150px; min-width: 0; }
+:root:root:root:root .escalator-profile > span { min-width: 0; overflow-wrap: break-word; }
+:root:root:root:root .escalator-tools { margin-left: auto; }
+/* Kısa panelde (yatay telefon, %200) glow-up kartı profil satırının üstüne binmez; panel kaydırılır. */
+@media (max-height: 600px) {
+  :root:root:root:root .escalator-panel { overflow-y: auto; overscroll-behavior: contain; }
+  :root:root:root:root .escalator-glow { flex: 0 0 auto; }
+  :root:root:root:root .escalator {
+    flex: 1 0 calc(var(--slot) * 2.2);
+    -webkit-mask-image: linear-gradient(#0000 0, #000 7% 93%, #0000 100%);
+    mask-image: linear-gradient(#0000 0, #000 7% 93%, #0000 100%);
+  }
+}
+@media (max-width: 340px) {
+  :root:root:root:root .esc-info { transform: translate(8px) translateY(4px); margin-right: 16px; }
+  :root:root:root:root .esc-info.is-open { transform: translate(8px); }
+}
+@media (max-width: 240px) {
+  :root:root:root:root .esc-row { gap: 6px; }
+  :root:root:root:root .esc-info, :root:root:root:root .esc-info.is-open { transform: none; margin-right: 2px; padding-left: 10px; padding-right: 10px; }
+}
+
+/* ---------------------------------------------------------------- kontrast
+   "Not medical advice": ikincil metin kademesine (aynı ton, daha koyu). Ödül rakamları: altının koyusu. */
+:root:root:root:root .med-note-toggle { color: var(--l-text-2); }
+:root:root:root:root:not([data-theme="dark"]) .credits-reward { color: #88631b; }
+
+/* ---------------------------------------------------------------- odak halkaları (paletten: --tint) */
+:root:root:root:root .composer:has(textarea:focus-visible) { outline: 2px solid var(--tint); outline-offset: 2px; }
+:root:root:root:root .composer textarea:focus-visible { outline: none; }
+:root:root:root:root :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus-visible {
+  outline: 2px solid var(--tint); outline-offset: 2px;
+}
+:where(button, [role="button"], a[href], summary):focus-visible { outline: 2px solid var(--tint); outline-offset: 2px; }
+:root:root:root:root .account-photo-actions button:focus-visible { outline: 2px solid var(--tint); outline-offset: 2px; border-radius: 6px; }
+/* Odak yöneticisinin taşıdığı odak: diyalog kabı ve soru başlığı halka göstermez (etkileşimli değiller). */
+:root:root:root:root [role="dialog"][tabindex="-1"]:focus,
+:root:root:root:root .onboarding-step :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
+
+/* ---------------------------------------------------------------- dokunma hedefleri: en az 44x44
+   Görsel boyut aynı kalır; isabet alanı görünmez bir ::before ile büyür (::after tüm düğmelerde dalga efekti). */
+:root:root:root:root :is(.header-brand .header-icon, .header-tray .header-icon, .coin-chip, .wordmark-btn,
+  .dialog-heading button, .credits-head button, .escalator-tools button, .tour-actions button,
+  .med-note-toggle, .account-photo-actions button, .composer button, .pick-add, .theme-selector button,
+  .unsure-btn, .credits-tasks button, .text-action, .assistant-actions button) { position: relative; overflow: visible; }
+:root:root:root:root :is(.header-brand .header-icon, .header-tray .header-icon, .coin-chip, .wordmark-btn,
+  .dialog-heading button, .credits-head button, .escalator-close, .escalator-tools button, .tour-actions button,
+  .med-note-toggle, .account-photo-actions button, .composer button, .pick-add, .theme-selector button,
+  .unsure-btn, .credits-tasks button, .text-action, .assistant-actions button):not(.button-glass)::before {
+  content: ""; display: block; position: absolute; pointer-events: auto; background: none;
+  top: min(0px, calc(50% - 22px)); bottom: min(0px, calc(50% - 22px));
+  left: min(0px, calc(50% - 22px)); right: min(0px, calc(50% - 22px));
+}
+:root:root:root:root .header-tray-handle { overflow: visible; }
+:root:root:root:root .header-tray-handle::before {
+  content: ""; display: block; position: absolute; inset: -6px; border-radius: 50%;
+}
+button { -webkit-touch-callout: none; }
+
+/* ---------------------------------------------------------------- simge düğmelerinin küçük etiketi */
+.a11y-tip {
+  position: fixed; z-index: 2147483000; pointer-events: none; max-width: min(240px, calc(100vw - 16px));
+  padding: 5px 10px; border-radius: 999px; box-sizing: border-box;
+  background: var(--tint, #3c2a21); color: var(--tint-on, #fff);
+  font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: -0.006em; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 8px 20px -10px #1a120b80;
+  animation: a11y-tip-in 0.14s ease-out both;
+}
+@keyframes a11y-tip-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------- hareket ve kaydırma */
+html { scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 120px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .a11y-tip { animation: none; }
+}

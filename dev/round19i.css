@@ -1,0 +1,35 @@
+/* 19. tur (i) — ikinci test turunda kalan sorunlar. Renk paleti değişmez. */
+
+/* Ana ekran seri çipi: selamlamanın yanında küçük cam kapsül, alev + gün sayısı */
+.home-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.home-title-row .home-title { margin: 0; min-width: 0; }
+.home-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 14px 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--r16-glass, var(--fill));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 0 0 1px var(--r16-hair, transparent), inset 0 1px 0 var(--r16-edge, transparent);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.home-streak:active { transform: scale(0.96); }
+.home-streak svg { width: 16px; height: 18px; fill: var(--flame-2); }
+
+/* Ayarlar: anahtarın yalnızca test için tarayıcıda durduğu notu */
+.claude-key .claude-key-note { display: block; margin-top: 4px; opacity: 0.8; }

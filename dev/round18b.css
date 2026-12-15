@@ -1,0 +1,6 @@
+/* 18. tur (b) — 100 sanal kullanıcı testinin düzeltmeleri. Renk paleti değişmez. */
+
+/* Makyaj kapalıyken menüde az alan kalır: katalog kısalır, glow-up kartı ayırıcının hemen altına oturur.
+   (Katalog yukarıdan konumlanmalı: kaydırma hesabı panel içindeki konuma bağlı.) */
+:root:root:root .escalator-panel.is-few .escalator { height: min(34%, 240px); }
+:root:root:root .escalator-panel.is-few .escalator-glow { align-items: flex-start; padding-top: 18px; }

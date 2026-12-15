@@ -1,0 +1,78 @@
+/* 18. tur (a) — 100 sanal kullanıcı testinin düzeltmeleri. Renk paleti değişmez. */
+
+/* ---------------------------------------------------------------- Onboarding dil seçici */
+/* Skip ile aynı sessiz dil: mürekkep tonu, kapsül, buzlu cam; yerel seçim listesi görünmez üst katmanda */
+.onboarding-lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  color: var(--ink-2, var(--muted-foreground));
+  background: color-mix(in oklab, var(--paper, #fff) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 0 0 0.5px color-mix(in oklab, currentColor 22%, transparent);
+  font-size: 15px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.onboarding-lang:active { transform: scale(0.95); }
+.onboarding-lang svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  flex: none;
+}
+.onboarding-lang::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline-start: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  opacity: 0.7;
+}
+.onboarding-lang select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px; /* iOS yakınlaştırmasın */
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.onboarding-lang:focus-within { outline: 2px solid color-mix(in oklab, var(--tint) 60%, transparent); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- Sağdan sola (Arapça) */
+/* Üst bar ve menü de aynalanır (prototip bunları LTR'ye zorluyordu; sayfa içi RTL iken kabuk karışık duruyordu) */
+:root:root[dir=rtl] .app-header { direction: rtl; }
+:root:root[dir=rtl] .app-header .coin-chip { margin-left: 6px; margin-right: auto; }
+/* Tepsi (sürükleyerek açılan hızlı düğmeler) iç düzeni LTR kalır; görünür alan tutamacın sağına alınır */
+:root:root[dir=rtl] .app-header .header-tray { direction: ltr; }
+:root:root:root[dir=rtl] .app-header .header-tray-viewport { right: auto; left: 38px; justify-content: flex-start; }
+/* Menü (yürüyen merdiven) konumları JS ile soldan hesaplanır, LTR kalır; içindeki metin blokları ve alt çubuk RTL */
+:root:root[dir=rtl] :is(.esc-glow, .escalator-foot) { direction: rtl; }
+
+/* Glow-up hedef kartları: metin başlangıca, oklar okuma yönüne */
+:root:root[dir=rtl] .glow-goal { text-align: start; }
+:root:root[dir=rtl] :is(.glow-goal-go svg, .esc-glow-chevron, .credits-premium > svg, .credits-premium button svg) { transform: scaleX(-1); }
+
+/* Kredi ödülü "+4": sayı yalıtılır, Arapçada "4+" görünmez */
+.credits-reward { direction: ltr; unicode-bidi: isolate; }
+
+/* Hesap silme listesi: madde işareti metnin başında */
+:root:root[dir=rtl] .adorn-sheet-list li { padding-left: 0; padding-right: 18px; }
+:root:root[dir=rtl] .adorn-sheet-list li::before { left: auto; right: 2px; }
+
+/* API anahtarı alanı: yer tutucu ve imleç soldan sağa */
+input[dir=ltr] { text-align: left; }
