@@ -12,12 +12,13 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0f0d0c;--card:rgba(255,255,255,.06);--ink:#f1ebe3;--ink2:rgba(241,235,227,.74);--ink3:rgba(241,235,227,.6);--tint:#ead8c0;--gold:#d1bb9e;--hair:rgba(255,245,235,.12)}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
+h1,h2,p,li,footer a{overflow-wrap:break-word;hyphens:auto}
 body{font:400 1rem/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Hanken Grotesk",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:max(24px,env(safe-area-inset-top)) 16px 48px}
 main{max-width:640px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
 .wordmark{font-size:1.5rem;font-weight:650;letter-spacing:-.04em;color:var(--tint);text-decoration:none}
-.lang{position:relative;display:inline-flex;align-items:center;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair)}
-.lang select{appearance:none;-webkit-appearance:none;min-height:40px;padding:0 34px 0 16px;border:0;border-radius:999px;background:transparent;color:var(--tint);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.lang{position:relative;display:inline-flex;max-width:100%;align-items:center;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair)}
+.lang select{max-width:100%;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;min-height:40px;padding:0 34px 0 16px;border:0;border-radius:999px;background:transparent;color:var(--tint);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
 .lang::after{content:"";position:absolute;inset-inline-end:15px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid var(--tint);border-bottom:1.5px solid var(--tint);transform:rotate(45deg);pointer-events:none}
 [dir=rtl] .lang select{padding:0 16px 0 34px}
 .lang select:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
@@ -335,7 +336,7 @@ footer{margin-top:24px;font-size:.8125rem;color:var(--ink3);display:flex;gap:16p
 <footer><a data-k="privacy.html" href="privacy.html?lang=sv">Integritetspolicy</a><a data-k="terms.html" href="terms.html?lang=sv">Allmänna villkor</a><a data-k="./" href="./">Öppna Adorn</a></footer></div>
 </main>
 <script>
-// Bu sayfa l10n/*.json'daki uygulama içi metinlerden dev/l10n_round20k.py ile üretilir; elle düzenleme.
+// Bu sayfa l10n/*.json'daki uygulama içi metinlerden dev/l10n_round20k.py (stil: dev/l10n_round21m.py) ile üretilir; elle düzenleme.
 // Dil sırası: ?lang= → uygulamanın dili (localStorage adorn:lang) → cihaz dili → İngilizce.
 // Veri sorumlusu ve iletişim config.js (legal) alanlarından okunur; boşken uygulama içi Destek'e yönlendirilir.
 (function () {
