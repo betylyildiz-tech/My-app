@@ -16,16 +16,19 @@ body{font:400 1rem/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica
 main{max-width:640px;margin:0 auto}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
 .wordmark{font-size:1.5rem;font-weight:650;letter-spacing:-.04em;color:var(--tint);text-decoration:none}
-.lang{display:inline-flex;padding:3px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair)}
-.lang button{min-width:44px;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--tint);color:var(--bg)}
+.lang{position:relative;display:inline-flex;align-items:center;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair)}
+.lang select{appearance:none;-webkit-appearance:none;min-height:40px;padding:0 34px 0 16px;border:0;border-radius:999px;background:transparent;color:var(--tint);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.lang::after{content:"";position:absolute;inset-inline-end:15px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid var(--tint);border-bottom:1.5px solid var(--tint);transform:rotate(45deg);pointer-events:none}
+[dir=rtl] .lang select{padding:0 16px 0 34px}
+.lang select:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
 h1{font-size:2rem;line-height:2.25rem;font-weight:650;letter-spacing:-.035em;margin:0 0 6px}
+[lang=ar] h1,[lang=ja] h1,[lang=zh] h1,[lang=ko] h1{letter-spacing:0}
 .updated{color:var(--ink3);font-size:.8125rem;margin:0 0 24px}
 section{background:var(--card);border-radius:22px;padding:20px;box-shadow:inset 0 0 0 1px var(--hair);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 h2{font-size:1.0625rem;font-weight:650;margin:22px 0 6px;color:var(--tint)}
 h2:first-child{margin-top:0}
 p,li{color:var(--ink2);margin:0 0 10px}
-ul{padding-left:20px;margin:0 0 10px}
+ul{padding-inline-start:20px;margin:0 0 10px}
 a{color:var(--tint)}
 footer{margin-top:24px;font-size:.8125rem;color:var(--ink3);display:flex;gap:16px;flex-wrap:wrap}
 [hidden]{display:none!important}
@@ -35,10 +38,10 @@ footer{margin-top:24px;font-size:.8125rem;color:var(--ink3);display:flex;gap:16p
 <body>
 <main>
 <header><a class="wordmark" href="./">adorn</a>
-<div class="lang" role="group" aria-label="Language / Dil"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="tr" aria-pressed="false">TR</button></div></header>
+<label class="lang"><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt">Português</option><option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option></select></label></header>
 <div lang="en" data-l="en">
 <h1>Privacy policy</h1>
-<p class="updated">Last updated: December 14, 2026</p>
+<p class="updated">Last updated: <time data-d datetime="2026-12-14">December 14, 2026</time></p>
 <section>
 <h2>What Adorn is</h2>
 <p>Adorn is a beauty assistant. This policy explains what Adorn keeps and what it shares.</p>
@@ -52,43 +55,333 @@ footer{margin-top:24px;font-size:.8125rem;color:var(--ink3);display:flex;gap:16p
 <p>Without live answers, nothing is sent: Adorn shows built-in sample replies.</p>
 <p>Voice input uses your browser’s speech service, which may process audio on its provider’s servers.</p>
 <h2>Your choices</h2>
-<p>You can withdraw your consent in Settings → Data &amp; privacy, clear your data with “Clear everything”, or delete everything with “Delete account”.</p>
+<p>You can withdraw your consent in Settings → Data &amp; privacy, clear your data with “Clear everything”, or delete your account and personal data with “Delete account”.</p>
 <p>“Delete account” removes your personal data. A small credit counter (your balance and today’s free-credit use) stays on this device to prevent misuse of free credits. It contains nothing about you.</p>
 <h2>Data controller and contact</h2>
 <p class="ctl" hidden>Data controller: <span class="ctl-v"></span></p>
 <p class="mail" hidden>Contact: <a class="mail-v" href="#"></a></p>
 <p class="inapp">For questions, privacy requests (GDPR Art. 15–22, KVKK Art. 11) and problems, use Settings → Data &amp; privacy → Support in the app.</p>
 </section>
-<footer><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="./">Open Adorn</a></footer></div>
+<footer><a data-k="privacy.html" href="privacy.html?lang=en">Privacy policy</a><a data-k="terms.html" href="terms.html?lang=en">Terms of use</a><a data-k="./" href="./">Open Adorn</a></footer></div>
 <div lang="tr" data-l="tr" hidden>
 <h1>Gizlilik politikası</h1>
-<p class="updated">Son güncelleme: 14 Aralık 2026</p>
+<p class="updated">Son güncelleme: <time data-d datetime="2026-12-14">14 Aralık 2026</time></p>
 <section>
 <h2>Adorn nedir</h2>
-<p>Adorn bir güzellik asistanıdır. Bu politika Adorn&#x27;un neyi sakladığını ve neyi paylaştığını açıklar.</p>
+<p>Adorn bir güzellik asistanıdır. Bu politika Adorn'un neyi sakladığını ve neyi paylaştığını açıklar.</p>
 <p>Adorn 16 yaş ve üzeri kişiler içindir.</p>
 <h2>Cihazında</h2>
 <p>Bu cihazda: profilin, çantan, ritüellerin, serin, sohbetlerin, fotoğrafın, ayarların ve kredilerin bu tarayıcıda saklanır. Adorn bunları satmaz ve reklam için kullanmaz.</p>
 <h2>Ne gönderilir, kime</h2>
-<p>Canlı cevaplar açıkken ve onayın varsa mesajın, sohbet ve Adorn&#x27;un kullandığı profil bilgileri (alerji gibi sağlık bilgileri dahil) cevabı yazmak için Anthropic&#x27;e (Claude API) ABD&#x27;deki sunuculara gönderilir. Fotoğraflar yalnızca Adorn&#x27;dan bir fotoğrafa bakmasını istediğinde gönderilir.</p>
-<p>Anthropic bu verileri ABD&#x27;deki sunucularda işler; yani veriler ülken dışına aktarılır.</p>
-<p>Açık onayın olmadan Anthropic&#x27;e hiçbir şey gönderilmez. Yapay zekâ veri paylaşımını kapatırsan, yeniden onay verene kadar asistan kapalı kalır.</p>
-<p>Canlı cevaplar yokken hiçbir şey gönderilmez: Adorn yerleşik örnek cevaplar gösterir.</p>
-<p>Sesle yazma tarayıcının konuşma hizmetini kullanır; bu hizmet sesi sağlayıcısının sunucularında işleyebilir.</p>
+<p>Canlı cevaplar açıksa ve onay verdiysen; mesajın, sohbet ve Adorn'un kullandığı alerji gibi sağlık bilgileri dahil profil bilgilerin, cevabı yazmak için Anthropic'e (Claude API) ABD'deki sunuculara gönderilir. Fotoğraflar yalnızca Adorn'dan birine bakmasını istediğinde gönderilir.</p>
+<p>Anthropic bu verileri ABD'deki sunucularda işler; yani veriler ülken dışına aktarılır.</p>
+<p>Açık onayın olmadan Anthropic'e hiçbir şey gönderilmez. Yapay zeka veri paylaşımını kapatırsan asistan, yeniden onay verene kadar kapalı kalır.</p>
+<p>Canlı cevaplar kapalıyken hiçbir şey gönderilmez: Adorn yerleşik örnek cevaplar gösterir.</p>
+<p>Sesle yazma, tarayıcının konuşma hizmetini kullanır; bu hizmet sesi kendi sağlayıcısının sunucularında işleyebilir.</p>
 <h2>Seçeneklerin</h2>
-<p>Onayını Ayarlar → Veri ve gizlilik bölümünden geri alabilir, verilerini “Her şeyi temizle” ile silebilir ya da “Hesabı sil” ile her şeyi silebilirsin.</p>
+<p>Onayını Ayarlar → Veri ve gizlilik bölümünden geri alabilir, verilerini “Her şeyi temizle” ile temizleyebilir ya da hesabını ve kişisel verilerini “Hesabı sil” ile silebilirsin.</p>
 <p>“Hesabı sil” kişisel verilerini siler. Ücretsiz kredilerin kötüye kullanılmasını önlemek için küçük bir kredi sayacı (bakiyen ve bugünkü ücretsiz kredi kullanımın) bu cihazda kalır. Bu sayaç senin hakkında hiçbir bilgi içermez.</p>
 <h2>Veri sorumlusu ve iletişim</h2>
 <p class="ctl" hidden>Veri sorumlusu: <span class="ctl-v"></span></p>
 <p class="mail" hidden>İletişim: <a class="mail-v" href="#"></a></p>
 <p class="inapp">Sorular, gizlilik başvuruları (KVKK md. 11, GDPR md. 15–22) ve sorunlar için uygulamada Ayarlar → Veri ve gizlilik → Destek bölümünü kullan.</p>
 </section>
-<footer><a href="privacy.html">Gizlilik politikası</a><a href="terms.html">Kullanım şartları</a><a href="./">Adorn'u aç</a></footer></div>
+<footer><a data-k="privacy.html" href="privacy.html?lang=tr">Gizlilik politikası</a><a data-k="terms.html" href="terms.html?lang=tr">Kullanım şartları</a><a data-k="./" href="./">Adorn'u aç</a></footer></div>
+<div lang="de" data-l="de" hidden>
+<h1>Datenschutzerklärung</h1>
+<p class="updated">Zuletzt aktualisiert: <time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>Was Adorn ist</h2>
+<p>Adorn ist eine Beauty-Assistentin. Diese Erklärung zeigt, was Adorn speichert und was geteilt wird.</p>
+<p>Adorn ist für Menschen ab 16 Jahren gedacht.</p>
+<h2>Auf deinem Gerät</h2>
+<p>Auf diesem Gerät: Profil, Tasche, Rituale, Serie, Chats, Foto, Einstellungen und Credits werden in diesem Browser gespeichert. Adorn verkauft sie nicht und nutzt sie nicht für Werbung.</p>
+<h2>Was gesendet wird und an wen</h2>
+<p>Wenn Live-Antworten an sind und du eingewilligt hast, werden deine Nachricht, der Chat und die Profildaten, die Adorn nutzt, einschließlich Gesundheitsangaben wie Allergien, an Anthropic (Claude API) auf Servern in den USA gesendet, um die Antwort zu schreiben. Fotos nur, wenn du Adorn bittest, sich eines anzusehen.</p>
+<p>Anthropic verarbeitet diese Daten auf Servern in den USA; sie werden also in ein anderes Land übertragen.</p>
+<p>Ohne deine ausdrückliche Einwilligung wird nichts an Anthropic gesendet. Wenn du die KI-Datenfreigabe ausschaltest, bleibt der Assistent aus, bis du erneut zustimmst.</p>
+<p>Ohne Live-Antworten wird nichts gesendet: Adorn zeigt eingebaute Beispielantworten.</p>
+<p>Die Spracheingabe nutzt den Sprachdienst deines Browsers, der Audio auf den Servern seines Anbieters verarbeiten kann.</p>
+<h2>Deine Wahlmöglichkeiten</h2>
+<p>Du kannst deine Einwilligung unter Einstellungen → Daten &amp; Datenschutz widerrufen, deine Daten mit „Alles löschen“ entfernen oder dein Konto und deine persönlichen Daten mit „Konto löschen“ löschen.</p>
+<p>„Konto löschen“ entfernt deine persönlichen Daten. Ein kleiner Credit-Zähler (dein Guthaben und die heutige Nutzung kostenloser Credits) bleibt auf diesem Gerät, um Missbrauch kostenloser Credits zu verhindern. Er enthält nichts über dich.</p>
+<h2>Verantwortlicher und Kontakt</h2>
+<p class="ctl" hidden>Verantwortlicher: <span class="ctl-v"></span></p>
+<p class="mail" hidden>Kontakt: <a class="mail-v" href="#"></a></p>
+<p class="inapp">Für Fragen, Datenschutzanfragen (DSGVO Art. 15–22, KVKK Art. 11) und Probleme nutze in der App Einstellungen → Daten &amp; Datenschutz → Hilfe.</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=de">Datenschutzerklärung</a><a data-k="terms.html" href="terms.html?lang=de">Nutzungsbedingungen</a><a data-k="./" href="./">Adorn öffnen</a></footer></div>
+<div lang="es" data-l="es" hidden>
+<h1>Política de privacidad</h1>
+<p class="updated">Última actualización: <time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>Qué es Adorn</h2>
+<p>Adorn es un asistente de belleza. Esta política explica qué guarda Adorn y qué comparte.</p>
+<p>Adorn está pensado para personas de 16 años o más.</p>
+<h2>En tu dispositivo</h2>
+<p>En este dispositivo: tu perfil, neceser, rituales, racha, chats, foto, ajustes y créditos se guardan en este navegador. Adorn no los vende ni los usa para publicidad.</p>
+<h2>Qué se envía y a quién</h2>
+<p>Con las respuestas en directo activadas y tu consentimiento, tu mensaje, la conversación y los datos de perfil que usa Adorn, incluidos datos de salud como alergias, se envían a Anthropic (Claude API) en servidores de Estados Unidos para escribir la respuesta. Las fotos, solo cuando pides a Adorn que mire una.</p>
+<p>Anthropic procesa estos datos en servidores de Estados Unidos, así que se transfieren fuera de tu país.</p>
+<p>No se envía nada a Anthropic sin tu consentimiento explícito. Si desactivas el uso compartido de datos con IA, el asistente queda desactivado hasta que vuelvas a aceptar.</p>
+<p>Sin respuestas en directo no se envía nada: Adorn muestra respuestas de ejemplo integradas.</p>
+<p>El dictado por voz usa el servicio de voz de tu navegador, que puede procesar el audio en los servidores de su proveedor.</p>
+<h2>Tus opciones</h2>
+<p>Puedes retirar tu consentimiento en Ajustes → Datos y privacidad, borrar tus datos con «Borrar todo» o eliminar tu cuenta y tus datos personales con «Eliminar cuenta».</p>
+<p>«Eliminar cuenta» borra tus datos personales. Un pequeño contador de créditos (tu saldo y el uso de créditos gratis de hoy) se queda en este dispositivo para evitar el abuso de los créditos gratis. No contiene nada sobre ti.</p>
+<h2>Responsable del tratamiento y contacto</h2>
+<p class="ctl" hidden>Responsable del tratamiento: <span class="ctl-v"></span></p>
+<p class="mail" hidden>Contacto: <a class="mail-v" href="#"></a></p>
+<p class="inapp">Para dudas, solicitudes de privacidad (RGPD art. 15–22, KVKK art. 11) y problemas, usa Ajustes → Datos y privacidad → Ayuda en la app.</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=es">Política de privacidad</a><a data-k="terms.html" href="terms.html?lang=es">Condiciones de uso</a><a data-k="./" href="./">Abrir Adorn</a></footer></div>
+<div lang="fr" data-l="fr" hidden>
+<h1>Politique de confidentialité</h1>
+<p class="updated">Dernière mise à jour : <time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>Ce qu’est Adorn</h2>
+<p>Adorn est une assistante beauté. Cette politique explique ce qu’Adorn conserve et ce qu’elle partage.</p>
+<p>Adorn s’adresse aux personnes de 16 ans et plus.</p>
+<h2>Sur ton appareil</h2>
+<p>Sur cet appareil : ton profil, ta trousse, tes rituels, ta série, tes chats, ta photo, tes réglages et tes crédits sont stockés dans ce navigateur. Adorn ne les vend pas et ne les utilise pas pour la publicité.</p>
+<h2>Ce qui est envoyé, et à qui</h2>
+<p>Avec les réponses en direct activées et ton consentement, ton message, la conversation et les infos de profil qu’Adorn utilise, y compris des infos de santé comme les allergies, sont envoyés à Anthropic (Claude API) sur des serveurs aux États-Unis pour rédiger la réponse. Les photos, seulement quand tu demandes à Adorn d’en regarder une.</p>
+<p>Anthropic traite ces données sur des serveurs aux États-Unis ; elles sont donc transférées hors de ton pays.</p>
+<p>Rien n’est envoyé à Anthropic sans ton consentement explicite. Si tu désactives le partage de données IA, l’assistant reste désactivé jusqu’à ce que tu acceptes à nouveau.</p>
+<p>Sans réponses en direct, rien n’est envoyé : Adorn affiche des réponses d’exemple intégrées.</p>
+<p>La saisie vocale utilise le service vocal de ton navigateur, qui peut traiter l’audio sur les serveurs de son fournisseur.</p>
+<h2>Tes choix</h2>
+<p>Tu peux retirer ton consentement dans Réglages → Données et confidentialité, effacer tes données avec « Tout effacer » ou supprimer ton compte et tes données personnelles avec « Supprimer le compte ».</p>
+<p>« Supprimer le compte » efface tes données personnelles. Un petit compteur de crédits (ton solde et l’usage des crédits gratuits du jour) reste sur cet appareil pour éviter les abus de crédits gratuits. Il ne contient rien sur toi.</p>
+<h2>Responsable du traitement et contact</h2>
+<p class="ctl" hidden>Responsable du traitement : <span class="ctl-v"></span></p>
+<p class="mail" hidden>Contact : <a class="mail-v" href="#"></a></p>
+<p class="inapp">Pour les questions, les demandes liées à la vie privée (RGPD art. 15 à 22, KVKK art. 11) et les problèmes, utilise Réglages → Données et confidentialité → Aide dans l’app.</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=fr">Politique de confidentialité</a><a data-k="terms.html" href="terms.html?lang=fr">Conditions d’utilisation</a><a data-k="./" href="./">Ouvrir Adorn</a></footer></div>
+<div lang="it" data-l="it" hidden>
+<h1>Informativa sulla privacy</h1>
+<p class="updated">Ultimo aggiornamento: <time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>Che cos’è Adorn</h2>
+<p>Adorn è un’assistente di bellezza. Questa informativa spiega cosa conserva Adorn e cosa condivide.</p>
+<p>Adorn è pensata per persone dai 16 anni in su.</p>
+<h2>Sul tuo dispositivo</h2>
+<p>Su questo dispositivo: profilo, beauty case, rituali, serie, chat, foto, impostazioni e crediti sono salvati in questo browser. Adorn non li vende e non li usa per la pubblicità.</p>
+<h2>Cosa viene inviato e a chi</h2>
+<p>Con le risposte dal vivo attive e il tuo consenso, il messaggio, la conversazione e i dati di profilo usati da Adorn, compresi dati sulla salute come le allergie, vengono inviati ad Anthropic (Claude API) su server negli Stati Uniti per scrivere la risposta. Le foto solo quando chiedi ad Adorn di guardarne una.</p>
+<p>Anthropic elabora questi dati su server negli Stati Uniti, quindi vengono trasferiti fuori dal tuo paese.</p>
+<p>Nulla viene inviato ad Anthropic senza il tuo consenso esplicito. Se disattivi la condivisione dei dati con l’IA, l’assistente resta spento finché non accetti di nuovo.</p>
+<p>Senza risposte dal vivo non viene inviato nulla: Adorn mostra risposte di esempio integrate.</p>
+<p>La dettatura vocale usa il servizio vocale del browser, che può elaborare l’audio sui server del suo fornitore.</p>
+<h2>Le tue scelte</h2>
+<p>Puoi ritirare il consenso in Impostazioni → Dati e privacy, cancellare i tuoi dati con “Cancella tutto” o eliminare il tuo account e i tuoi dati personali con “Elimina account”.</p>
+<p>“Elimina account” rimuove i tuoi dati personali. Un piccolo contatore dei crediti (il tuo saldo e l’uso dei crediti gratuiti di oggi) resta su questo dispositivo per evitare abusi dei crediti gratuiti. Non contiene nulla su di te.</p>
+<h2>Titolare del trattamento e contatti</h2>
+<p class="ctl" hidden>Titolare del trattamento: <span class="ctl-v"></span></p>
+<p class="mail" hidden>Contatto: <a class="mail-v" href="#"></a></p>
+<p class="inapp">Per domande, richieste sulla privacy (GDPR artt. 15–22, KVKK art. 11) e problemi, usa Impostazioni → Dati e privacy → Assistenza nell’app.</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=it">Informativa sulla privacy</a><a data-k="terms.html" href="terms.html?lang=it">Condizioni d’uso</a><a data-k="./" href="./">Apri Adorn</a></footer></div>
+<div lang="pt" data-l="pt" hidden>
+<h1>Política de privacidade</h1>
+<p class="updated">Última atualização: <time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>O que é a Adorn</h2>
+<p>A Adorn é uma assistente de beleza. Esta política explica o que a Adorn guarda e o que compartilha.</p>
+<p>A Adorn é feita para pessoas a partir de 16 anos.</p>
+<h2>No seu dispositivo</h2>
+<p>Neste dispositivo: seu perfil, nécessaire, rituais, sequência, chats, foto, configurações e créditos ficam salvos neste navegador. A Adorn não os vende nem os usa para publicidade.</p>
+<h2>O que é enviado, e para quem</h2>
+<p>Com as respostas ao vivo ativadas e o seu consentimento, sua mensagem, a conversa e os dados de perfil que a Adorn usa, incluindo dados de saúde como alergias, são enviados à Anthropic (Claude API) em servidores nos Estados Unidos para escrever a resposta. Fotos só quando você pede à Adorn para olhar uma.</p>
+<p>A Anthropic processa esses dados em servidores nos Estados Unidos, então eles são transferidos para fora do seu país.</p>
+<p>Nada é enviado à Anthropic sem o seu consentimento explícito. Se você desativar o compartilhamento de dados com IA, o assistente fica desligado até você concordar novamente.</p>
+<p>Sem respostas ao vivo, nada é enviado: a Adorn mostra respostas de exemplo integradas.</p>
+<p>A digitação por voz usa o serviço de fala do seu navegador, que pode processar o áudio nos servidores do provedor.</p>
+<h2>Suas escolhas</h2>
+<p>Você pode retirar seu consentimento em Configurações → Dados e privacidade, limpar seus dados com “Limpar tudo” ou excluir sua conta e seus dados pessoais com “Excluir conta”.</p>
+<p>“Excluir conta” apaga seus dados pessoais. Um pequeno contador de créditos (seu saldo e o uso de créditos grátis de hoje) fica neste dispositivo para evitar o abuso de créditos grátis. Ele não contém nada sobre você.</p>
+<h2>Controlador dos dados e contato</h2>
+<p class="ctl" hidden>Responsável pelo tratamento: <span class="ctl-v"></span></p>
+<p class="mail" hidden>Contato: <a class="mail-v" href="#"></a></p>
+<p class="inapp">Para dúvidas, solicitações de privacidade (LGPD/GDPR arts. 15–22, KVKK art. 11) e problemas, use Configurações → Dados e privacidade → Suporte no app.</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=pt">Política de privacidade</a><a data-k="terms.html" href="terms.html?lang=pt">Termos de uso</a><a data-k="./" href="./">Abrir a Adorn</a></footer></div>
+<div lang="ru" data-l="ru" hidden>
+<h1>Политика конфиденциальности</h1>
+<p class="updated">Последнее обновление: <time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>Что такое Adorn</h2>
+<p>Adorn — бьюти-ассистент. Эта политика объясняет, что Adorn хранит и чем делится.</p>
+<p>Adorn предназначен для людей от 16 лет.</p>
+<h2>На твоём устройстве</h2>
+<p>На этом устройстве: профиль, косметичка, ритуалы, серия, чаты, фото, настройки и кредиты хранятся в этом браузере. Adorn не продаёт их и не использует для рекламы.</p>
+<h2>Что отправляется и кому</h2>
+<p>Если живые ответы включены и ты дала согласие, твоё сообщение, переписка и данные профиля, которые использует Adorn, включая сведения о здоровье, например аллергии, отправляются в Anthropic (Claude API) на серверы в США, чтобы написать ответ. Фото — только когда ты просишь Adorn посмотреть на него.</p>
+<p>Anthropic обрабатывает эти данные на серверах в США, то есть они передаются за пределы твоей страны.</p>
+<p>Без твоего явного согласия в Anthropic ничего не отправляется. Если ты отключишь передачу данных ИИ, ассистент останется выключенным, пока ты снова не согласишься.</p>
+<p>Без живых ответов ничего не отправляется: Adorn показывает встроенные примеры ответов.</p>
+<p>Голосовой ввод использует речевой сервис браузера, который может обрабатывать звук на серверах своего поставщика.</p>
+<h2>Твой выбор</h2>
+<p>Отозвать согласие можно в разделе Настройки → Данные и конфиденциальность, очистить данные — кнопкой «Очистить всё», а удалить аккаунт и личные данные — через «Удалить аккаунт».</p>
+<p>«Удалить аккаунт» стирает твои личные данные. Небольшой счётчик кредитов (твой баланс и использование бесплатных кредитов за сегодня) остаётся на этом устройстве, чтобы предотвратить злоупотребление бесплатными кредитами. В нём нет ничего о тебе.</p>
+<h2>Оператор данных и контакты</h2>
+<p class="ctl" hidden>Оператор данных: <span class="ctl-v"></span></p>
+<p class="mail" hidden>Контакт: <a class="mail-v" href="#"></a></p>
+<p class="inapp">С вопросами, запросами о данных (GDPR ст. 15–22, KVKK ст. 11) и проблемами обращайся в приложении: Настройки → Данные и конфиденциальность → Поддержка.</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=ru">Политика конфиденциальности</a><a data-k="terms.html" href="terms.html?lang=ru">Условия использования</a><a data-k="./" href="./">Открыть Adorn</a></footer></div>
+<div lang="ar" dir="rtl" data-l="ar" hidden>
+<h1>سياسة الخصوصية</h1>
+<p class="updated">آخر تحديث: <time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>ما هو Adorn</h2>
+<p>Adorn مساعد للجمال. توضح هذه السياسة ما يحتفظ به Adorn وما يشاركه.</p>
+<p>Adorn مخصص للأشخاص بعمر 16 عامًا فأكثر.</p>
+<h2>على جهازك</h2>
+<p>على هذا الجهاز: يُحفظ ملفك الشخصي وحقيبتك وطقوسك وسلسلتك ومحادثاتك وصورتك وإعداداتك ورصيدك في هذا المتصفح. لا يبيعها Adorn ولا يستخدمها للإعلانات.</p>
+<h2>ما الذي يُرسل، وإلى من</h2>
+<p>عند تفعيل الردود المباشرة وبموافقتك، تُرسل رسالتك والمحادثة وبيانات الملف الشخصي التي يستخدمها Adorn، بما فيها المعلومات الصحية مثل الحساسية، إلى Anthropic (Claude API) على خوادم في الولايات المتحدة لكتابة الرد. الصور فقط عندما تطلب من Adorn النظر إلى إحداها.</p>
+<p>تعالج Anthropic هذه البيانات على خوادم في الولايات المتحدة، أي أنها تُنقل خارج بلدك.</p>
+<p>لا يُرسل أي شيء إلى Anthropic دون موافقتك الصريحة. إذا أوقفت مشاركة البيانات مع الذكاء الاصطناعي، يبقى المساعد متوقفًا حتى توافق مجددًا.</p>
+<p>من دون الردود المباشرة لا يُرسَل شيء: يعرض Adorn ردودًا تجريبية مدمجة.</p>
+<p>يستخدم الإدخال الصوتي خدمة الكلام في متصفحك، وقد تعالج الصوت على خوادم مزوّدها.</p>
+<h2>خياراتك</h2>
+<p>يمكنك سحب موافقتك من الإعدادات ← البيانات والخصوصية، أو مسح بياناتك عبر «مسح كل شيء»، أو حذف حسابك وبياناتك الشخصية عبر «حذف الحساب».</p>
+<p>«حذف الحساب» يزيل بياناتك الشخصية. يبقى عدّاد أرصدة صغير (رصيدك واستخدامك للأرصدة المجانية اليوم) على هذا الجهاز لمنع إساءة استخدام الأرصدة المجانية. لا يحتوي على أي شيء عنك.</p>
+<h2>المسؤول عن البيانات والتواصل</h2>
+<p class="ctl" hidden>المسؤول عن البيانات: <span class="ctl-v"></span></p>
+<p class="mail" hidden>التواصل: <a class="mail-v" href="#"></a></p>
+<p class="inapp">للأسئلة وطلبات الخصوصية (اللائحة العامة لحماية البيانات المواد 15–22، وKVKK المادة 11) والمشكلات، استخدم في التطبيق: الإعدادات ← البيانات والخصوصية ← الدعم.</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=ar">سياسة الخصوصية</a><a data-k="terms.html" href="terms.html?lang=ar">شروط الاستخدام</a><a data-k="./" href="./">افتح Adorn</a></footer></div>
+<div lang="zh" data-l="zh" hidden>
+<h1>隐私政策</h1>
+<p class="updated">最后更新：<time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>Adorn 是什么</h2>
+<p>Adorn 是一款美妆助手。本政策说明 Adorn 保存什么、分享什么。</p>
+<p>Adorn 面向 16 岁及以上的人群。</p>
+<h2>在你的设备上</h2>
+<p>在这台设备上：你的个人资料、化妆包、仪式、连续天数、聊天、照片、设置和积分保存在此浏览器中。Adorn 不会出售它们，也不会用于广告。</p>
+<h2>发送什么，发给谁</h2>
+<p>开启实时回答并获得你的同意后，你的消息、对话以及 Adorn 使用的个人资料（包括过敏等健康信息）会发送到 Anthropic（Claude API）位于美国的服务器以撰写回复。只有当你让 Adorn 看照片时才会发送照片。</p>
+<p>Anthropic 在美国的服务器上处理这些数据，因此数据会被传输到你所在国家以外。</p>
+<p>未经你的明确同意，不会向 Anthropic 发送任何内容。如果你关闭 AI 数据共享，助手将保持关闭，直到你再次同意。</p>
+<p>没有实时回答时不会发送任何内容：Adorn 显示内置的示例回复。</p>
+<p>语音输入使用浏览器的语音服务，它可能会在其提供商的服务器上处理音频。</p>
+<h2>你的选择</h2>
+<p>你可以在 设置 → 数据与隐私 中撤回同意，用“清除全部”清除数据，或用“删除账户”删除你的账户和个人数据。</p>
+<p>“删除账户”会删除你的个人数据。一个小的积分计数器（你的余额和今天的免费积分使用情况）会保留在此设备上，以防止免费积分被滥用。它不包含任何关于你的信息。</p>
+<h2>数据控制者与联系方式</h2>
+<p class="ctl" hidden>数据控制者：<span class="ctl-v"></span></p>
+<p class="mail" hidden>联系方式：<a class="mail-v" href="#"></a></p>
+<p class="inapp">如有疑问、隐私请求（GDPR 第 15–22 条，KVKK 第 11 条）或问题，请在应用中前往 设置 → 数据与隐私 → 支持。</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=zh">隐私政策</a><a data-k="terms.html" href="terms.html?lang=zh">使用条款</a><a data-k="./" href="./">打开 Adorn</a></footer></div>
+<div lang="ja" data-l="ja" hidden>
+<h1>プライバシーポリシー</h1>
+<p class="updated">最終更新日：<time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>Adornについて</h2>
+<p>Adorn はビューティーアシスタントです。このポリシーでは、Adorn が何を保存し、何を共有するかを説明します。</p>
+<p>Adorn は16歳以上の方を対象としています。</p>
+<h2>あなたの端末に保存されるもの</h2>
+<p>この端末では、プロフィール、ポーチ、リチュアル、連続記録、チャット、写真、設定、クレジットがこのブラウザに保存されます。Adorn はそれらを販売したり広告に使ったりしません。</p>
+<h2>送信される内容と送信先</h2>
+<p>ライブ回答がオンで同意している場合、メッセージ、会話、そして Adorn が使うプロフィール情報(アレルギーなどの健康情報を含む)が、回答作成のため米国のサーバー上の Anthropic(Claude API)に送信されます。写真は Adorn に見てほしいと頼んだときだけ送信されます。</p>
+<p>Anthropic はこのデータを米国のサーバーで処理するため、データは国外に移転されます。</p>
+<p>あなたの明示的な同意なしに Anthropic へ何かが送信されることはありません。AI データ共有をオフにすると、再び同意するまでアシスタントはオフのままです。</p>
+<p>ライブ回答がオフのときは何も送信されません。Adorn は内蔵のサンプル回答を表示します。</p>
+<p>音声入力はブラウザの音声サービスを使い、音声が提供元のサーバーで処理されることがあります。</p>
+<h2>あなたが選べること</h2>
+<p>設定 → データとプライバシーで同意を取り消したり、「すべて消去」でデータを消したり、「アカウントを削除」でアカウントと個人データを削除したりできます。</p>
+<p>「アカウントを削除」で個人データは消去されます。無料クレジットの不正利用を防ぐため、小さなクレジットカウンター（残高と今日の無料クレジット利用）はこの端末に残ります。あなたに関する情報は含まれません。</p>
+<h2>データ管理者と連絡先</h2>
+<p class="ctl" hidden>データ管理者：<span class="ctl-v"></span></p>
+<p class="mail" hidden>連絡先：<a class="mail-v" href="#"></a></p>
+<p class="inapp">ご質問、プライバシーに関する請求（GDPR第15〜22条、KVKK第11条）、不具合は、アプリの 設定 → データとプライバシー → サポート をご利用ください。</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=ja">プライバシーポリシー</a><a data-k="terms.html" href="terms.html?lang=ja">利用規約</a><a data-k="./" href="./">Adornを開く</a></footer></div>
+<div lang="ko" data-l="ko" hidden>
+<h1>개인정보 처리방침</h1>
+<p class="updated">최종 업데이트: <time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>Adorn이란</h2>
+<p>Adorn은 뷰티 어시스턴트예요. 이 방침은 Adorn이 무엇을 보관하고 무엇을 공유하는지 설명해요.</p>
+<p>Adorn은 만 16세 이상을 위한 서비스예요.</p>
+<h2>기기에 저장되는 것</h2>
+<p>이 기기에서: 프로필, 파우치, 리추얼, 연속 기록, 채팅, 사진, 설정, 크레딧은 이 브라우저에 저장돼요. Adorn은 이를 판매하거나 광고에 쓰지 않아요.</p>
+<h2>무엇을 누구에게 보내나요</h2>
+<p>실시간 답변이 켜져 있고 동의했다면, 메시지와 대화, 그리고 알레르기 같은 건강 정보를 포함해 Adorn이 쓰는 프로필 정보가 답변 작성을 위해 미국 서버의 Anthropic(Claude API)으로 전송돼요. 사진은 Adorn에게 봐 달라고 할 때만 전송돼요.</p>
+<p>Anthropic은 이 데이터를 미국에 있는 서버에서 처리하므로 데이터가 국외로 이전돼요.</p>
+<p>명시적인 동의 없이 Anthropic에 아무것도 전송되지 않습니다. AI 데이터 공유를 끄면 다시 동의할 때까지 어시스턴트가 꺼진 상태로 유지됩니다.</p>
+<p>실시간 답변이 없으면 아무것도 전송되지 않아요. Adorn은 내장 예시 답변을 보여 줘요.</p>
+<p>음성 입력은 브라우저의 음성 서비스를 사용하며, 제공업체 서버에서 음성이 처리될 수 있어요.</p>
+<h2>선택할 수 있는 것</h2>
+<p>설정 → 데이터 및 개인정보에서 동의를 철회하거나, ‘모두 지우기’로 데이터를 지우거나, ‘계정 삭제’로 계정과 개인 데이터를 삭제할 수 있어요.</p>
+<p>“계정 삭제”는 개인 데이터를 지워요. 무료 크레딧 남용을 막기 위해 작은 크레딧 카운터(잔액과 오늘의 무료 크레딧 사용량)는 이 기기에 남아요. 여기에는 당신에 대한 정보가 없어요.</p>
+<h2>개인정보 처리자 및 연락처</h2>
+<p class="ctl" hidden>개인정보 처리자: <span class="ctl-v"></span></p>
+<p class="mail" hidden>연락처: <a class="mail-v" href="#"></a></p>
+<p class="inapp">질문, 개인정보 요청(GDPR 제15–22조, KVKK 제11조), 문제는 앱의 설정 → 데이터 및 개인정보 → 지원을 이용하세요.</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=ko">개인정보 처리방침</a><a data-k="terms.html" href="terms.html?lang=ko">이용약관</a><a data-k="./" href="./">Adorn 열기</a></footer></div>
+<div lang="fi" data-l="fi" hidden>
+<h1>Tietosuojakäytäntö</h1>
+<p class="updated">Päivitetty viimeksi: <time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>Mikä Adorn on</h2>
+<p>Adorn on kauneusavustaja. Tämä käytäntö kertoo, mitä Adorn säilyttää ja mitä se jakaa.</p>
+<p>Adorn on tarkoitettu vähintään 16-vuotiaille.</p>
+<h2>Laitteellasi</h2>
+<p>Tällä laitteella: profiilisi, meikkipussisi, rituaalisi, putkesi, keskustelusi, kuvasi, asetuksesi ja krediittisi tallennetaan tähän selaimeen. Adorn ei myy niitä eikä käytä niitä mainontaan.</p>
+<h2>Mitä lähetetään ja kenelle</h2>
+<p>Kun live-vastaukset ovat päällä ja olet antanut suostumuksesi, viestisi, keskustelu ja Adornin käyttämät profiilitiedot, myös terveystiedot kuten allergiat, lähetetään Anthropicille (Claude API) palvelimille Yhdysvaltoihin vastauksen kirjoittamista varten. Kuvat vain, kun pyydät Adornia katsomaan jotakin.</p>
+<p>Anthropic käsittelee nämä tiedot palvelimilla Yhdysvalloissa, joten ne siirretään maasi ulkopuolelle.</p>
+<p>Anthropicille ei lähetetä mitään ilman nimenomaista suostumustasi. Jos poistat tekoälyn tietojen jakamisen käytöstä, avustaja pysyy pois päältä, kunnes hyväksyt uudelleen.</p>
+<p>Ilman live-vastauksia mitään ei lähetetä: Adorn näyttää sisäänrakennettuja esimerkkivastauksia.</p>
+<p>Puhesyöte käyttää selaimesi puhepalvelua, joka voi käsitellä ääntä palveluntarjoajansa palvelimilla.</p>
+<h2>Valintasi</h2>
+<p>Voit perua suostumuksesi kohdassa Asetukset → Tiedot ja yksityisyys, tyhjentää tietosi kohdasta ”Tyhjennä kaikki” tai poistaa tilisi ja henkilötietosi kohdasta ”Poista tili”.</p>
+<p>”Poista tili” poistaa henkilötietosi. Pieni krediittilaskuri (saldosi ja tämän päivän ilmaiskrediittien käyttö) jää tähän laitteeseen ilmaiskrediittien väärinkäytön estämiseksi. Se ei sisällä mitään sinusta.</p>
+<h2>Rekisterinpitäjä ja yhteystiedot</h2>
+<p class="ctl" hidden>Rekisterinpitäjä: <span class="ctl-v"></span></p>
+<p class="mail" hidden>Yhteystieto: <a class="mail-v" href="#"></a></p>
+<p class="inapp">Kysymyksiä, tietosuojapyyntöjä (GDPR 15–22 art., KVKK 11 art.) ja ongelmia varten käytä sovelluksessa kohtaa Asetukset → Tiedot ja yksityisyys → Tuki.</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=fi">Tietosuojakäytäntö</a><a data-k="terms.html" href="terms.html?lang=fi">Palvelun käyttöehdot</a><a data-k="./" href="./">Avaa Adorn</a></footer></div>
+<div lang="sv" data-l="sv" hidden>
+<h1>Integritetspolicy</h1>
+<p class="updated">Senast uppdaterad: <time data-d datetime="2026-12-14">2026-12-14</time></p>
+<section>
+<h2>Vad Adorn är</h2>
+<p>Adorn är en skönhetsassistent. Den här policyn förklarar vad Adorn sparar och vad som delas.</p>
+<p>Adorn är till för personer som är 16 år eller äldre.</p>
+<h2>På din enhet</h2>
+<p>På den här enheten: din profil, necessär, ritualer, svit, chattar, foto, inställningar och krediter sparas i den här webbläsaren. Adorn säljer dem inte och använder dem inte för reklam.</p>
+<h2>Vad som skickas, och till vem</h2>
+<p>När livesvar är på och du har gett ditt samtycke skickas ditt meddelande, samtalet och de profiluppgifter Adorn använder, inklusive hälsouppgifter som allergier, till Anthropic (Claude API) på servrar i USA för att skriva svaret. Foton bara när du ber Adorn titta på ett.</p>
+<p>Anthropic behandlar uppgifterna på servrar i USA, så de överförs utanför ditt land.</p>
+<p>Inget skickas till Anthropic utan ditt uttryckliga samtycke. Om du stänger av AI-datadelning förblir assistenten avstängd tills du godkänner igen.</p>
+<p>Utan livesvar skickas ingenting: Adorn visar inbyggda exempelsvar.</p>
+<p>Röstinmatning använder webbläsarens taltjänst, som kan behandla ljud på leverantörens servrar.</p>
+<h2>Dina val</h2>
+<p>Du kan återkalla ditt samtycke under Inställningar → Data och integritet, rensa dina uppgifter med ”Rensa allt” eller radera ditt konto och dina personuppgifter med ”Radera konto”.</p>
+<p>”Radera konto” tar bort dina personuppgifter. En liten kreditmätare (ditt saldo och dagens användning av gratiskrediter) blir kvar på den här enheten för att förhindra missbruk av gratiskrediter. Den innehåller inget om dig.</p>
+<h2>Personuppgiftsansvarig och kontakt</h2>
+<p class="ctl" hidden>Personuppgiftsansvarig: <span class="ctl-v"></span></p>
+<p class="mail" hidden>Kontakt: <a class="mail-v" href="#"></a></p>
+<p class="inapp">För frågor, integritetsförfrågningar (GDPR art. 15–22, KVKK art. 11) och problem, använd Inställningar → Data och integritet → Support i appen.</p>
+</section>
+<footer><a data-k="privacy.html" href="privacy.html?lang=sv">Integritetspolicy</a><a data-k="terms.html" href="terms.html?lang=sv">Allmänna villkor</a><a data-k="./" href="./">Öppna Adorn</a></footer></div>
 </main>
 <script>
-// Bu sayfa uygulama içi metinlerle aynıdır. Veri sorumlusu ve iletişim config.js (legal) alanlarından okunur;
-// boşken uygulama içi Destek'e yönlendirilir.
+// Bu sayfa l10n/*.json'daki uygulama içi metinlerden dev/l10n_round20k.py ile üretilir; elle düzenleme.
+// Dil sırası: ?lang= → uygulamanın dili (localStorage adorn:lang) → cihaz dili → İngilizce.
+// Veri sorumlusu ve iletişim config.js (legal) alanlarından okunur; boşken uygulama içi Destek'e yönlendirilir.
 (function () {
+  var SUP = ["en", "tr", "de", "es", "fr", "it", "pt", "ru", "ar", "zh", "ja", "ko", "fi", "sv"], TITLES = {"en": "Adorn — Privacy policy", "tr": "Adorn — Gizlilik politikası", "de": "Adorn — Datenschutzerklärung", "es": "Adorn — Política de privacidad", "fr": "Adorn — Politique de confidentialité", "it": "Adorn — Informativa sulla privacy", "pt": "Adorn — Política de privacidade", "ru": "Adorn — Политика конфиденциальности", "ar": "Adorn — سياسة الخصوصية", "zh": "Adorn — 隐私政策", "ja": "Adorn — プライバシーポリシー", "ko": "Adorn — 개인정보 처리방침", "fi": "Adorn — Tietosuojakäytäntö", "sv": "Adorn — Integritetspolicy"}, LANGLBL = {"en": "Language", "tr": "Dil", "de": "Sprache", "es": "Idioma", "fr": "Langue", "it": "Lingua", "pt": "Idioma", "ru": "Язык", "ar": "اللغة", "zh": "语言", "ja": "言語", "ko": "언어", "fi": "Kieli", "sv": "Språk"};
   var L = (window.ADORN_CONFIG || {}).legal || {};
   var who = [L.controllerName, L.controllerAddress].filter(Boolean).join(', ');
   document.querySelectorAll('.ctl').forEach(function (p) { if (who) { p.hidden = false; p.querySelector('.ctl-v').textContent = who; } });
@@ -96,17 +389,29 @@ footer{margin-top:24px;font-size:.8125rem;color:var(--ink3);display:flex;gap:16p
     if (!L.supportEmail) return;
     var a = p.querySelector('.mail-v'); a.textContent = L.supportEmail; a.href = 'mailto:' + L.supportEmail; p.hidden = false;
   });
-  function set(l) {
-    document.documentElement.lang = l;
+  function pick(x) { x = String(x || '').slice(0, 2).toLowerCase(); return SUP.indexOf(x) >= 0 ? x : null; }
+  var sel = document.getElementById('lang');
+  function set(l, push) {
+    var root = document.documentElement;
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.title = TITLES[l];
+    sel.value = l; sel.setAttribute('aria-label', LANGLBL[l]);
     document.querySelectorAll('[data-l]').forEach(function (d) { d.hidden = d.getAttribute('data-l') !== l; });
-    document.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === l)); });
-    try { localStorage.setItem('adorn:legal-lang', l); } catch (e) {}
+    // Tarih cihazın biçiminde, seçilen dilde
+    document.querySelectorAll('time[data-d]').forEach(function (t) {
+      try { t.textContent = new Intl.DateTimeFormat(l, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(t.getAttribute('datetime') + 'T12:00:00')); } catch (e) {}
+    });
+    // Sayfalar arası bağlantılar seçilen dili taşır
+    document.querySelectorAll('a[data-k]').forEach(function (a) { a.href = a.getAttribute('data-k') + (a.getAttribute('data-k') === './' ? '' : '?lang=' + l); });
+    if (push) try { history.replaceState(null, '', location.pathname + '?lang=' + l + location.hash); } catch (e) {}
   }
-  var saved = null;
-  try { saved = localStorage.getItem('adorn:legal-lang'); } catch (e) {}
-  var q = (location.search.match(/[?&]lang=(tr|en)/) || [])[1];
-  set(q || saved || (/^tr/i.test(navigator.language || '') ? 'tr' : 'en'));
-  document.querySelectorAll('[data-set]').forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-set')); }); });
+  var q = pick((location.search.match(/[?&]lang=([A-Za-z-]+)/) || [])[1]);
+  var app = null;
+  try { app = pick(localStorage.getItem('adorn:lang')); } catch (e) {}
+  var dev = null;
+  (navigator.languages || [navigator.language]).some(function (x) { dev = pick(x); return !!dev; });
+  set(q || app || dev || 'en');
+  sel.addEventListener('change', function () { set(sel.value, true); });
 })();
 </script>
 </body>
