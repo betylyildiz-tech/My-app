@@ -1,0 +1,28 @@
+/* 25. tur — Çantam listesi: ürün fotoğrafı, marka / ad / tür ve puan, sonda "Add a product" satırı */
+:root:root:root:root .bag-list { border-radius: 22px !important; border: 1px solid var(--border); background: var(--card); }
+:root:root:root:root .bag-row-main { gap: 12px; min-height: 76px; padding: 14px 14px 14px 16px; }
+:root:root:root:root .bag-row + .bag-row::before { left: 76px; }
+:root:root:root:root .bag-row-photo {
+  width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; background: #fff;
+  box-shadow: 0 0 0 1px var(--border), 0 4px 10px -6px rgb(0 0 0 / 0.4);
+}
+:root:root:root:root .bag-row-photo.is-empty {
+  display: grid; place-items: center; font-size: 17px; font-weight: 600;
+  background: var(--linen); color: var(--coffee); box-shadow: none;
+}
+:root:root:root:root .bag-row-photo.is-add {
+  display: grid; place-items: center; background: transparent; box-shadow: none;
+  border: 1.5px dashed var(--border); color: var(--muted-foreground);
+}
+:root:root:root:root .bag-row-photo.is-add svg { width: 18px; height: 18px; }
+:root:root:root:root .bag-row-text { gap: 2px; }
+:root:root:root:root .bag-row-text strong { font-size: 16px; font-weight: 600; white-space: normal; line-height: 21px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+:root:root:root:root .bag-row-text .bag-row-brand { font-size: 13px; }
+:root:root:root:root .bag-row-text .bag-row-meta { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+:root:root:root:root .bag-row-meta > :first-child::after { content: "·"; margin-left: 6px; }
+:root:root:root:root .bag-row-meta .stars { margin-top: 0; display: inline-flex; }
+:root:root:root:root .bag-row-add .bag-row-text strong { font-weight: 500; color: var(--muted-foreground); }
+:root:root:root:root .bag-row-add + .bag-row::before, :root:root:root:root .bag-row + .bag-row-add::before { left: 76px; }
+/* ürün eklerken: alanın içindeki girişte ikinci (kare) odak çizgisi olmaz; alanın kendi yumuşak halkası kalır */
+:root:root:root:root .adder-field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus-visible { outline: none; }

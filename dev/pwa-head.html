@@ -16,8 +16,8 @@
 (function () {
   var C = window.ADORN_CONFIG || {}, api = C.api || {}, auth = C.auth || {};
   var origin = function (u) { try { return new URL(u).origin; } catch (e) { return ''; } };
-  var connect = ["'self'", 'https://api.anthropic.com'], script = ["'self'", "'unsafe-inline'"];
-  var style = ["'self'", "'unsafe-inline'"], img = ["'self'", 'data:', 'blob:'], frame = [], form = ["'self'"];
+  var connect = ["'self'", 'https://api.anthropic.com', 'https://world.openbeautyfacts.org', 'https://images.openbeautyfacts.org'], script = ["'self'", "'unsafe-inline'"];
+  var style = ["'self'", "'unsafe-inline'"], img = ["'self'", 'data:', 'blob:', 'https://images.openbeautyfacts.org'], frame = [], form = ["'self'"];
   if (api.baseUrl && origin(api.baseUrl)) connect.push(origin(api.baseUrl));
   if (auth.googleClientId) {
     script.push('https://accounts.google.com'); style.push('https://accounts.google.com');
