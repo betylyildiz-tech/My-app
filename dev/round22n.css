@@ -1,0 +1,6 @@
+/* 22. tur (n) — görünüm 17. turdaki haline döner; 18–21. turların teknik düzeltmeleri kalır. Renk paleti değişmez.
+   Estetik eklemelerin çoğu kendi tur dosyalarından doğrudan çıkarıldı (bkz. patches22n.py başlığı). */
+
+/* "Not medical advice" ekranın en altında duruyor; 18e'deki 44 pt isabet alanı aşağı taşınca sohbet sayfası
+   4 px kayıyor, yazma çubuğu 17. turdakinden yukarıda görünüyordu. Alan yalnızca yukarı ve yanlara büyür. */
+:root:root:root:root:root:root .med-note-toggle:not(.button-glass)::before { bottom: 0; }

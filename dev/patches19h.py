@@ -1,13 +1,13 @@
 # 19. tur (h) — ikinci test turunda kalan sorunların düzeltmeleri. patches.py içinden exec ile çalışır.
 # Alan: erişilebilirlik, yerleşim, bildirimler.
 #  - Onay paneli: "16 or older" kutusu yapışkan düğme çubuğunun içinde, düğmenin hemen üstünde; kutu
-#    işaretlenmeden düğmeye basılırsa kutu vurgulanır ve "Confirm your age to continue" yazar.
-#  - Menü altındaki Kurslar / Kayıtlı / Ayarlar simgelerine görünür kısa etiket; tepsi tutamacı üç nokta.
+#    işaretlenmeden düğmeye basılırsa kutu vurgulanır (22n: ipucu satırı kaldırıldı).
+#  - (22n: menü simge etiketleri ve tepsi tutamacındaki üç nokta kaldırıldı; 17. turdaki ok.)
 #  - Sohbet cevabı görünmez bir aria-live bölgesinden kısa girişiyle duyurulur.
 #  - İç içe onay soruları (role=alertdialog) da odak yöneticisinin hapsine girer.
 #  - Bildirimler: görev "Geri al" bildirimleri tek bildirimde birleşir (son görev), glow hatırlatması
 #    pencere açılınca kapanır; paylaşım kartında ve turda bildirim kartları örtmez (CSS).
-#  - Geçmişten yeniden açılan sohbette de "Open now" etiketi; ana ekranın altında menü kısayolu.
+#  - Geçmişten yeniden açılan sohbette de "Open now" etiketi. (22n: ana ekrandaki menü kısayolu kaldırıldı.)
 
 # ---------------------------------------------------------------- onay paneli: yaş kutusu düğme çubuğunda
 p("19h-onay-yas-durum", """    let [__age, __setAge] = (0, y.useState)(!1);""",
@@ -37,7 +37,8 @@ p("19h-onay-yas-kutusu", """        (0, R.jsxs)(`label`, {
               children: I(`Agree and continue`),
             }),""",
 """        // 19h: yaş kutusu yapışkan düğme çubuğunun içinde; her ekran boyutunda ve büyük yazıda görünür.
-        // Kutu işaretlenmeden düğmeye basılırsa sessiz kalınmaz: kutu vurgulanır, odak kutuya gider, ipucu yazılır.
+        // Kutu işaretlenmeden düğmeye basılırsa sessiz kalınmaz: kutu vurgulanır, odak kutuya gider
+        // (22n: altına yazılan ipucu satırı kaldırıldı; aria-invalid ekran okuyucuya söyler).
         (0, R.jsxs)(`div`, {
           className: `adorn-sheet-actions has-age`,
           children: [
@@ -48,7 +49,6 @@ p("19h-onay-yas-kutusu", """        (0, R.jsxs)(`label`, {
                   ref: __ageRef,
                   type: `checkbox`,
                   checked: __age,
-                  "aria-describedby": __ageNudge && !__age ? `adorn-age-hint` : void 0,
                   "aria-invalid": __ageNudge && !__age ? `true` : void 0,
                   onChange: (e) => {
                     __setAge(e.target.checked), e.target.checked && __setAgeNudge(!1);
@@ -57,14 +57,6 @@ p("19h-onay-yas-kutusu", """        (0, R.jsxs)(`label`, {
                 (0, R.jsx)(`span`, { children: I(`I’m 16 or older`) }),
               ],
             }),
-            __ageNudge &&
-              !__age &&
-              (0, R.jsx)(`p`, {
-                id: `adorn-age-hint`,
-                className: `adorn-sheet-hint`,
-                role: `alert`,
-                children: I(`Confirm your age to continue`),
-              }),
             (0, R.jsx)(q, {
               "aria-disabled": __age ? void 0 : `true`,
               className: __age ? `` : `is-waiting`,
@@ -78,75 +70,9 @@ p("19h-onay-yas-kutusu", """        (0, R.jsxs)(`label`, {
               children: I(`Agree and continue`),
             }),""")
 
-# ---------------------------------------------------------------- menü altı simgelerine görünür etiket
-p("19h-menu-kurslar", """                          "aria-label": m(`esc.courses`),
-                          title: m(`esc.courses`),
-                          onClick: c,
-                          children: (0, R.jsx)(go, {}),""",
-"""                          "aria-label": m(`esc.courses`),
-                          title: m(`esc.courses`),
-                          className: `esc-tool`,
-                          onClick: c,
-                          children: [
-                            (0, R.jsx)(go, {}),
-                            (0, R.jsx)(`span`, { className: `esc-tool-label`, "aria-hidden": `true`, children: I(`Courses`) }),
-                          ],""")
-p("19h-menu-kayitli", """                        "aria-label": m(`esc.rituals`),
-                        title: m(`esc.rituals`),
-                        onClick: a,
-                        children: (0, R.jsx)(uo, {}),""",
-"""                        "aria-label": m(`esc.rituals`),
-                        title: m(`esc.rituals`),
-                        className: `esc-tool`,
-                        onClick: a,
-                        children: [
-                          (0, R.jsx)(uo, {}),
-                          (0, R.jsx)(`span`, { className: `esc-tool-label`, "aria-hidden": `true`, children: I(`Saved`) }),
-                        ],""")
-p("19h-menu-ayarlar", """                        "aria-label": m(`esc.settings`),
-                        title: m(`esc.settings`),
-                        onClick: s,
-                        children: (0, R.jsx)(Sc, {}),""",
-"""                        "aria-label": m(`esc.settings`),
-                        title: m(`esc.settings`),
-                        className: `esc-tool`,
-                        onClick: s,
-                        children: [
-                          (0, R.jsx)(Sc, {}),
-                          (0, R.jsx)(`span`, { className: `esc-tool-label`, "aria-hidden": `true`, children: I(`Settings`) }),
-                        ],""")
+# ---------------------------------------------------------------- (22n: menü simge etiketleri kaldırıldı)
 
-# ---------------------------------------------------------------- tepsi tutamacı: geri oku yerine üç nokta
-# Kapalıyken üç nokta ("Daha fazla"), açılırken/açıkken sağa bakan ok (tepsiyi geri itmek) çapraz geçişle.
-p("19h-tepsi-tutamac", """          "aria-label": a ? I(`Hide actions`) : t,
-          "aria-expanded": a,
-          title: t,
-          ...u,
-          onClick: () => {
-            o((e) => !e);
-          },
-          children: (0, R.jsx)(po, { "aria-hidden": `true` }),""",
-"""          "aria-label": a ? I(`Hide actions`) : I(`More`),
-          "aria-expanded": a,
-          title: I(`More`),
-          ...u,
-          onClick: () => {
-            o((e) => !e);
-          },
-          children: [
-            (0, R.jsxs)(`svg`, {
-              className: `tray-dots`,
-              viewBox: `0 0 24 24`,
-              fill: `currentColor`,
-              "aria-hidden": `true`,
-              children: [
-                (0, R.jsx)(`circle`, { cx: 5, cy: 12, r: 1.7 }),
-                (0, R.jsx)(`circle`, { cx: 12, cy: 12, r: 1.7 }),
-                (0, R.jsx)(`circle`, { cx: 19, cy: 12, r: 1.7 }),
-              ],
-            }),
-            (0, R.jsx)(po, { className: `tray-chev`, "aria-hidden": `true` }),
-          ],""")
+# ---------------------------------------------------------------- (22n: tepsi tutamacı 17. turdaki ok; üç nokta kaldırıldı)
 
 # ---------------------------------------------------------------- sohbet cevabının duyurulması
 p("19h-cevap-duyuru-bilesen", """  // 18b: tamamlanan görev için 5 sn'lik "Geri al" bildirimi""",
@@ -255,17 +181,4 @@ p("19h-odak-alertdialog", """        [...document.querySelectorAll(`[role=dialog
           __ad = e.filter((e) => e.getAttribute(`role`) === `alertdialog`);
         if (__ad.length) return __ad.at(-1);""")
 
-# ---------------------------------------------------------------- ana ekranın altında menü kısayolu (tek el)
-p("19h-ana-menu-kisayol", """        (0, R.jsx)(`p`, { className: `home-foot`, children: a }),
-      ],
-    });""",
-"""        (0, R.jsx)(`p`, { className: `home-foot`, children: a }),
-        // 19h: tek el kullanımı için menüye ekranın alt yarısından ulaşılabilen kısayol.
-        (0, R.jsxs)(`button`, {
-          type: `button`,
-          className: `home-menu-link`,
-          onClick: () => document.querySelector(`.header-brand .header-icon`)?.click(),
-          children: [(0, R.jsx)(yc, { name: `menu`, "aria-hidden": `true` }), I(`Explore beauty areas`)],
-        }),
-      ],
-    });""")
+# ---------------------------------------------------------------- (22n: ana ekrandaki "Explore beauty areas" kısayolu kaldırıldı)

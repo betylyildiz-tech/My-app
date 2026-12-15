@@ -1,33 +1,6 @@
 # 21. tur (m) — dördüncü test turunda kalan küçük sorunlar. patches.py içinden exec ile çalışır.
 
-# ---------------------------------------------------------------- tepsi: gizle etiketi yer kaplar, komşu etiketle çakışmaz
-# Etiketin gerçek genişliği ölçülür (--hlw); öğeler bu kadar sola kayar. Uzun dillerde (de, ru, pt) çakışma
-# ve ekran dışına taşma olmaz. "Close" sohbeti kapatır gibi okunuyordu: yalnızca tepsiyi gizlediği için "Hide".
-p("21m-tepsi-olcum", """    (0, y.useEffect)(() => {
-      n.current && i(n.current.scrollWidth + gf);
-    }, [e.length]),""",
-"""    (0, y.useEffect)(() => {
-      n.current && i(n.current.scrollWidth + gf);
-    }, [e.length]),
-      // 21m: gizle etiketinin genişliği ölçülür; CSS öğeleri bu kadar uzağa yerleştirir.
-      (0, y.useLayoutEffect)(() => {
-        let e = n.current?.closest(`.header-tray`),
-          t = e?.querySelector(`.tray-handle-label`);
-        t && e.style.setProperty(`--hlw`, `${Math.ceil(t.getBoundingClientRect().width)}px`);
-        n.current && i(n.current.scrollWidth + gf);
-      }, [a, l]),""")
-p("21m-tepsi-gizle", """children: I(`Close`) }),
-          ],
-        }),
-      ],
-    });
-  }""",
-"""children: I(`Hide`) }),
-          ],
-        }),
-      ],
-    });
-  }""")
+# ---------------------------------------------------------------- (22n: tepsi etiketi ölçümü ve "Hide" etiketi kaldırıldı; tepsi 17. turdaki gibi)
 
 # ---------------------------------------------------------------- tur: kart dışı dokunuş yalnızca yazı alanına geçer
 # 20l'de dış dokunuş turu kapatıp alttaki öğeye geçiyordu; Quick start kartına denk gelince istemeden soru

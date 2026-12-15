@@ -24,18 +24,9 @@
 :root:root:root:root .settings-row > button {
   flex: 0 0 auto;
   max-width: 100%;
-  height: auto;
-  min-height: 44px;
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
-  text-align: center;
-  line-height: 1.25;
-  padding-top: 6px;
-  padding-bottom: 6px;
   margin-inline-start: auto;
 }
-:root:root:root:root .settings-row > button.premium-go { font-size: var(--text-sm, 0.875rem); }
+/* 22n: düğme yüksekliği, iç boşluğu ve Premium yazı boyutu 17. turdaki gibi. */
 
 /* Arapça: glow-up penceresinin başlığı sağda (satır başı), kapatma düğmesi solda. */
 .glow-page-head > .dialog-title { margin-inline-end: auto; margin-inline-start: 0; text-align: start; }

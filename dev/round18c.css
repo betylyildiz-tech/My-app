@@ -1,23 +1,6 @@
 /* 18. tur (c) — 100 sanal kullanıcı testinin düzeltmeleri. Renk paleti değişmez. */
 
-/* Profil: Kaydet düğmesi kaydırırken hep erişilebilir (yapışkan alt çubuk, aynı cam yüzey). */
-.profile-editor .form-actions {
-  position: sticky;
-  bottom: -26px;
-  z-index: 3;
-  margin: 25px -30px -26px;
-  padding: 12px 30px calc(14px + env(safe-area-inset-bottom, 0px));
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  flex-wrap: nowrap;
-}
-@supports (color: color-mix(in lab, red, red)) {
-  .profile-editor .form-actions { background: color-mix(in oklab, var(--card) 94%, transparent); }
-}
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .profile-editor .form-actions { -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
-}
-.is-drawer .profile-editor .form-actions { bottom: -26px; }
+/* 22n: profilin yapışkan Kaydet çubuğu kaldırıldı; düğmeler 17. turdaki gibi formun sonunda. */
 
 /* Kaydetmeden kapatma sorusu: alt kenara yapışan küçük kart. */
 .leave-ask {
@@ -41,22 +24,6 @@
 @keyframes leave-ask-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .leave-ask { animation: none; } }
 
-/* Tek seçimli çipler: seçimi temizlemek için küçük bağlantı (kaydırıcıdaki gibi). */
-.chip-clear {
-  all: unset;
-  cursor: pointer;
-  align-self: center;
-  padding: 6px 8px;
-  border-radius: 8px;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--muted-foreground);
-  text-decoration: underline;
-  text-decoration-color: var(--line, currentColor);
-  text-underline-offset: 4px;
-}
-.chip-clear:hover { color: var(--foreground); }
-.chip-clear:focus-visible { outline: 2px solid var(--ring); }
 
 /* Saç ve göz rengi sekmeleri: uzun çeviriler kırpılmaz; sığmazsa yatay kaydırılır. */
 .hair-fam {
@@ -96,13 +63,6 @@
   color: var(--muted-foreground);
 }
 
-/* Profil boşken ürün çizelgesi ipucu. */
-.pick-table-hint {
-  margin: 8px 2px 0;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--muted-foreground);
-}
 
 /* Tanınmayan ürün: alan sorusu. */
 .adder-ask {
@@ -117,5 +77,3 @@
 .adder-ask .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .adder-ask .unsure-link { margin-top: 8px; }
 
-/* Yapışkan çubuk odaklanan ya da kaydırılarak gösterilen alanın üstünü örtmesin. */
-.dialog-content:has(.profile-editor) { scroll-padding-bottom: 96px; }

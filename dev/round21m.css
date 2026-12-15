@@ -1,22 +1,5 @@
 /* 21. tur (m) — dördüncü test turunun düzeltmeleri. Renk paleti değişmez. */
 
-/* ---------------------------------------------------------------- tepsi: etiketler çakışmaz, ekrandan taşmaz
-   Gizle etiketi tutamaktan genişse dış kenara yaslanır (taşmaz), darsa ortalanır. Öğeler, ölçülen
-   etiket genişliği (--hlw) kadar içeride durur. */
-:root:root:root:root .header-tray-handle > .tray-handle-label {
-  left: auto; right: max(0px, calc((100% - var(--hlw, 0px)) / 2)); translate: none;
-}
-:root:root:root:root .header-tray-viewport { right: max(38px, calc(var(--hlw, 0px) + 8px)); }
-:root:root:root:root[dir=rtl] .header-tray-handle > .tray-handle-label {
-  right: auto; left: max(0px, calc((100% - var(--hlw, 0px)) / 2));
-}
-:root:root:root:root[dir=rtl] .header-tray-viewport { right: auto; left: max(38px, calc(var(--hlw, 0px) + 8px)); }
-
-/* %200 yakınlaştırma gibi çok dar ekranda etiketler sığmaz: yalnızca simgeler kalır (erişilebilir adları var). */
-@media (max-width: 240px) {
-  :root:root:root:root .header-tray .tray-label { display: none; }
-  :root:root:root:root .header-tray-viewport { bottom: -6px; }
-}
 /* Çok dar ekranda açık tepsi sol üstteki adorn yazısının üstüne biner; o sırada yazı, kredi parası gibi
    kısa bir solmayla gizlenir (tepsi kapanınca geri gelir). */
 @media (max-width: 300px) {
@@ -27,23 +10,8 @@
   }
 }
 
-/* ---------------------------------------------------------------- menü: alt kısayol satırı
-   Profil düğmesi satırı tek başına kapladığı için kısayollar her zaman alt satıra iner; sağa yaslı
-   kalınca solda boşluk oluşuyordu. Satırın tamamına eşit dağıtılır. Çok dar panelde (%200 yakınlaştırma)
-   dört kısayol 2×2 ızgaraya geçer, hiçbiri kenardan kesilmez. */
-:root:root:root:root .escalator-tools { flex: 1 1 100%; margin-left: 0; margin-right: 0; justify-content: space-between; }
-@media (max-width: 240px) {
-  :root:root:root:root .escalator-foot { padding-left: 12px; padding-right: 12px; }
-  :root:root:root:root .escalator-tools {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 4px 0;
-  }
-  :root:root:root:root .escalator-tools button.esc-tool { min-width: 48px; max-width: 100%; }
-  :root:root:root:root .esc-tool-label { max-width: 76px; }
-}
-/* Para simgesi diğer simgelerden (18 px) büyük olduğu için "Credits" etiketi ~2 px aşağıda duruyordu. */
-:root:root:root:root .esc-tool-credits .adorn-coin { margin-block: -1px; }
-
 /* ---------------------------------------------------------------- Arapça (RTL): menünün kapat düğmesi glow penceresi gibi solda
-   Başlık metni sağdan başlar, kapat düğmesine bitişmez. */
+   (Kısa ekrandaki başlık kuralı round20l.css'te.) */
 :root:root:root:root[dir=rtl] .escalator-close { right: auto; left: 14px; }
-:root:root:root:root[dir=rtl] .escalator-tip { margin: 22px 24px 0 64px; text-align: right; }
+:root:root:root:root[dir=rtl] .escalator-tip { left: 64px; right: 24px; text-align: right; }
+

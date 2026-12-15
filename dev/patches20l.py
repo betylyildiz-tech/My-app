@@ -65,56 +65,9 @@ p("20l-uyum-bos", """                  className: `pick-row-fit`,
                       ? // 20l: "–" artı düğmesiyle birlikte −/+ ayarlayıcısı gibi okunuyordu.
                         (0, R.jsx)(`span`, { className: `pick-fit-none`, children: I(`No profile yet`) })""")
 
-# ---------------------------------------------------------------- "Daha fazlası" tepsisi: simgelerin altında etiket, gizle = ×
-p("20l-tepsi-etiket", """                  className: `header-tray-item`,
-                  style: { "--i": e.length - 1 - n },
-                  children: t,""",
-"""                  className: `header-tray-item`,
-                  style: { "--i": e.length - 1 - n },
-                  // 20l: menüdeki gibi simgenin altında kısa görünür etiket.
-                  children: t?.props?.[`data-label`]
-                    ? (0, R.jsxs)(R.Fragment, {
-                        children: [
-                          t,
-                          (0, R.jsx)(`span`, {
-                            className: `tray-label`,
-                            "aria-hidden": `true`,
-                            children: t.props[`data-label`],
-                          }),
-                        ],
-                      })
-                    : t,""")
-p("20l-tepsi-gizle", """(0, R.jsx)(po, { className: `tray-chev`, "aria-hidden": `true` }),""",
-"""// 20l: gizleme simgesi ileri/geri oku gibi okunmasın diye ×.
-            (0, R.jsx)(No, { className: `tray-chev`, "aria-hidden": `true` }),
-            (0, R.jsx)(`span`, { className: `tray-label tray-handle-label`, "aria-hidden": `true`, children: I(`Close`) }),""")
-p("20l-tepsi-gecmis", """title: L(`tray.history`),""",
-"""title: L(`tray.history`),
-                          "data-label": I(`History`),""")
-p("20l-tepsi-ekle", """title: L(`tray.add`),""",
-"""title: L(`tray.add`),
-                          "data-label": I(`Add`),""")
+# ---------------------------------------------------------------- (22n: tepsi etiketleri ve × simgesi kaldırıldı)
 
-# ---------------------------------------------------------------- menü alt kısayolları: kredi (tek elle ikinci yol)
-p("20l-menu-kredi", """                          (0, R.jsx)(`span`, { className: `esc-tool-label`, "aria-hidden": `true`, children: I(`Settings`) }),
-                        ],
-                      }),""",
-"""                          (0, R.jsx)(`span`, { className: `esc-tool-label`, "aria-hidden": `true`, children: I(`Settings`) }),
-                        ],
-                      }),
-                      // 20l: kredi paneli yalnızca sağ üstteki paradan açılmasın; başparmak bölgesinde ikinci yol.
-                      (0, R.jsx)(q, {
-                        variant: `ghost`,
-                        size: `icon`,
-                        "aria-label": __adornPremium ? I(`Unlimited messages`) : I(`{n} credits`, { n: __crGet().bal }),
-                        title: I(`Credits`),
-                        className: `esc-tool esc-tool-credits`,
-                        onClick: () => window.dispatchEvent(new CustomEvent(`adorn:credits`, { detail: {} })),
-                        children: [
-                          (0, R.jsx)(__Coin, { size: 20 }),
-                          (0, R.jsx)(`span`, { className: `esc-tool-label`, "aria-hidden": `true`, children: I(`Credits`) }),
-                        ],
-                      }),""")
+# ---------------------------------------------------------------- (22n: menüdeki "Credits" kısayolu kaldırıldı)
 
 # ---------------------------------------------------------------- tanıtım turu yazmayı engellemez
 p("20l-tur-dinle", """    let o = n === t.length - 1,

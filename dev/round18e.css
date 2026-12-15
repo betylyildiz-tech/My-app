@@ -3,27 +3,11 @@
 
 /* ---------------------------------------------------------------- yazı boyutu
    Kök yazı boyutu tarayıcı/sistem ayarından gelir (100%). CSS'teki px yazı boyutları açılışta rem'e çevrilir
-   (patches18e: __remify), bu yüzden ölçek (11/13/15/17/22) oranlarıyla birlikte büyür.
-   Ayarlar → Yazı boyutu: Standart / Büyük / Çok büyük. */
+   (patches18e: __remify); varsayılan boyutlar 17. turla aynıdır. (22n: Ayarlar'daki yazı boyutu kaldırıldı.) */
 html { font-size: 100%; }
-html[data-text-size="large"] { font-size: 112.5%; }
-html[data-text-size="xlarge"] { font-size: 125%; }
 
-.ts-glyph { display: inline-block; width: 1em; font-weight: 650; line-height: 1; text-align: center; }
-.ts-glyph.ts-standard { font-size: 0.6875rem; }
-.ts-glyph.ts-large { font-size: 0.8125rem; }
-.ts-glyph.ts-xlarge { font-size: 0.9375rem; }
-
-/* ---------------------------------------------------------------- Ayarlar: tema ve yazı boyutu satırları
-   Üç seçenekli seçiciler etiketin altına, tam genişlikte; dar ekranda ve büyük yazıda taşmaz. */
-:root:root:root:root .settings-row:has(> .theme-selector) { flex-direction: column; align-items: stretch; gap: 10px; }
-:root:root:root:root .settings-row > .theme-selector {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; box-sizing: border-box;
-}
-:root:root:root:root .settings-row > .theme-selector button {
-  min-width: 0; height: auto; min-height: 36px; padding: 6px 6px; white-space: normal; line-height: 1.2; text-align: center;
-  flex-direction: column; gap: 2px;
-}
+/* ---------------------------------------------------------------- Ayarlar
+   (22n: üç seçenekli tema/yazı boyutu düzeni kaldırıldı; tema seçici 17. turdaki gibi Açık / Koyu.) */
 /* Dil seçicisi gibi satırlar sığmazsa alt satıra geçer; etiket seçicinin altında ezilmez. */
 :root:root:root:root .settings-row:has(> select) { flex-wrap: wrap; row-gap: 8px; }
 :root:root:root:root .settings-row:has(> select) > span { flex: 1 0 auto; }
@@ -114,10 +98,14 @@ html[data-text-size="xlarge"] { font-size: 125%; }
 /* Kaydırıcı konumlandırılmış kap olur: odaklı kart (offsetTop) panelin değil kaydırıcının içinde ölçülür,
    böylece kısa ekranda kart ortalanır, üstten kırpılmaz. */
 :root:root:root:root .escalator { position: relative; }
-:root:root:root:root .escalator { --slot: max(88px, calc(88px + (1rem - 16px) * 6)); }
+:root:root:root:root .escalator { --slot: max(104px, calc(104px + (1rem - 16px) * 6)); }
+@media (height <= 600px) and (width <= 700px) {
+  :root:root:root:root .escalator { --slot: max(88px, calc(88px + (1rem - 16px) * 6)); }
+}
 :root:root:root:root .esc-info { flex: 0 1 auto; min-width: 0; max-width: 220px; margin-right: 56px; overflow-wrap: break-word; }
-:root:root:root:root .escalator-foot { flex-wrap: wrap; row-gap: 8px; }
-:root:root:root:root .escalator-profile { flex: 1 1 150px; min-width: 0; }
+/* 22n: alt satır yalnızca çok dar ekranda (%200 yakınlaştırma) sarar; 320 px'te 17. turdaki gibi tek satır. */
+@media (max-width: 300px) { :root:root:root:root .escalator-foot { flex-wrap: wrap; row-gap: 8px; } }
+:root:root:root:root .escalator-profile { min-width: 0; }
 :root:root:root:root .escalator-profile > span { min-width: 0; overflow-wrap: break-word; }
 :root:root:root:root .escalator-tools { margin-left: auto; }
 /* Kısa panelde (yatay telefon, %200) glow-up kartı profil satırının üstüne binmez; panel kaydırılır. */
@@ -139,10 +127,6 @@ html[data-text-size="xlarge"] { font-size: 125%; }
   :root:root:root:root .esc-info, :root:root:root:root .esc-info.is-open { transform: none; margin-right: 2px; padding-left: 10px; padding-right: 10px; }
 }
 
-/* ---------------------------------------------------------------- kontrast
-   "Not medical advice": ikincil metin kademesine (aynı ton, daha koyu). Ödül rakamları: altının koyusu. */
-:root:root:root:root .med-note-toggle { color: var(--l-text-2); }
-:root:root:root:root:not([data-theme="dark"]) .credits-reward { color: #88631b; }
 
 /* ---------------------------------------------------------------- odak halkaları (paletten: --tint) */
 :root:root:root:root .composer:has(textarea:focus-visible) { outline: 2px solid var(--tint); outline-offset: 2px; }
