@@ -1,1 +1,81 @@
-/* 20. tur (l) — üçüncü test turunun düzeltmeleri */
+/* 20. tur (l) — üçüncü test turunun düzeltmeleri. Renk paleti değişmez. */
+
+/* ---------------------------------------------------------------- onay paneli: dar ekranda (ör. %200 yakınlaştırma)
+   iki sütun düğme metnini kırpıyordu; yan yana düzen yalnızca yeterli genişlikte. */
+@media (max-height: 520px) and (max-width: 399px) {
+  :root:root:root:root:root .adorn-sheet-actions.has-age { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------------- sohbet: Arapçada cevap metni sağa yaslı */
+:root:root:root:root .assistant-bubble { text-align: start; }
+
+/* ---------------------------------------------------------------- ürün tablosu */
+/* Alt not kart kenarına yapışmasın. */
+:root:root:root:root .pick-table-hint { margin: 0; padding: 8px 16px 12px; }
+/* Profil boşken uyum hücresi: soluk küçük metin, eksi düğmesine benzemez. */
+.pick-fit-none {
+  font-size: 11.5px; line-height: 1.25; font-style: italic; text-align: end;
+  color: var(--ink-2, var(--muted-foreground)); opacity: 0.85;
+}
+/* Dar tabloda (uygunluk çubuğu adın altına iner) boş uyum hücresi gösterilmez; alt not açıklar.
+   Böylece + düğmesinin altında tek başına çizgi/işaret kalmaz. */
+@container (max-width: 330px) {
+  :root:root:root:root .pick-row:has(.pick-row-fit.is-empty) { grid-template-areas: "name add"; row-gap: 0; }
+  :root:root:root:root .pick-row > .pick-row-fit.is-empty { display: none; }
+}
+
+/* ---------------------------------------------------------------- "Daha fazlası" tepsisi: simge altında etiket */
+:root:root:root:root .header-tray-viewport { bottom: -22px; align-items: flex-start; }
+:root:root:root:root .header-tray-items { align-items: flex-start; padding: 6px 0 0; }
+:root:root:root:root .header-tray .header-tray-item { flex-direction: column; align-items: center; gap: 2px; }
+.tray-label {
+  font-size: 10.5px; line-height: 13px; font-weight: 500; white-space: nowrap;
+  color: var(--muted-foreground); pointer-events: none;
+  padding: 0 4px; border-radius: 6px;
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+}
+:root:root:root:root .header-tray-handle > .tray-handle-label {
+  position: absolute; top: calc(100% + 2px); left: 50%; translate: -50% 0;
+  opacity: var(--p, 0);
+}
+:root:root:root:root .header-tray:not(.is-open):not(.is-dragging) .tray-handle-label { visibility: hidden; }
+:root:root:root:root .header-tray-handle > .tray-chev { rotate: none; width: 18px; height: 18px; }
+
+/* ---------------------------------------------------------------- menü: kredi kısayolu */
+:root:root:root:root .esc-tool-credits .adorn-coin { flex: 0 0 auto; }
+/* Dar panelde dört kısayol satıra sığar: satırın tamamını kaplar, eşit aralıklı. */
+@media (max-width: 340px) {
+  :root:root:root:root .escalator-tools { flex: 1 1 100%; margin-left: 0; justify-content: space-between; gap: 0; }
+  :root:root:root:root .escalator-tools button.esc-tool { min-width: 44px; padding-left: 2px; padding-right: 2px; }
+  :root:root:root:root .esc-tool-label { max-width: 56px; }
+}
+
+/* ---------------------------------------------------------------- menü: büyük yazı + kısa ekran
+   Başlık akışa alınır (iki satıra inince arkasında soluk satır görünmez); alt satır panelin altına yapışır. */
+:root:root:root:root .escalator-tip { position: relative; top: auto; left: auto; right: auto; margin: 22px 64px 0 24px; }
+:root:root:root:root .escalator { margin-top: 6px; }
+@media (max-height: 600px) {
+  :root:root:root:root .escalator-foot {
+    position: sticky; bottom: 0; z-index: 3;
+    background: var(--material, var(--card));
+    -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%);
+  }
+  :root[data-text-size] :root:root:root .escalator, :root:root:root:root[data-text-size] .escalator { flex-basis: calc(var(--slot) * 1.6); }
+}
+
+/* ---------------------------------------------------------------- tanıtım turu yazmayı engellemez */
+:root:root:root:root .tour { pointer-events: none; }
+:root:root:root:root .tour-card { pointer-events: auto; }
+:root:root:root:root .tour-card strong:focus { outline: none; }
+
+/* ---------------------------------------------------------------- glow penceresi: "Geri al" bildirimi içeriği örtmez */
+body:has(.glow-page) [data-sonner-toaster][data-y-position=bottom] {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
+}
+body:has(.glow-page):has([data-sonner-toast]) .glow-page { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }
+
+/* ---------------------------------------------------------------- yenilemeden sonra fotoğrafın yerinde not */
+.bubble-photo-gone {
+  display: block; margin-bottom: 4px;
+  font-size: 12px; line-height: 16px; font-style: italic; opacity: 0.75;
+}
