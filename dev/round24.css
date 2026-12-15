@@ -1,5 +1,5 @@
-/* 24. tur — kredi açıklaması katlanır: yalnız başlık ve aşağı ok görünür, dokununca açılır. */
-.credits-fold { margin: 0 0 14px; text-align: center; }
+/* 24. tur — kredi açıklaması Premium kartının altında, katlanır: yalnız başlık ve aşağı ok görünür, dokununca açılır. */
+.credits-fold { margin: 10px 0 0; text-align: center; }
 .credits-fold > summary {
   list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 10px; font-size: 13px; color: var(--muted-foreground); -webkit-tap-highlight-color: transparent;
