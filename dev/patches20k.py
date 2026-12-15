@@ -76,8 +76,8 @@ p("k20-eye-tip", """              eye: __lc(I(e)),""", """              eye: __l
 # ---------------------------------------------------------------- saç kalınlığı bağlamı
 p("k20-cl-sig", """  function Cl({ label: e, options: t, value: n, onPick: r }) {""",
   """  function Cl({ label: e, options: t, value: n, onPick: r, cx: C }) {""")
-p("k20-cl-opt", """            onClick: () => r(e),
-            children: I(e),""", """            onClick: () => r(e),
+p("k20-cl-opt", """            onClick: () => r(n === e ? `` : e),
+            children: I(e),""", """            onClick: () => r(n === e ? `` : e),
             children: C ? __Ic(C, e) : I(e),""")
 p("k20-thick-cl", """              options: __optThick,""", """              options: __optThick,
               cx: `thick`,""")

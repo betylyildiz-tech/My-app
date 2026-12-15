@@ -1,7 +1,7 @@
 # 18. tur (d) — 100 sanal kullanıcı testinin düzeltmeleri. patches.py içinden exec ile çalışır.
 # Alan: krediler, gizlilik, yapay zekâ onayı, hesap/temizleme.
 # - Örnek (canlı olmayan) cevaplar kredi harcamaz, onay istemez ve altında "Örnek cevap" etiketi taşır.
-#   Başarısız/çevrimdışı canlı istekte harcanan kredi iade edilir.
+#   Başarısız/çevrimdışı canlı istekte harcanan kredi iade edilir. (22n: etiket yalnızca ekran okuyucuya.)
 # - Kredi defteri her işlemde depodan taze okunur (sekmeler arası), bakiye/görevler sınırlanır,
 #   saat geri alınınca günlük haklar yeniden açılmaz; hesap silme ve "Her şeyi temizle" kredi sayacını korur.
 # - Günlük metin dürüst ("12'ye tamamlanır"), kısa selam/teşekkür 1 kredi, kredi azalınca nazik uyarı,
@@ -9,7 +9,8 @@
 # - Onay paneli sağlık verisini ve ABD'ye aktarımı açıkça söyler, "16 yaşında ya da daha büyüğüm" onayı ister.
 # - "Her şeyi temizle" önce onay sorar ve fotoğraf/anahtar/onay dahil kişisel veriyi siler.
 # - Ayarlar → Veri ve gizlilik: uygulama içi Gizlilik politikası, Kullanım şartları, Destek.
-# - Premium/giriş/reklam arayüzü dürüst: "yakında" ve "demo reklam" ibareleri.
+# - Reklam arayüzü dürüst: "demo reklam" ibaresi. (22n: Premium ve giriş düğmeleri 17. turdaki görünümde;
+#   dokununca "henüz açık değil" notu zaten çıkıyor.)
 
 # ---------------------------------------------------------------- kredi defteri
 p("r18d-credit-store", """  function __crGet() {
@@ -268,66 +269,9 @@ p("r18d-ad-demo", """                (0, R.jsx)(`span`, { className: `credits-ad
                       ),
                     }),""")
 
-# Premium: "ödemeler yakında" baştan görünür, düğme pasif
-p("r18d-premium-soon", """                (0, R.jsx)(q, {
-                  className: `credits-subscribe`,
-                  onClick: () => d(!0),
-                  children: I(`Subscribe for €6 a month`),
-                }),
-                u &&
-                  (0, R.jsx)(`p`, {
-                    className: `credits-need`,
-                    role: `status`,
-                    children: I(`Payments aren’t available yet. Premium will open soon.`),
-                  }),""", """                (0, R.jsx)(`p`, {
-                  className: `credits-need credits-soon`,
-                  role: `status`,
-                  children: I(`Payments aren’t available yet. Premium will open soon.`),
-                }),
-                (0, R.jsx)(q, {
-                  className: `credits-subscribe`,
-                  disabled: !0,
-                  "aria-disabled": `true`,
-                  children: I(`Coming soon`),
-                }),
-                (0, R.jsx)(`p`, {
-                  className: `credits-legal`,
-                  children: I(`Privacy policy and terms of use: Settings → Data & privacy.`),
-                }),""")
+# (22n: Premium paneli 17. turdaki gibi; "ödemeler henüz açık değil" notu düğmeye basınca çıkar)
 
-# ---------------------------------------------------------------- giriş düğmeleri
-p("r18d-auth-soon", """      f = (e, t, n) =>
-        (0, R.jsxs)(`button`, {
-          type: `button`,
-          className: `auth-btn auth-${e}`,
-          disabled: !!a,
-          "aria-busy": a === e,
-          onClick: () => d(e),
-          children: [
-            (0, R.jsx)(`span`, { className: `auth-logo`, dangerouslySetInnerHTML: { __html: t } }),
-            (0, R.jsx)(`span`, { children: n }),
-          ],
-        });""", """      // İstemci kimliği yoksa düğme "yakında" olarak pasif görünür, hata vermez
-      __authOn = (e) => !!__authCfg()[e === `apple` ? `appleClientId` : `googleClientId`],
-      f = (e, t, n) =>
-        (0, R.jsxs)(`button`, {
-          type: `button`,
-          className: `auth-btn auth-${e} ${__authOn(e) ? `` : `is-soon`}`,
-          disabled: !!a || !__authOn(e),
-          "aria-busy": a === e,
-          onClick: () => d(e),
-          children: [
-            (0, R.jsx)(`span`, { className: `auth-logo`, dangerouslySetInnerHTML: { __html: t } }),
-            (0, R.jsx)(`span`, { children: n }),
-            !__authOn(e) && (0, R.jsx)(`small`, { className: `auth-soon`, children: I(`Soon`) }),
-          ],
-        });""")
-p("r18d-auth-intro", """                (0, R.jsx)(`p`, { children: I(`Sign in to create your Adorn account.`) }),""", """                (0, R.jsx)(`p`, {
-                  children:
-                    __authOn(`apple`) || __authOn(`google`)
-                      ? I(`Sign in to create your Adorn account.`)
-                      : I(`Sign-in with Apple and Google is coming soon. Until then, everything stays on this device.`),
-                }),""")
+# ---------------------------------------------------------------- (22n: giriş düğmelerinin "Soon" görünümü kaldırıldı)
 
 # ---------------------------------------------------------------- onay
 p("r18d-consent-v2-read", """      return !!(e && e.v === 1 && e.ok === !0);""", """      // v2: sağlık verisi + ABD aktarımı + 16 yaş beyanı içeren onay (eski onay yeniden sorulur)
@@ -790,9 +734,9 @@ p("r18d-sample-label", """                                            e.note &&
                                             e.sample &&
                                               !e.note &&
                                               !e.pending &&
+                                              // 22n: görünür kapsül yerine yalnızca ekran okuyucu için
                                               (0, R.jsx)(`p`, {
-                                                className: `assistant-sample`,
-                                                title: L(`composer.sample`),
+                                                className: `sr-only`,
                                                 children: I(`Sample reply`),
                                               }),""")
 

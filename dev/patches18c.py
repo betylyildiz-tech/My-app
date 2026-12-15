@@ -4,7 +4,7 @@
 #   akşam/gece makyajı); makyaj denetimi saçtan önce, silme rutini yalnızca silme kelimeleriyle;
 #   13 dilin anahtar kelimeleri; uygulamanın kendi hızlı başlangıç önerileri tam eşleşmeyle.
 # - Profil X/Escape ile kapanırken kaydedilmemiş değişiklik varsa "Kaydet / Vazgeç" sorusu;
-#   kaydet düğmesi yapışkan alt çubukta (round18c.css).
+#   (22n: yapışkan Kaydet çubuğu kaldırıldı; düğmeler 17. turdaki gibi formun sonunda.)
 # - Alt ton testi: "göremiyorum" seçeneği, takıda zeytin seçeneği, koyu tende de işleyen renk
 #   sorusu; eşitlikte zeytin işareti varsa Zeytin, yoksa Nötr ve bunu söyleyen not.
 # - Zeytin ve Nötr alt ton önerilerde Sıcak sayılmaz; koyu ten için somut ton önerisi.
@@ -15,8 +15,8 @@
 #   çalışır; sorulan tür bütçede yoksa bir üst segmentten gösterilir ve bu söylenir.
 # - Saç rengi sekmesi kendi başına ton seçmez; seçim yokken hiçbir aile seçili görünmez;
 #   aileler (koyu kahve kahvede, koyu sarı sarıda) düzeltildi.
-# - Tek seçimli çipe yeniden dokunmak seçimi silmez; temizlemek için "Clear" bağlantısı.
-# - Profil boşken ürün çizelgesinde kişisel yüzde gösterilmez, "profilini doldur" ipucu çıkar.
+# - (22n: "Clear" bağlantısı kaldırıldı; tek seçimli çipe yeniden dokunmak 17. turdaki gibi seçimi siler.)
+# - Profil boşken ürün çizelgesinde kişisel yüzde gösterilmez (22n: altındaki ipucu satırı kaldırıldı).
 # - Tanınmayan ürün adında alan sorulur; harf içermeyen ad kabul edilmez.
 
 # ---------------------------------------------------------------- sohbet konu eşlemesi
@@ -517,26 +517,7 @@ p("r18c-ld-picks", """    let p = r.map((e) => `${e.brand} ${e.name}`),
       m.length && l.push(__hd),""")
 p("r18c-ld-hdr", """        let e = m.length ? l.findIndex((e) => e === I(`A few ideas that suit your budget:`) || e === I(`A few well-loved ideas, if you want something new:`)) : -1,""", """        let e = m.length ? l.findIndex((e) => e === __hd) : -1,""")
 
-# Profil boşken çizelgede kişisel yüzde yok; yerine profil ipucu.
-p("r18c-pick-hint", """            `${e.brand}-${e.name}`,
-          );
-        }),
-      ],
-    });
-  }
-  // "+" düğmesi""", """            `${e.brand}-${e.name}`,
-          );
-        }),
-        e.some((e) => e.noProfile) &&
-          (0, R.jsx)(`p`, {
-            className: `pick-table-hint`,
-            role: `note`,
-            children: I(`Fill in your profile and I’ll show how well each one fits you.`),
-          }),
-      ],
-    });
-  }
-  // "+" düğmesi""")
+# (22n: profil boşken çizelgenin altındaki ipucu satırı kaldırıldı; hücrede "No profile yet" kalır.)
 
 # ---------------------------------------------------------------- testler ve seçenekler
 p("r18c-concerns", """      `Redness`,
@@ -665,42 +646,7 @@ p("r18c-qz-mixed", """                            : (0, R.jsx)(`strong`, { child
                               children: I(`Your answers were mixed, so this is the closest fit. You can change it above.`),
                             }),""")
 
-# Tek seçimli çip: yeniden dokunmak seçimi silmez; temizlemek için "Clear".
-p("r18c-radio", """            "aria-checked": n === e,
-            className: `chip ${n === e ? `is-picked` : ``}`,
-            onClick: () => r(n === e ? `` : e),
-            children: I(e),
-          },
-          e,
-        ),
-      ),
-    });
-  }""", """            "aria-checked": n === e,
-            className: `chip ${n === e ? `is-picked` : ``}`,
-            onClick: () => r(e),
-            children: I(e),
-          },
-          e,
-        ),
-      ).concat(
-        n
-          ? [
-              (0, R.jsx)(
-                `button`,
-                {
-                  type: `button`,
-                  className: `chip-clear`,
-                  "aria-label": `${I(`Clear`)}: ${e}`,
-                  onClick: () => r(``),
-                  children: I(`Clear`),
-                },
-                `__clear`,
-              ),
-            ]
-          : [],
-      ),
-    });
-  }""")
+# (22n: tek seçimli çipteki "Clear" bağlantısı kaldırıldı; yeniden dokunmak seçimi siler.)
 
 # Saç rengi aileleri: koyu kahve kahvede, koyu sarı sarıda. Sekme yalnızca aileyi değiştirir;
 # ton kaydırıcıda seçilir. Seçim yokken hiçbir aile seçili görünmez.

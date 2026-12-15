@@ -12,10 +12,6 @@
   background: color-mix(in srgb, var(--tint, var(--primary)) 10%, transparent);
   animation: adorn-age-nudge .36s ease;
 }
-.adorn-sheet-hint {
-  margin: 0 4px 2px; font-size: 13px; line-height: 18px; font-weight: 500;
-  color: var(--tint, var(--foreground));
-}
 /* Pasif görünür ama basılabilir: basınca ipucu çıkar. */
 :root:root:root:root .adorn-sheet-actions button.is-waiting { opacity: 0.55; }
 @keyframes adorn-age-nudge { 0%, 100% { transform: none; } 30% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
@@ -23,29 +19,14 @@
 /* Kısa ve yatay ekranda çubuk alçak kalsın: düğmeler yan yana. */
 @media (max-height: 520px) {
   :root:root:root:root .adorn-sheet-actions.has-age { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; row-gap: 6px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
-  :root:root:root:root .adorn-sheet-actions.has-age > :is(.adorn-sheet-age, .adorn-sheet-hint) { grid-column: 1 / -1; }
+  :root:root:root:root .adorn-sheet-actions.has-age > .adorn-sheet-age { grid-column: 1 / -1; }
   :root:root:root:root .adorn-sheet-actions.has-age button { min-height: 44px; }
 }
 
-/* ---------------------------------------------------------------- menü altı: simge + küçük görünür etiket */
-:root:root:root:root .escalator-tools { gap: 4px; }
-:root:root:root:root .escalator-tools button.esc-tool {
-  width: auto; height: auto; min-width: 48px; min-height: 44px; padding: 4px 6px 2px;
-  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  border-radius: 14px !important;
-}
-.esc-tool-label {
-  font-size: 11px; line-height: 13px; font-weight: 500; letter-spacing: 0;
-  color: var(--muted-foreground); white-space: nowrap; max-width: 76px; overflow: hidden; text-overflow: ellipsis;
-}
-
-/* ---------------------------------------------------------------- tepsi tutamacı: üç nokta → ok çapraz geçişi */
-:root:root:root:root .header-tray-handle > svg { grid-area: 1 / 1; }
-:root:root:root:root .header-tray-handle > .tray-dots { width: 20px; height: 20px; rotate: none; opacity: calc(1 - var(--p, 0)); }
-:root:root:root:root .header-tray-handle > .tray-chev { opacity: var(--p, 0); }
+/* 22n: menü altı simge etiketleri ve tepsi tutamacındaki üç nokta kaldırıldı (17. turdaki ok). */
 
 /* ---------------------------------------------------------------- profil: hap ve alt düğmeler en az 44 pt */
-:root:root:root:root :is(.chip-row, .chips) { row-gap: 10px; }
+/* 22n: haplar arası boşluk 17. turdaki gibi; isabet alanı görünmez ::before ile büyür. */
 :root:root:root:root :is(.chip-row, .chips) .chip { position: relative; overflow: visible; }
 :root:root:root:root :is(.chip-row, .chips) .chip::before {
   content: ""; display: block; position: absolute; pointer-events: auto; background: none;
@@ -70,13 +51,4 @@ body:has(.tour) [data-sonner-toaster][data-y-position=bottom] {
 }
 body:has(.tour) [data-sonner-toaster][data-y-position=bottom] [data-sonner-toast] { bottom: auto; top: 0; --lift: 1; }
 
-/* ---------------------------------------------------------------- ana ekranın altında menü kısayolu */
-.home-menu-link {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 14px 0 0; padding: 0 16px 0 12px;
-  width: fit-content; max-width: 100%; align-self: flex-start; justify-self: start;
-  border: 0; border-radius: var(--r-pill, 999px); cursor: pointer;
-  background: var(--l-card, var(--secondary)); box-shadow: inset 0 0 0 1px var(--l-border, transparent);
-  color: var(--foreground); font: inherit; font-size: 15px; line-height: 20px; font-weight: 500;
-}
-.home-menu-link svg { width: 18px; height: 18px; color: var(--muted-foreground); flex: none; }
-.home-menu-link:focus-visible { outline: 2px solid var(--tint, var(--ring)); outline-offset: 2px; }
+/* 22n: ana ekrandaki "Explore beauty areas" kısayolu kaldırıldı. */

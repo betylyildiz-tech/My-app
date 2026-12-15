@@ -2,7 +2,7 @@
 # Alan: dil, çeviri ve sağdan sola düzen.
 # - İlk açılış cihaz/tarayıcı dilinde (ll() artık kullanılıyor); desteklenmeyen dilde İngilizce.
 # - Seçilen dil "hatırla" ayarından bağımsız olarak adorn:lang anahtarında saklanır (Skip sonrası kaybolmaz).
-# - Onboarding'in ilk ekranında küçük bir dil seçici.
+# - (22n: onboarding'in ilk ekranındaki dil seçici kaldırıldı; dil cihazdan algılanır, Ayarlar'dan değişir.)
 # - Son indirilen çeviri dosyası cihazda saklanır (çevrimdışı ve ilk kare için).
 # - Bağlamlı çeviri (tone:Light gibi), yerel liste ayracı ve bağlaç (Intl.ListFormat).
 # - Fondöten/allık/ruj ton metinleri çevrilir; ten tonu adları profil özetinde de çevrilir.
@@ -149,66 +149,9 @@ p("r18a-lang-settings", """                                          let t = e.t
   """                                          let t = e.target.value;
                                           Te(t), $t({ language: t }), __langSave(t);""")
 
-# ---------------------------------------------------------------- onboarding dil seçici
-p("r18a-ob-props", """  function ku({ onDone: e, onSkip: t }) {""",
-  """  function ku({ onDone: e, onSkip: t, lang: __lang, onLang: __onLang }) {""")
+# ---------------------------------------------------------------- (22n: onboarding dil seçici kaldırıldı)
 
-p("r18a-ob-picker", """                    "aria-label": I(`Back`),
-                    children: (0, R.jsx)(po, {}),
-                  })
-                : (0, R.jsx)(`span`, {}),
-              n > 0 &&
-                (0, R.jsx)(`span`, {
-                  className: `onboarding-steps`,""", """                    "aria-label": I(`Back`),
-                    children: (0, R.jsx)(po, {}),
-                  })
-                : __onLang
-                  ? // 18a: ilk ekranda küçük dil seçici (yerel seçim listesi açılır)
-                    (0, R.jsxs)(`label`, {
-                      className: `onboarding-lang`,
-                      children: [
-                        (0, R.jsxs)(`svg`, {
-                          viewBox: `0 0 24 24`,
-                          "aria-hidden": `true`,
-                          children: [
-                            (0, R.jsx)(`circle`, { cx: 12, cy: 12, r: 9 }),
-                            (0, R.jsx)(`path`, {
-                              d: `M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z`,
-                            }),
-                          ],
-                        }),
-                        (0, R.jsx)(`span`, {
-                          "aria-hidden": `true`,
-                          children: (ol.find((e) => e.code === __lang) ?? ol[0]).name,
-                        }),
-                        (0, R.jsx)(`select`, {
-                          "aria-label": I(`Language`),
-                          value: __lang,
-                          onChange: (e) => __onLang(e.target.value),
-                          children: ol.map((e) =>
-                            (0, R.jsx)(
-                              `option`,
-                              { value: e.code, lang: e.code, children: e.name },
-                              e.code,
-                            ),
-                          ),
-                        }),
-                      ],
-                    })
-                  : (0, R.jsx)(`span`, {}),
-              n > 0 &&
-                (0, R.jsx)(`span`, {
-                  className: `onboarding-steps`,""")
 
-p("r18a-ob-pass", """                (0, R.jsx)(ku, {
-                  onDone: In,
-                  onSkip: () => {""", """                (0, R.jsx)(ku, {
-                  onDone: In,
-                  lang: we,
-                  onLang: (t) => {
-                    sl(t) && (Te(t), $t({ language: t }), __langSave(t));
-                  },
-                  onSkip: () => {""")
 
 # ---------------------------------------------------------------- yerel liste ayracı ve bağlaç
 p("r18a-list-cd", """  function cd(e) {

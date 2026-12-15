@@ -2,12 +2,11 @@
 # Alan: gizlilik, seri, kredi.
 # - Ayarlar'daki "Bağlandı" ve "Yapay zekâ veri paylaşımı" satırları gerçek durumu söyler
 #   (anahtar var ama onay yoksa örnek cevap; onay var ama canlı bağlantı yoksa hiçbir şey gitmez).
-# - Anahtarın yalnızca bu tarayıcıda durduğu ve kalıcı çözümün sunucu olduğu Ayarlar'da yazar.
 # - Hesap silme: kredi sayacının kötüye kullanımı önlemek için cihazda kaldığı açıkça yazar;
 #   henüz olmayan Apple/Google giriş bağlantısı yalnızca giriş yapılandırılmışsa listelenir.
 # - Kredi bütünlüğü: kazanılan ödüller (bn) ayrı tutulur, kayıt basit bir sağlama ile imzalanır;
 #   günlük tamamlama yalnızca 12'ye kadardır, 12 üstü yalnızca kazanılmış ödüllerden gelir.
-# - Ana ekranda seri çipi (alev + gün), dokununca seri sayfası; 0 günde gizli.
+# - (22n: ana ekrandaki seri çipi ve Ayarlar'daki "yalnızca test için" notu kaldırıldı.)
 # - Olgun cilt için 30 günlük "Firm & radiant skin" programı.
 
 # ---------------------------------------------------------------- Ayarlar: canlı cevap durumu
@@ -23,11 +22,6 @@ p("i19-claudekey-text", """              children: t
                   ? I(`Connected. Replies are live.`)
                   : I(`Key saved. Replies stay sample replies until you turn on AI data sharing under Data & privacy.`)
                 : I(`Paste an Anthropic API key to get live replies. It is stored only on this device.`),
-            }),
-            // Anahtar tarayıcıda düz metin durur; yayında kalıcı çözüm anahtarı sunucuda tutmaktır
-            (0, R.jsx)(`small`, {
-              className: `claude-key-note`,
-              children: I(`For testing only: the key is kept in this browser. In the published app, the key lives on Adorn’s server.`),
             }),""")
 
 # ---------------------------------------------------------------- Ayarlar: veri paylaşımı durumu
@@ -121,60 +115,7 @@ p("i19-credit-refund", """    __crSave({ ...t, bal: t.bal + e });
 p("i19-credit-earn", """    (r[e] = (r[e] || 0) + 1), __crSave({ ...n, bal: n.bal + t, tasks: r }), to(`success`);""",
   """    (r[e] = (r[e] || 0) + 1), __crSave({ ...n, bal: n.bal + t, bn: (n.bn || 0) + t, tasks: r }), to(`success`);""")
 
-# ---------------------------------------------------------------- ana ekranda seri çipi
-p("i19-home-streak-props", """    stats: i,
-    privacy: a,
-    onStart: o,
-  }) {""", """    stats: i,
-    privacy: a,
-    onStart: o,
-    streak: __sk = 0,
-    streakLabel: __skl,
-    onStreak: __ons,
-  }) {""")
-p("i19-home-streak-chip", """            (0, R.jsx)(`h1`, {
-              id: `home-title`,
-              className: `home-title`,
-              children: e,
-            }),
-            (0, R.jsx)(`p`, { className: `home-sub`, children: t }),""", """            (0, R.jsxs)(`div`, {
-              className: `home-title-row`,
-              children: [
-                (0, R.jsx)(`h1`, {
-                  id: `home-title`,
-                  className: `home-title`,
-                  children: e,
-                }),
-                // Seri çipi: 0 günde gizli, dokununca seri sayfası
-                !r &&
-                  __sk > 0 &&
-                  (0, R.jsxs)(`button`, {
-                    type: `button`,
-                    className: `home-streak`,
-                    "aria-label": __skl,
-                    onClick: () => {
-                      to(`tap`), __ons?.();
-                    },
-                    children: [
-                      (0, R.jsx)(`svg`, {
-                        viewBox: `8 8 48 52`,
-                        "aria-hidden": `true`,
-                        children: (0, R.jsx)(`path`, { d: __FLAME }),
-                      }),
-                      (0, R.jsx)(`span`, { children: __sk }),
-                    ],
-                  }),
-              ],
-            }),
-            (0, R.jsx)(`p`, { className: `home-sub`, children: t }),""")
-p("i19-home-streak-call", """                              stats: [],
-                              privacy: L(`welcome.privacy`),
-                              onStart: yn,""", """                              stats: [],
-                              streak: ge ? 0 : Bn,
-                              streakLabel: Vn.find((e) => e.key === `streak`)?.label,
-                              onStreak: () => rn(`glow`),
-                              privacy: L(`welcome.privacy`),
-                              onStart: yn,""")
+# ---------------------------------------------------------------- (22n: ana ekrandaki seri çipi kaldırıldı)
 
 # ---------------------------------------------------------------- olgun cilt programı
 p("i19-firm-goal", """      hair: {

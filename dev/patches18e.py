@@ -1,9 +1,9 @@
 # 18. tur (e) — 100 sanal kullanıcı testinin düzeltmeleri. patches.py içinden exec ile çalışır.
 # Alan: yerleşim, tema ve erişilebilirlik.
-#  - Yazı boyutu: CSS'teki px yazı boyutları ve satır aralıkları açılışta rem'e çevrilir (11 px altı 11 px'e
-#    çıkar), kök yazı boyutu tarayıcı ayarından gelir; Ayarlar'a "Yazı boyutu" (Standart / Büyük / Çok büyük).
-#  - Tema: ilk açılışta sistem teması izlenir; Ayarlar'a "Sistem" seçeneği (varsayılan); theme-color meta
-#    etiketi gerçek zemin rengini alır.
+#  - Yazı boyutu: CSS'teki px yazı boyutları ve satır aralıkları açılışta rem'e çevrilir, kök yazı boyutu
+#    tarayıcı ayarından gelir. (22n: Ayarlar'daki "Yazı boyutu" seçimi ve 11 px alt sınırı kaldırıldı.)
+#  - Tema: theme-color meta etiketi gerçek zemin rengini alır. (22n: "Sistem" teması kaldırıldı; tema seçici
+#    ve varsayılan tema 17. turdaki gibi Açık / Koyu.)
 #  - Klavye ve odak: modal paneller odağı içeride tutar, Escape kredi paneli, tur, karşılama ve paylaşım
 #    panellerini de kapatır, kapanınca odak tetikleyiciye döner, onboarding'de odak yeni sorunun başlığına
 #    gider; yazısız simge düğmeleri uzun basınca/üzerine gelince küçük bir etiket gösterir.
@@ -13,31 +13,10 @@
 p("18e-yardimcilar", """  function Po() {
     let [e, t] = (0, y.useState)(`light`),
       n = (0, y.useRef)(!1);
-""", """  // 18e: yazı boyutu. Kök yazı boyutu tarayıcı/sistem ayarından (100%) gelir; seçilen ölçek
-  // html[data-text-size] ile uygulanır. CSS'teki px yazı boyutları ve satır aralıkları rem'e çevrilir,
-  // böylece 11/13/15/17/22 ölçeği oranlarıyla birlikte büyür. 11 px altındaki metinler 11 px'e çıkar.
-  var __tsKey = `adorn:text-size`,
-    __thKey = `adorn:theme-pref`,
-    __thMetaT = 0,
-    __uiForce = null;
-  function __tsGet() {
-    try {
-      let e = localStorage.getItem(__tsKey);
-      return e === `large` || e === `xlarge` ? e : `standard`;
-    } catch {
-      return `standard`;
-    }
-  }
-  function __tsApply(e) {
-    let t = document.documentElement;
-    e === `standard` ? delete t.dataset.textSize : (t.dataset.textSize = e);
-  }
-  function __tsSet(e) {
-    try {
-      e === `standard` ? localStorage.removeItem(__tsKey) : localStorage.setItem(__tsKey, e);
-    } catch {}
-    __tsApply(e), __uiForce?.((e) => e + 1);
-  }
+""", """  // 18e: kök yazı boyutu tarayıcı/sistem ayarından (100%) gelir. CSS'teki px yazı boyutları ve satır
+  // aralıkları rem'e çevrilir; varsayılan 16 px kökte görünüm birebir aynıdır (22n: Ayarlar'daki yazı
+  // boyutu seçimi, "Sistem" teması ve 11 px alt sınırı kaldırıldı).
+  var __thMetaT = 0;
   function __remify() {
     let e = (t) => {
       let n;
@@ -53,37 +32,12 @@ p("18e-yardimcilar", """  function Po() {
               let a = /^\\s*(\\d*\\.?\\d+)px\\s*$/.exec(r.style.getPropertyValue(i));
               if (!a) continue;
               let o = parseFloat(a[1]);
-              i === `font-size` && o > 0 && o < 11 && (o = 11),
-                r.style.setProperty(i, `${+(o / 16).toFixed(5)}rem`, r.style.getPropertyPriority(i));
+              r.style.setProperty(i, `${+(o / 16).toFixed(5)}rem`, r.style.getPropertyPriority(i));
             }
           r.cssRules && e(r);
         }
     };
     for (let t of document.styleSheets) e(t);
-  }
-  // 18e: tema tercihi: system (varsayılan) | light | dark.
-  function __thGet() {
-    try {
-      let e = localStorage.getItem(__thKey);
-      return e === `light` || e === `dark` || e === `system` ? e : null;
-    } catch {
-      return null;
-    }
-  }
-  var __thP = __thGet() ?? `system`;
-  function __thSys() {
-    return window.matchMedia?.(`(prefers-color-scheme: dark)`).matches ? `dark` : `light`;
-  }
-  function __thRes(e = __thP) {
-    return e === `system` ? __thSys() : e;
-  }
-  function __thStore(e) {
-    try {
-      localStorage.setItem(__thKey, e);
-    } catch {}
-  }
-  function __thSetPref(e, t) {
-    (__thP = e), __thStore(e), t(__thRes(e)), __uiForce?.((e) => e + 1);
   }
   // Tarayıcı çubuğu rengi: temanın gerçek zemin rengi (body, yoksa html).
   function __thColor() {
@@ -325,7 +279,7 @@ p("18e-yardimcilar", """  function Po() {
       window.addEventListener(`scroll`, hide, { passive: !0, capture: !0 });
   }
   try {
-    __tsApply(__tsGet()), __remify();
+    __remify();
   } catch {}
   document.readyState === `loading`
     ? document.addEventListener(`DOMContentLoaded`, () => {
@@ -339,20 +293,8 @@ p("18e-yardimcilar", """  function Po() {
         } catch {}
       }, 0);
   function Po() {
-    let [e, t] = (0, y.useState)(() => __thRes()),
-      [, __f] = (0, y.useState)(0),
+    let [e, t] = (0, y.useState)(`light`),
       n = (0, y.useRef)(!1);
-    (__uiForce = __f),
-      (0, y.useEffect)(() => {
-        let e = window.matchMedia?.(`(prefers-color-scheme: dark)`);
-        if (!e?.addEventListener) return;
-        let n = () => {
-          if (__thP !== `system`) return;
-          let e = __thSys();
-          (document.documentElement.dataset.theme = e), t(e);
-        };
-        return e.addEventListener(`change`, n), () => e.removeEventListener(`change`, n);
-      }, []);
 """)
 
 # Koyu temada zemin #080808; renk geçişi bittikten sonra gerçek zemin rengiyle yeniden eşitlenir.
@@ -370,118 +312,8 @@ p("18e-theme-color", """      let t = e === `dark` ? `#0F0D0C` : `#FFFFFF`;
 
 # Kayıtlı durum yüklenirken: tercih kaydı yoksa ve eski kayıtta koyu tema seçilmişse onu tercih say,
 # yoksa sistemi izle.
-p("18e-tema-geri-yukle", """    function i(e) {
-      t(e);
-    }
-    return { theme: e, changeTheme: r, restoreAppearance: i };""", """    function i(e) {
-      let n = __thGet();
-      n || e !== `dark` || ((__thP = `dark`), __thStore(`dark`)), t(__thRes());
-    }
-    return { theme: e, changeTheme: r, restoreAppearance: i };""")
 
 # ---------------------------------------------------------------- Ayarlar: Sistem teması + Yazı boyutu
-p("18e-ayarlar-tema", """                                        children: [`light`, `dark`].map((n) =>
-                                          (0, R.jsxs)(
-                                            q,
-                                            {
-                                              size: `sm`,
-                                              variant: `ghost`,
-                                              "aria-pressed": e === n,
-                                              onClick: () => t(n),
-                                              children: [
-                                                n === `light`
-                                                  ? (0, R.jsx)(bc, {})
-                                                  : (0, R.jsx)(xc, {}),
-                                                L(
-                                                  n === `light`
-                                                    ? `settings.light`
-                                                    : `settings.dark`,
-                                                ),
-                                              ],
-                                            },
-                                            n,
-                                          ),
-                                        ),
-                                      }),
-                                    ],
-                                  }),""", """                                        children: [`system`, `light`, `dark`].map((n) =>
-                                          (0, R.jsxs)(
-                                            q,
-                                            {
-                                              size: `sm`,
-                                              variant: `ghost`,
-                                              "aria-pressed": __thP === n,
-                                              onClick: () => __thSetPref(n, t),
-                                              children: [
-                                                n === `system`
-                                                  ? (0, R.jsxs)(`svg`, {
-                                                      viewBox: `0 0 24 24`,
-                                                      fill: `none`,
-                                                      stroke: `currentColor`,
-                                                      strokeWidth: 2,
-                                                      "aria-hidden": `true`,
-                                                      children: [
-                                                        (0, R.jsx)(`circle`, { cx: `12`, cy: `12`, r: `8` }),
-                                                        (0, R.jsx)(`path`, {
-                                                          d: `M12 4a8 8 0 0 1 0 16z`,
-                                                          fill: `currentColor`,
-                                                          stroke: `none`,
-                                                        }),
-                                                      ],
-                                                    })
-                                                  : n === `light`
-                                                    ? (0, R.jsx)(bc, {})
-                                                    : (0, R.jsx)(xc, {}),
-                                                n === `system`
-                                                  ? I(`System`)
-                                                  : L(
-                                                      n === `light`
-                                                        ? `settings.light`
-                                                        : `settings.dark`,
-                                                    ),
-                                              ],
-                                            },
-                                            n,
-                                          ),
-                                        ),
-                                      }),
-                                    ],
-                                  }),
-                                  (0, R.jsxs)(`div`, {
-                                    className: `settings-row settings-row-textsize`,
-                                    children: [
-                                      (0, R.jsx)(`span`, { children: I(`Text size`) }),
-                                      (0, R.jsx)(`div`, {
-                                        className: `theme-selector text-size-selector`,
-                                        role: `group`,
-                                        "aria-label": I(`Text size`),
-                                        children: [
-                                          [`standard`, `Standard`],
-                                          [`large`, `Large`],
-                                          [`xlarge`, `Extra large`],
-                                        ].map(([n, r]) =>
-                                          (0, R.jsxs)(
-                                            q,
-                                            {
-                                              size: `sm`,
-                                              variant: `ghost`,
-                                              "aria-pressed": __tsGet() === n,
-                                              onClick: () => __tsSet(n),
-                                              children: [
-                                                (0, R.jsx)(`span`, {
-                                                  className: `ts-glyph ts-${n}`,
-                                                  "aria-hidden": `true`,
-                                                  children: `A`,
-                                                }),
-                                                I(r),
-                                              ],
-                                            },
-                                            n,
-                                          ),
-                                        ),
-                                      }),
-                                    ],
-                                  }),""")
 
 # Kurslar sayfası Ayarlar'ın ekran okuyucu açıklamasını okumasın.
 p("18e-kurslar-aciklama", """                          className: `sr-only`,
