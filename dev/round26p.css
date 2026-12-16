@@ -1,0 +1,13 @@
+/* 26. tur (p) — sohbet ürün çizelgesi: puan yokken uygunluk hücresinde ürün fotoğrafı. Renk paleti değişmez. */
+:root:root:root:root .pick-row-fit.is-empty { display: flex; justify-content: flex-end; align-items: center; }
+:root:root:root:root .pick-row-fit.is-empty .bag-row-photo { width: 44px; height: 44px; }
+/* Ambalajın tamamı görünsün: kırpılmaz, beyaz zemine sığdırılır. */
+:root:root:root:root .pick-row-fit.is-empty img.bag-row-photo { object-fit: contain; padding: 4px; box-sizing: border-box; }
+:root:root:root:root .pick-row-fit.is-empty .bag-row-photo.is-empty { font-size: 16px; }
+/* Dar tabloda fotoğraf ürün adının altına inmez, adın yanında kalır. */
+@container (max-width: 330px) {
+  :root:root:root:root .pick-table.no-fit .pick-row {
+    grid-template-columns: minmax(0, 1fr) 44px 34px;
+    grid-template-areas: "name fit add";
+  }
+}
