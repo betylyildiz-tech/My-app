@@ -1,0 +1,281 @@
+# 26. tur — yerel ürün kataloğu. Satır: Marka | Ürün adı | Tür | Alan
+# Alan: S = Skincare, P = Makeup Prep, M = Makeup, R = Post-Makeup, H = Haircare
+# Fotoğraf adresleri dev/catalog26-img.json içinde (dev/catalog26_img.py üretir).
+Maybelline New York | Lash Sensational Sky High Mascara | Mascara | M
+Maybelline New York | Lash Sensational Mascara | Mascara | M
+Maybelline New York | Great Lash Mascara | Mascara | M
+Maybelline New York | The Colossal Mascara | Mascara | M
+Maybelline New York | The Falsies Lash Lift Mascara | Mascara | M
+Maybelline New York | Lash Sensational Firework Mascara | Mascara | M
+Maybelline New York | Fit Me Matte + Poreless Foundation | Foundation | M
+Maybelline New York | Fit Me Dewy + Smooth Foundation | Foundation | M
+Maybelline New York | Superstay 24H Active Wear Foundation | Foundation | M
+Maybelline New York | Superstay Matte Ink Liquid Lipstick | Lip product | M
+Maybelline New York | Superstay Vinyl Ink Liquid Lipstick | Lip product | M
+Maybelline New York | Instant Age Rewind Eraser Concealer | Concealer | M
+Maybelline New York | Fit Me Concealer | Concealer | M
+Maybelline New York | Lifter Gloss | Lip product | M
+Maybelline New York | Tattoo Brow 36H Styling Gel | Brow product | M
+Maybelline New York | Fit Me Matte + Poreless Powder | Setting product | M
+Maybelline New York | Hyper Easy Liquid Liner | Eyeliner | M
+L'Oréal Paris | Telescopic Mascara | Mascara | M
+L'Oréal Paris | Lash Paradise Mascara | Mascara | M
+L'Oréal Paris | Volume Million Lashes Mascara | Mascara | M
+L'Oréal Paris | Air Volume Mega Mascara | Mascara | M
+L'Oréal Paris | Infaillible 32H Fresh Wear Foundation | Foundation | M
+L'Oréal Paris | True Match Foundation | Foundation | M
+L'Oréal Paris | True Match Concealer | Concealer | M
+L'Oréal Paris | Infaillible More Than Concealer | Concealer | M
+L'Oréal Paris | Color Riche Lipstick | Lip product | M
+L'Oréal Paris | Revitalift Filler Hyaluronic Acid Serum | Serum | S
+L'Oréal Paris | Revitalift Laser Day Cream | Moisturizer | S
+L'Oréal Paris | Micellar Water | Makeup remover | R
+L'Oréal Paris | Elvive Dream Lengths Shampoo | Shampoo | H
+L'Oréal Paris | Elvive Extraordinary Oil | Hair oil | H
+L'Oréal Paris | Elvive Total Repair 5 Shampoo | Shampoo | H
+NYX Professional Makeup | Butter Gloss | Lip product | M
+NYX Professional Makeup | Lip Lingerie XXL Matte Liquid Lipstick | Lip product | M
+NYX Professional Makeup | Soft Matte Lip Cream | Lip product | M
+NYX Professional Makeup | Can't Stop Won't Stop Foundation | Foundation | M
+NYX Professional Makeup | HD Studio Photogenic Concealer | Concealer | M
+NYX Professional Makeup | Epic Ink Liner | Eyeliner | M
+NYX Professional Makeup | The Brow Glue | Brow product | M
+NYX Professional Makeup | Bare With Me Primer | Primer | P
+NYX Professional Makeup | Matte Finish Setting Spray | Setting product | M
+MAC | Ruby Woo Lipstick | Lip product | M
+MAC | Studio Fix Fluid SPF 15 Foundation | Foundation | M
+MAC | Studio Fix Powder Plus Foundation | Foundation | M
+MAC | Studio Radiance Serum-Powered Foundation | Foundation | M
+MAC | Prep + Prime Fix+ | Setting product | M
+MAC | Strobe Cream | Primer | P
+MAC | Matte Lipstick | Lip product | M
+MAC | Studio Fix 24-Hour Smooth Wear Concealer | Concealer | M
+Fenty Beauty | Pro Filt'r Soft Matte Longwear Foundation | Foundation | M
+Fenty Beauty | Gloss Bomb Universal Lip Luminizer | Lip product | M
+Fenty Beauty | Killawatt Freestyle Highlighter | Highlighter | M
+Fenty Beauty | Pro Filt'r Instant Retouch Concealer | Concealer | M
+Fenty Beauty | Match Stix Matte Skinstick | Contour | M
+Rare Beauty | Soft Pinch Liquid Blush | Blush | M
+Rare Beauty | Liquid Touch Weightless Foundation | Foundation | M
+Rare Beauty | Positive Light Liquid Luminizer | Highlighter | M
+Rare Beauty | Perfect Strokes Universal Volumizing Mascara | Mascara | M
+Rare Beauty | Kind Words Matte Lipstick | Lip product | M
+Charlotte Tilbury | Pillow Talk Matte Revolution Lipstick | Lip product | M
+Charlotte Tilbury | Pillow Talk Lip Cheat Lip Liner | Lip product | M
+Charlotte Tilbury | Airbrush Flawless Foundation | Foundation | M
+Charlotte Tilbury | Hollywood Flawless Filter | Primer | P
+Charlotte Tilbury | Magic Cream | Moisturizer | P
+Charlotte Tilbury | Airbrush Flawless Setting Spray | Setting product | M
+Charlotte Tilbury | Beauty Light Wand | Highlighter | M
+Charlotte Tilbury | Pillow Talk Push Up Lashes Mascara | Mascara | M
+Estée Lauder | Double Wear Stay-in-Place Foundation | Foundation | M
+Estée Lauder | Advanced Night Repair Serum | Serum | S
+Estée Lauder | Double Wear Stay-in-Place Concealer | Concealer | M
+Clinique | Moisture Surge 100H Auto-Replenishing Hydrator | Moisturizer | S
+Clinique | Dramatically Different Moisturizing Lotion+ | Moisturizer | S
+Clinique | Take The Day Off Cleansing Balm | Makeup remover | R
+Clinique | Black Honey Almost Lipstick | Lip product | M
+Clinique | Even Better Clinical Serum Foundation | Foundation | M
+Lancôme | Lash Idôle Mascara | Mascara | M
+Lancôme | Hypnôse Mascara | Mascara | M
+Lancôme | Teint Idole Ultra Wear Foundation | Foundation | M
+Lancôme | Advanced Génifique Serum | Serum | S
+Dior | Forever Skin Glow Foundation | Foundation | M
+Dior | Addict Lip Glow | Lip product | M
+Dior | Backstage Rosy Glow Blush | Blush | M
+Dior | Diorshow Iconic Overcurl Mascara | Mascara | M
+Chanel | Les Beiges Healthy Glow Foundation | Foundation | M
+Chanel | Rouge Coco Lipstick | Lip product | M
+YSL | Touche Éclat Illuminating Pen | Concealer | M
+YSL | All Hours Foundation | Foundation | M
+YSL | Lash Clash Mascara | Mascara | M
+NARS | Radiant Creamy Concealer | Concealer | M
+NARS | Orgasm Blush | Blush | M
+NARS | Light Reflecting Foundation | Foundation | M
+NARS | Natural Radiant Longwear Foundation | Foundation | M
+NARS | Laguna Bronzer | Bronzer | M
+Benefit | They're Real! Mascara | Mascara | M
+Benefit | Roller Lash Mascara | Mascara | M
+Benefit | BADgal BANG! Mascara | Mascara | M
+Benefit | The POREfessional Primer | Primer | P
+Benefit | Benetint Lip & Cheek Stain | Blush | M
+Benefit | Gimme Brow+ Volumizing Brow Gel | Brow product | M
+Benefit | Precisely, My Brow Pencil | Brow product | M
+Benefit | Hoola Matte Bronzer | Bronzer | M
+Too Faced | Better Than Sex Mascara | Mascara | M
+Too Faced | Born This Way Foundation | Foundation | M
+Too Faced | Hangover Primer | Primer | P
+Urban Decay | All Nighter Setting Spray | Setting product | M
+Urban Decay | Eyeshadow Primer Potion | Primer | P
+Urban Decay | Naked3 Eyeshadow Palette | Eyeshadow | M
+Huda Beauty | Easy Bake Loose Baking & Setting Powder | Setting product | M
+Huda Beauty | #FauxFilter Luminous Matte Foundation | Foundation | M
+Anastasia Beverly Hills | Brow Wiz | Brow product | M
+Anastasia Beverly Hills | Brow Freeze | Brow product | M
+Anastasia Beverly Hills | Soft Glam Eyeshadow Palette | Eyeshadow | M
+Glossier | Boy Brow | Brow product | M
+Glossier | Cloud Paint | Blush | M
+Glossier | Balm Dotcom | Lip product | M
+Milk Makeup | Hydro Grip Primer | Primer | P
+Milk Makeup | Kush High Volume Mascara | Mascara | M
+e.l.f. | Power Grip Primer | Primer | P
+e.l.f. | Halo Glow Liquid Filter | Highlighter | M
+e.l.f. | Camo CC Cream | Foundation | M
+e.l.f. | Hydrating Camo Concealer | Concealer | M
+e.l.f. | Putty Primer | Primer | P
+Essence | Lash Princess False Lash Effect Mascara | Mascara | M
+Essence | I Love Extreme Crazy Volume Mascara | Mascara | M
+Essence | Camouflage+ Matt Concealer | Concealer | M
+Essence | Baby Got Blush | Blush | M
+Catrice | True Skin Hydrating Foundation | Foundation | M
+Catrice | Liquid Camouflage High Coverage Concealer | Concealer | M
+Rimmel | Lasting Finish 25H Foundation | Foundation | M
+Rimmel | Wonder'Volume Thrill Seeker Mascara | Mascara | M
+Rimmel | Stay Matte Pressed Powder | Setting product | M
+Max Factor | 2000 Calorie Mascara | Mascara | M
+Max Factor | False Lash Effect Mascara | Mascara | M
+Max Factor | Facefinity All Day Flawless Foundation | Foundation | M
+Bourjois | Healthy Mix Foundation | Foundation | M
+Revlon | ColorStay Foundation | Foundation | M
+Revlon | Super Lustrous Lipstick | Lip product | M
+Flormar | Perfect Coverage Foundation | Foundation | M
+Flormar | Spider Lash Mascara | Mascara | M
+Golden Rose | Matte Lipstick Crayon | Lip product | M
+Golden Rose | Total Cover 2 in 1 Foundation & Concealer | Foundation | M
+Pastel | Profashion Show Your Power Mascara | Mascara | M
+Farmasi | Zoom Mascara | Mascara | M
+Kiko Milano | Unlimited Double Touch Lipstick | Lip product | M
+Kiko Milano | Smart Fusion Lipstick | Lip product | M
+Tarte | Shape Tape Concealer | Concealer | M
+Tarte | Maracuja Juicy Lip | Lip product | M
+Hourglass | Ambient Lighting Powder | Setting product | M
+Laura Mercier | Translucent Loose Setting Powder | Setting product | M
+Bobbi Brown | Vitamin Enriched Face Base | Primer | P
+Armani Beauty | Luminous Silk Foundation | Foundation | M
+Givenchy | Prisme Libre Loose Powder | Setting product | M
+Sol de Janeiro | Brazilian Bum Bum Cream | Body cream | S
+La Roche-Posay | Effaclar Purifying Foaming Gel | Cleanser | S
+La Roche-Posay | Effaclar Duo+ | Moisturizer | S
+La Roche-Posay | Toleriane Double Repair Face Moisturizer | Moisturizer | S
+La Roche-Posay | Toleriane Hydrating Gentle Cleanser | Cleanser | S
+La Roche-Posay | Cicaplast Baume B5+ | Repair balm | S
+La Roche-Posay | Anthelios UVMune 400 Invisible Fluid SPF50+ | Sunscreen | S
+La Roche-Posay | Lipikar Baume AP+M | Body cream | S
+La Roche-Posay | Hyalu B5 Serum | Serum | S
+La Roche-Posay | Pure Vitamin C10 Serum | Serum | S
+CeraVe | Moisturising Cream | Moisturizer | S
+CeraVe | Hydrating Cleanser | Cleanser | S
+CeraVe | Foaming Cleanser | Cleanser | S
+CeraVe | SA Smoothing Cleanser | Cleanser | S
+CeraVe | PM Facial Moisturising Lotion | Moisturizer | S
+CeraVe | AM Facial Moisturising Lotion SPF 30 | Moisturizer | S
+CeraVe | Resurfacing Retinol Serum | Serum | S
+CeraVe | Hydrating Hyaluronic Acid Serum | Serum | S
+CeraVe | Eye Repair Cream | Eye cream | S
+The Ordinary | Niacinamide 10% + Zinc 1% | Serum | S
+The Ordinary | Hyaluronic Acid 2% + B5 | Serum | S
+The Ordinary | Glycolic Acid 7% Exfoliating Toner | Exfoliant or toner | S
+The Ordinary | AHA 30% + BHA 2% Peeling Solution | Exfoliant or toner | S
+The Ordinary | Retinol 0.5% in Squalane | Serum | S
+The Ordinary | Natural Moisturizing Factors + HA | Moisturizer | S
+The Ordinary | Caffeine Solution 5% + EGCG | Serum | S
+The Ordinary | Squalane Cleanser | Cleanser | S
+The Ordinary | Multi-Peptide + HA Serum | Serum | S
+The Ordinary | Salicylic Acid 2% Solution | Serum | S
+Paula's Choice | Skin Perfecting 2% BHA Liquid Exfoliant | Exfoliant or toner | S
+Paula's Choice | 10% Niacinamide Booster | Serum | S
+Bioderma | Sensibio H2O Micellar Water | Makeup remover | R
+Bioderma | Sébium H2O Micellar Water | Makeup remover | R
+Bioderma | Atoderm Intensive Baume | Body cream | S
+Bioderma | Photoderm Aquafluide SPF50+ | Sunscreen | S
+Avène | Thermal Spring Water | Face mist | S
+Avène | Cicalfate+ Repairing Protective Cream | Repair balm | S
+Avène | Cleanance Cleansing Gel | Cleanser | S
+Avène | Very High Protection Cream SPF50+ | Sunscreen | S
+Vichy | Minéral 89 Hyaluronic Acid Booster | Serum | S
+Vichy | Liftactiv Supreme H.A. Epidermic Filler | Serum | S
+Vichy | Capital Soleil UV-Age Daily SPF50+ | Sunscreen | S
+Vichy | Normaderm Phytosolution Purifying Gel | Cleanser | S
+Garnier | Micellar Cleansing Water | Makeup remover | R
+Garnier | Vitamin C Brightening Serum | Serum | S
+Garnier | Ambre Solaire Super UV Invisible Serum SPF50+ | Sunscreen | S
+Garnier | Fructis Hair Food Banana Mask | Hair mask | H
+Garnier | Fructis Grow Strong Shampoo | Shampoo | H
+Garnier | Pure Active 3 in 1 Charcoal | Cleanser | S
+Nivea | Creme | Moisturizer | S
+Nivea | Soft Moisturising Cream | Moisturizer | S
+Nivea | Cellular Luminous 630 Anti Dark-Spot Serum | Serum | S
+Nivea | Micellar Water | Makeup remover | R
+Neutrogena | Hydro Boost Water Gel | Moisturizer | S
+Neutrogena | Ultra Sheer Dry-Touch Sunscreen SPF 55 | Sunscreen | S
+Neutrogena | Oil-Free Acne Wash | Cleanser | S
+Eucerin | Hyaluron-Filler Day Cream SPF 15 | Moisturizer | S
+Eucerin | Oil Control Sun Gel-Cream SPF50+ | Sunscreen | S
+Eucerin | Anti-Pigment Dual Serum | Serum | S
+Kiehl's | Ultra Facial Cream | Moisturizer | S
+Kiehl's | Creamy Eye Treatment with Avocado | Eye cream | S
+Kiehl's | Midnight Recovery Concentrate | Face oil | S
+Drunk Elephant | Protini Polypeptide Cream | Moisturizer | S
+Drunk Elephant | C-Firma Fresh Day Serum | Serum | S
+Drunk Elephant | T.L.C. Framboos Glycolic Night Serum | Exfoliant or toner | S
+Tatcha | The Dewy Skin Cream | Moisturizer | S
+Tatcha | The Water Cream | Moisturizer | S
+Laneige | Lip Sleeping Mask | Lip product | S
+Laneige | Water Sleeping Mask | Face mask | S
+Laneige | Lip Glowy Balm | Lip product | S
+COSRX | Advanced Snail 96 Mucin Power Essence | Serum | S
+COSRX | Low pH Good Morning Gel Cleanser | Cleanser | S
+COSRX | Acne Pimple Master Patch | Spot treatment | S
+COSRX | AHA/BHA Clarifying Treatment Toner | Exfoliant or toner | S
+Beauty of Joseon | Relief Sun: Rice + Probiotics SPF50+ | Sunscreen | S
+Beauty of Joseon | Glow Serum: Propolis + Niacinamide | Serum | S
+Anua | Heartleaf 77% Soothing Toner | Exfoliant or toner | S
+Anua | Heartleaf Pore Control Cleansing Oil | Makeup remover | R
+Innisfree | Green Tea Seed Hyaluronic Serum | Serum | S
+Banila Co | Clean It Zero Cleansing Balm Original | Makeup remover | R
+Some By Mi | AHA BHA PHA 30 Days Miracle Toner | Exfoliant or toner | S
+Embryolisse | Lait-Crème Concentré | Moisturizer | P
+Caudalie | Vinoperfect Radiance Serum | Serum | S
+Caudalie | Beauty Elixir | Face mist | P
+Nuxe | Huile Prodigieuse | Face oil | S
+Nuxe | Rêve de Miel Lip Balm | Lip product | S
+Uriage | Bariéderm Cica-Cream | Repair balm | S
+Uriage | Eau Thermale Water Cream | Moisturizer | S
+SVR | Sebiaclear Serum | Serum | S
+Clarins | Double Serum | Serum | S
+Clarins | Lip Comfort Oil | Lip product | M
+Shiseido | Ultimune Power Infusing Concentrate | Serum | S
+Shiseido | Ultimate Sun Protector Lotion SPF50+ | Sunscreen | S
+La Mer | Crème de la Mer | Moisturizer | S
+Olaplex | No.3 Hair Perfector | Hair treatment | H
+Olaplex | No.4 Bond Maintenance Shampoo | Shampoo | H
+Olaplex | No.5 Bond Maintenance Conditioner | Conditioner | H
+Olaplex | No.6 Bond Smoother | Leave-in conditioner | H
+Olaplex | No.7 Bonding Oil | Hair oil | H
+Olaplex | No.0 Intensive Bond Building Treatment | Hair treatment | H
+Kérastase | Elixir Ultime L'Huile Originale | Hair oil | H
+Kérastase | Nutritive Bain Satin Shampoo | Shampoo | H
+Kérastase | Genesis Bain Hydra-Fortifiant Shampoo | Shampoo | H
+Kérastase | Résistance Ciment Thermique | Heat protectant | H
+Moroccanoil | Treatment Original | Hair oil | H
+Moroccanoil | Hydrating Shampoo | Shampoo | H
+Redken | Acidic Bonding Concentrate Shampoo | Shampoo | H
+Redken | All Soft Shampoo | Shampoo | H
+Pantene | Pro-V Repair & Protect Shampoo | Shampoo | H
+Pantene | Pro-V Miracles Hydra Glow Conditioner | Conditioner | H
+L'Oréal Paris | Elseve Dream Long Shampoo | Shampoo | H
+Head & Shoulders | Classic Clean Anti-Dandruff Shampoo | Shampoo | H
+Dove | Intensive Repair Shampoo | Shampoo | H
+TRESemmé | Keratin Smooth Shampoo | Shampoo | H
+Schwarzkopf | Gliss Ultimate Repair Shampoo | Shampoo | H
+Aussie | 3 Minute Miracle Moist Conditioner | Conditioner | H
+SheaMoisture | Curl & Shine Shampoo | Shampoo | H
+Briogeo | Don't Despair, Repair! Deep Conditioning Mask | Hair mask | H
+Gisou | Honey Infused Hair Oil | Hair oil | H
+Ouai | Leave-In Conditioner | Leave-in conditioner | H
+K18 | Leave-In Molecular Repair Hair Mask | Hair treatment | H
+Living Proof | Perfect Hair Day Dry Shampoo | Dry shampoo | H
+Batiste | Dry Shampoo Original | Dry shampoo | H
+Bumble and bumble | Hairdresser's Invisible Oil Primer | Heat protectant | H
+Wella Professionals | Fusion Intense Repair Shampoo | Shampoo | H
+Klorane | Dry Shampoo with Oat Milk | Dry shampoo | H
