@@ -65,3 +65,21 @@
   .esc-item, .esc-chip, .esc-feature-go { transition: none; }
   .esc-item:active, .esc-feature-go:active { transform: none; }
 }
+
+/* e — gruplu liste (referans görsellerden): panel başlığı, küçük grup başlıkları, yalnız adlı satırlar.
+   İç içe köşeler eş merkezli: panel 22 px = kart 12 px + 10 px kenar boşluğu. */
+.esc-alt-e { margin: 20px 0 8px; padding: 0 10px 8px; }
+.esc-alt-title { margin: 0 56px 20px 14px; font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 34px; color: var(--l-text, var(--foreground)); overflow-wrap: break-word; min-width: 0; }
+[dir=rtl] .esc-alt-title { margin: 0 14px 20px 56px; }
+.esc-group + .esc-group { margin-top: 20px; }
+.esc-group-label { margin: 0 14px 8px; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--l-text-3, var(--muted-foreground)); }
+.esc-group ul { list-style: none; margin: 0; padding: 0 14px; background: var(--card); border-radius: 12px; }
+.esc-group li + li .esc-item { border-top: 1px solid var(--border); }
+.esc-alt-e .esc-item { min-height: 48px; padding: 12px 0; }
+.esc-alt-e .esc-item-text strong { font-family: inherit; font-size: 17px; line-height: 22px; }
+.esc-item-meta { flex: 0 0 auto; font-size: 13px; line-height: 18px; color: var(--l-text-3, var(--muted-foreground)); }
+:root:root:root:root .esc-style-e .escalator-glow { padding: 4px 10px 12px; }
+:root:root:root:root .esc-style-e .esc-glow { border-radius: 12px; }
+@media (hover: hover) {
+  .esc-alt-e .esc-item:hover .esc-item-text strong { color: var(--l-text, var(--foreground)); }
+}
