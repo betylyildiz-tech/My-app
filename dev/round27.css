@@ -1,51 +1,67 @@
+/* Hallmark · checked: 2026-12-16 · genre: editorial (inferred) · scope: app
+ * floor: 0 FAIL · fixed: 5 (20, 27, 48, 67, 7b) · waive 24b: 14px kenar boşluğu panelin mevcut glow-up kartıyla hizalı
+ * built: the project · redesign: polish · v2.0.0 */
 /* 27. tur — menüdeki güzellik alanları: dönen tekerlek yerine sade düzenler, simgesiz.
-   Renkler uygulamanın kendi değişkenleri (--card, --border, --foreground, --l-text-2/3). */
+   Renkler uygulamanın kendi değişkenleri (--card, --border, --primary, --l-text-2/3); prototipin paleti değişmez. */
 :root:root:root:root .esc-alt-on .escalator-tip { display: none; }
 :root:root:root:root .esc-alt-on .escalator-glow { flex: 0 0 auto; align-items: flex-start; border-top: 0; padding-top: 4px; }
 :root:root:root:root .esc-alt-on .escalator-foot { margin-top: auto; }
 .esc-alt { list-style: none; margin: 64px 0 12px; padding: 0 14px 12px; flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
-.esc-item { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.18s var(--ease-fluid, ease), background-color 0.18s ease; }
+.esc-item { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.18s var(--ease-fluid, ease), background-color 0.18s ease, opacity 0.18s ease; }
 .esc-item:active { transform: scale(0.98); }
-.esc-item:focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
-.esc-item-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.esc-item-text strong { font-family: var(--font-display); font-weight: 400; color: var(--l-text, var(--foreground)); overflow-wrap: break-word; }
+.esc-item:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; transition: none; }
+.esc-item-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.esc-item-text strong { font-family: var(--font-display); font-weight: 400; color: var(--l-text, var(--foreground)); overflow-wrap: break-word; min-width: 0; }
 .esc-item-text small { font-size: 13px; line-height: 18px; color: var(--l-text-2, var(--muted-foreground)); }
 .esc-item-chevron { flex: 0 0 auto; width: 16px; height: 16px; color: var(--l-text-3, var(--muted-foreground)); }
 [dir=rtl] .esc-item-chevron { transform: scaleX(-1); }
 
-/* a — sade liste: tek buzlu kart içinde ince çizgili satırlar */
-.esc-alt-a { background: var(--card); border-radius: 22px; padding: 4px 0; margin: 64px 14px 14px; box-shadow: 0 1px 0 var(--border); }
+/* a — sade liste: tek kart içinde ince çizgili satırlar */
+.esc-alt-a { background: var(--card); border-radius: 22px; padding: 4px 0; margin: 64px 14px 12px; }
 .esc-alt-a li + li .esc-item { border-top: 1px solid var(--border); }
 .esc-alt-a li { padding: 0 16px; }
-.esc-alt-a .esc-item { padding: 13px 0; min-height: 44px; }
+.esc-alt-a .esc-item { padding: 12px 0; min-height: 44px; }
 .esc-alt-a .esc-item-text strong { font-size: 17px; line-height: 22px; }
 
 /* c — ızgara: iki sütun kutucuk */
-.esc-alt-c { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.esc-alt-c .esc-item { height: 100%; align-items: flex-start; padding: 14px 14px 16px; border-radius: 22px; background: var(--card); min-height: 118px; }
+.esc-alt-c { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.esc-alt-c .esc-item { height: 100%; align-items: flex-start; padding: 16px; border-radius: 22px; background: var(--card); min-height: 120px; }
 .esc-alt-c .esc-item.is-current { box-shadow: inset 0 0 0 1.5px var(--l-text-3, var(--border)); }
-.esc-alt-c .esc-item-text { gap: 6px; }
+.esc-alt-c .esc-item-text { gap: 8px; }
 .esc-alt-c .esc-item-text strong { font-size: 17px; line-height: 22px; }
 .esc-alt-c .esc-item-text small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* d — büyük başlıklar: editoryal liste, yalnız açık alanın açıklaması görünür */
+/* d — büyük başlıklar: yalnız açık alanın açıklaması görünür; sıra numarası gövde yazısında, aralıksız */
 .esc-alt-d { padding: 0 24px 12px; }
-.esc-alt-d .esc-item { align-items: baseline; padding: 10px 0; gap: 14px; }
-.esc-alt-d .esc-item-no { flex: 0 0 auto; width: 22px; font-size: 11px; line-height: 16px; letter-spacing: 0.06em; color: var(--l-text-3, var(--muted-foreground)); font-variant-numeric: tabular-nums; }
-.esc-alt-d .esc-item-text strong { font-size: 28px; line-height: 34px; letter-spacing: -0.01em; color: var(--l-text-2, var(--muted-foreground)); }
+.esc-alt-d .esc-item { align-items: baseline; padding: 8px 0; gap: 16px; }
+.esc-alt-d .esc-item-no { flex: 0 0 auto; width: 20px; font-size: 13px; line-height: 18px; color: var(--l-text-3, var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.esc-alt-d .esc-item-text strong { font-size: 28px; line-height: 34px; color: var(--l-text-2, var(--muted-foreground)); }
 .esc-alt-d .esc-item.is-current .esc-item-text strong { color: var(--l-text, var(--foreground)); }
-.esc-alt-d .esc-item-text small { max-width: 260px; margin-top: 2px; }
+.esc-alt-d .esc-item-text small { max-width: 260px; }
 .esc-alt-d .esc-item-chevron { align-self: center; }
 
 /* b — kapsül sekmeler + açıklama kartı */
 .esc-alt-b { padding: 0; }
-.esc-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; }
-.esc-chip { all: unset; box-sizing: border-box; min-height: 36px; padding: 8px 14px; border-radius: 999px; font-size: 15px; line-height: 20px; color: var(--l-text-2, var(--muted-foreground)); background: transparent; box-shadow: inset 0 0 0 1px var(--border); cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease; }
-.esc-chip.is-on { background: var(--l-text, var(--foreground)); color: var(--background, #fff); box-shadow: none; }
-.esc-chip:focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
-.esc-feature { margin: 0 14px; padding: 18px 18px 16px; border-radius: 22px; background: var(--card); display: flex; flex-direction: column; gap: 6px; }
-.esc-feature strong { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 28px; color: var(--l-text, var(--foreground)); }
+.esc-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
+.esc-chip { all: unset; box-sizing: border-box; min-height: 44px; padding: 12px 16px; border-radius: 999px; font-size: 15px; line-height: 20px; color: var(--l-text-2, var(--muted-foreground)); background: transparent; box-shadow: inset 0 0 0 1px var(--border); cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease; }
+.esc-chip.is-on { background: var(--primary); color: var(--primary-foreground); box-shadow: none; }
+.esc-chip:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; transition: none; }
+.esc-feature { margin: 0 14px; padding: 20px 20px 16px; border-radius: 22px; background: var(--card); display: flex; flex-direction: column; gap: 8px; }
+.esc-feature strong { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 28px; color: var(--l-text, var(--foreground)); overflow-wrap: break-word; min-width: 0; }
 .esc-feature p { margin: 0; font-size: 15px; line-height: 20px; color: var(--l-text-2, var(--muted-foreground)); }
-.esc-feature-go { all: unset; box-sizing: border-box; align-self: flex-start; margin-top: 10px; min-height: 44px; padding: 11px 20px; border-radius: 999px; background: var(--l-text, var(--foreground)); color: var(--background, #fff); font-size: 15px; line-height: 22px; font-weight: 500; cursor: pointer; }
+.esc-feature-go { all: unset; box-sizing: border-box; align-self: flex-start; margin-top: 8px; min-height: 44px; padding: 12px 20px; border-radius: 999px; background: var(--primary); color: var(--primary-foreground); font-size: 15px; line-height: 20px; font-weight: 500; cursor: pointer; transition: transform 0.18s ease, opacity 0.18s ease; }
 .esc-feature-go:active { transform: scale(0.97); }
-.esc-feature-go:focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+.esc-feature-go:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; transition: none; }
+
+/* Fare ile gezinirken üzerine gelme durumu */
+@media (hover: hover) {
+  .esc-alt-a .esc-item:hover .esc-item-text strong,
+  .esc-alt-d .esc-item:hover .esc-item-text strong { color: var(--l-text, var(--foreground)); }
+  .esc-alt-c .esc-item:hover { box-shadow: inset 0 0 0 1px var(--border); }
+  .esc-chip:not(.is-on):hover { color: var(--l-text, var(--foreground)); }
+  .esc-feature-go:hover { opacity: 0.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esc-item, .esc-chip, .esc-feature-go { transition: none; }
+  .esc-item:active, .esc-feature-go:active { transform: none; }
+}
