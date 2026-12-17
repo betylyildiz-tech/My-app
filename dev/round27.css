@@ -61,7 +61,7 @@
 /* Genel açılış (hazır soru yokken): selamlama üst kısımda, sola yaslı; üç satır ayrık ve
    ayrık (tarih, tek satırlık büyük başlık, soru), aralarında başlığa orantılı dar boşluk. Süs yok. */
 :root:root:root:root .home:not(:has(.home-rows)) {
-  padding-top: clamp(24px, 5vh, 64px);
+  padding-top: clamp(48px, 8vh, 96px);
 }
 :root:root:root:root .home:not(:has(.home-rows)) .home-head { gap: 0; }
 :root:root:root:root .home:not(:has(.home-rows)) .home-eyebrow {
