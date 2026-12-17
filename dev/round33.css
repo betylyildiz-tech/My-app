@@ -1,0 +1,67 @@
+/* Hallmark · shape: app screen · scope: seri sayfası adımları, gün sayısı, yıl kartı · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: adımlar dikdörtgenimsi duruyordu; artık çizgisiz, hafif gölgeyle havada duran hap butonlar. Gün sayısı uygulamanın kendi yazısıyla daha keskin. Yıl kartının çevresinde tarama düğmesinin ışık tonunda mavi ve beyaz parçalar birbirini kovalayarak yavaşça döner. */
+/* waiver: dönen renkli çerçeve ve hale bilerek (kullanıcının istediği "çark" ışığı), derinlik için değil */
+
+@property --r33-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+:root {
+  --r33-shadow: rgb(24 62 110 / 0.45);
+  --r33-blue: rgb(125 196 247 / 1);
+  --r33-ice: rgb(196 222 255 / 1);
+  --r33-white: rgb(255 255 255 / 1);
+  /* gün sayısı: uygulamadaki mavilerle aynı aileden, lacivert değil */
+  --r33-num: rgb(66 140 204 / 1);
+}
+
+/* adımlar: B — çizgisiz hap, hafif gölge */
+:root:root:root:root:root:root .stkp-task {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  min-height: 56px;
+  padding-inline: 24px;
+  box-shadow: 0 6px 16px -10px var(--r33-shadow);
+}
+:root:root:root:root:root:root .stkp-task:active:not(:disabled) { transform: scale(0.98); border-bottom-width: 1px; }
+
+/* gün sayısı: D — DM Sans, orta kalınlık, biraz daha büyük ve sıkı */
+:root:root:root:root:root:root .stkp .flame-ring-count strong {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 3.5rem;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--r33-num);
+}
+
+/* yıl kartı: tarama düğmesindeki gibi, kartın altında bir lamba varmış gibi kenarsız yayılan
+   mavi-beyaz ışık; renkler yavaşça döner. Işık kartın arkasında durur, kartın içi opak kalır. */
+:root:root:root:root:root:root .stkp-year {
+  position: relative;
+  isolation: auto;
+  /* giriş animasyonu (adorn-rise) kartı ayrı katman yapıp ışığı kartın önüne alıyordu */
+  animation: none;
+  border-color: transparent;
+  background: linear-gradient(var(--card), var(--card)), var(--background);
+}
+:root:root:root:root:root:root .stkp-year::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--r33-a),
+    var(--r33-blue), var(--r33-ice), var(--r33-white), var(--r33-ice),
+    var(--r33-blue), var(--r33-ice), var(--r33-white), var(--r33-ice), var(--r33-blue));
+  filter: blur(16px);
+  opacity: 0.75;
+  animation: r33-spin 9s linear infinite;
+}
+@keyframes r33-spin { to { --r33-a: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root .stkp-year::after { animation: none; }
+}

@@ -64,6 +64,7 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `round30.css`: 30. tur. Sohbet kutusunun iç ve dış odak çerçeveleri kaldırıldı (odak, kutunun yükselişi ve gölgesiyle belli); hızlı başlangıç satırlarındaki ikonlar her kategoride gizli; tarama düğmesi çubuktan 22 px yukarıda, koyu temada ışık yaklaşık yüzde 57. Yıl ızgarasında l1/l2/l3 tonları. + `patches30.py`: yapılan adımlar 400 gün saklanır, günün adım sayısı `tot` altında; ızgara her günü bu sayıya göre tonlar.
 - `round31.css`: 31. tur. Koyu temada sohbet vurguları (kullanıcı balonu, ürün harf rozetleri, "Read the full answer" artısı) bej yerine açık mavimsi gri (--r31-chat); açık tema değişmez.
 - `round32.css`: 32. tur. Sohbette (`:has(.user-bubble)`) tarama düğmesi ışıksız, hafif gri dairede (--r32-disc) küçük soluk kamera ikonu (--r32-ink); ana sayfada değişmez.
+- `round33.css`: 33. tur. Seri sayfası: hap adımlar (gölgeli, çizgisiz), gün sayısı DM Sans 600 3.5rem, gün sayısı rengi --r33-num; yıl kartının arkasında `@property --r33-a` ile 9 sn'de bir dönen, bulanık mavi-beyaz conic hale (kart opak, giriş animasyonu kapalı ki ışık arkada kalsın).
 - Giriş kimlikleri, sunucu adresi ve ödeme kimlikleri kökteki `config.js` dosyasında. Gizli anahtarlar oraya yazılmaz; bkz. `../docs/CANLIYA-GECIS.md`.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.
