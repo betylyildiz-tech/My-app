@@ -58,3 +58,21 @@ for old, new in [
     ('"bag.title": `Din skönhetsväska`', '"bag.title": `Din väska`'),
 ]:
     p("r27b-bag-title " + new[14:30], old, new)
+
+# Boş çanta: "A little space for your favorites." kalkar, yalnız düğme kalır
+p("r27b-bag-empty-text", """            className: `empty-state`,
+            children: [
+              (0, R.jsx)(`p`, {
+                children: I(`A little space for your favorites.`),
+              }),
+""", """            className: `empty-state`,
+            children: [
+""")
+
+# Ritüel listesi: dakika satırına sınıf (daha belirgin yazılır)
+p("r27b-routine-time", """                                          (0, R.jsxs)(`small`, {
+                                            children: [
+                                              I(e.time),""", """                                          (0, R.jsxs)(`small`, {
+                                            className: `routine-time`,
+                                            children: [
+                                              I(e.time),""")

@@ -13,3 +13,13 @@
 }
 :root:root:root:root:root .esc-row > .esc-info { z-index: 1; }
 :root:root:root:root:root .esc-row > .esc-peek { left: 0; }
+
+/* Ritüel süresi ("5 min"): biraz daha büyük ve belirgin. */
+:root:root:root:root:root .routine-list-item small.routine-time {
+  margin-top: 3px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
