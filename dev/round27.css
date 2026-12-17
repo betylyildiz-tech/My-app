@@ -59,26 +59,25 @@
 
 
 /* Genel açılış (hazır soru yokken): selamlama üst kısımda, sola yaslı; üç satır ayrık ve
-   kademeli (tarih, başlık, soru biraz içeriden). Süs yok; ekranı büyük başlık doldurur. */
+   ayrık (tarih, tek satırlık büyük başlık, soru), aralarında açık boşluk. Süs yok. */
 :root:root:root:root .home:not(:has(.home-rows)) {
-  padding-top: clamp(32px, 9vh, 96px);
+  padding-top: clamp(24px, 5vh, 64px);
 }
 :root:root:root:root .home:not(:has(.home-rows)) .home-head { gap: 0; }
 :root:root:root:root .home:not(:has(.home-rows)) .home-eyebrow {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   font-size: 0.875rem;
 }
 :root:root:root:root .home:not(:has(.home-rows)) .home-title {
-  font-size: clamp(2.75rem, 13vw, 3.75rem);
-  line-height: 1;
+  font-size: clamp(2.5rem, 11vw, 3rem);
+  line-height: 1.05;
   letter-spacing: -0.03em;
   overflow-wrap: break-word;
   min-width: 0;
-  max-width: 9ch;
+  white-space: nowrap;
 }
 :root:root:root:root .home:not(:has(.home-rows)) .home-sub {
-  margin-top: 28px;
-  margin-inline-start: clamp(32px, 18%, 120px);
+  margin-top: 20px;
   font-size: 1.0625rem;
   line-height: 1.45;
   max-width: 28ch;
