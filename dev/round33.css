@@ -34,29 +34,27 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* yıl kartı: mavi-beyaz parçalar birbirini kovalayan, yavaşça dönen ışık çerçevesi */
+/* yıl kartı: mavi-beyaz ışık kartın çevresinde lamba gibi yumuşak, yavaşça döner.
+   Keskin çizgi yok: yumuşak geçişli renkler, kenar halkası bulanık, arkasında geniş bir hale. */
 :root:root:root:root:root:root .stkp-year { position: relative; isolation: isolate; border-color: transparent; }
 :root:root:root:root:root:root .stkp-year::before,
 :root:root:root:root:root:root .stkp-year::after {
   content: "";
   position: absolute;
-  inset: -2px;
   border-radius: inherit;
   pointer-events: none;
-  background: repeating-conic-gradient(from var(--r33-a),
-    var(--r33-blue) 0deg, var(--r33-ice) 30deg, var(--r33-white) 60deg, var(--r33-ice) 90deg, var(--r33-blue) 120deg);
-  animation: r33-spin 9s linear infinite;
-}
-/* ince parlak kenar ve onun ışığı: ikisi de yalnızca kenar halkasında, kartın içi temiz kalır */
-:root:root:root:root:root:root .stkp-year::before,
-:root:root:root:root:root:root .stkp-year::after {
-  padding: 2px;
+  background: conic-gradient(from var(--r33-a),
+    var(--r33-blue), var(--r33-ice), var(--r33-white), var(--r33-ice),
+    var(--r33-blue), var(--r33-ice), var(--r33-white), var(--r33-ice), var(--r33-blue));
   -webkit-mask: linear-gradient(var(--r33-mask) 0 0) content-box, linear-gradient(var(--r33-mask) 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(var(--r33-mask) 0 0) content-box exclude, linear-gradient(var(--r33-mask) 0 0);
+  animation: r33-spin 9s linear infinite;
 }
-/* kenarın arkasından yayılan yumuşak ışık */
-:root:root:root:root:root:root .stkp-year::after { padding: 3px; inset: -3px; filter: blur(6px); opacity: 0.85; }
+/* kenar: ince ve hafif bulanık */
+:root:root:root:root:root:root .stkp-year::before { inset: -2px; padding: 3px; filter: blur(2px); opacity: 0.9; }
+/* hale: geniş ve çok yumuşak */
+:root:root:root:root:root:root .stkp-year::after { inset: -10px; padding: 12px; filter: blur(12px); opacity: 0.6; }
 @keyframes r33-spin { to { --r33-a: 360deg; } }
 
 @media (prefers-reduced-motion: reduce) {
