@@ -11,6 +11,26 @@
 :root:root:root:root:root .home-row-icon { display: none; }
 :root:root:root:root:root .home-row { padding-inline: 20px 16px; gap: 12px; }
 
+/* waiver: renkli sıfır ofsetli hale bilerek (kullanıcının istediği "ampul" ışığı), derinlik için değil */
+/* koyu tema: tarama düğmesinin ışığı yazı çubuğuna değmesin; hale daha sıkı, ampul düğmenin içinde kalır */
+:root[data-theme="dark"] {
+  --r30-halo: rgb(196 222 255 / 0.55);
+  --r30-halo-far: rgb(206 228 255 / 0.22);
+}
+:root[data-theme="dark"]:root:root:root:root .composer-wrap > .scan-pill {
+  box-shadow:
+    0 0 0 1.5px var(--r27-scan-rim),
+    0 0 12px 2px var(--r30-halo),
+    0 0 24px 4px var(--r30-halo-far);
+}
+:root[data-theme="dark"]:root:root:root:root .composer-wrap > .scan-pill::before {
+  bottom: 4px;
+  width: 72px;
+  height: 32px;
+  opacity: 0.6;
+  filter: blur(8px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root:root:root:root:root .composer:focus-within { transform: none; }
 }
