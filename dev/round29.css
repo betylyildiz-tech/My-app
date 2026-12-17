@@ -11,6 +11,7 @@
   --r29-shell: rgb(236 245 252 / 1);
   --r29-off: color-mix(in oklab, var(--foreground) 8%, transparent);
   --r29-ink: rgb(255 255 255 / 0.96);
+  --r29-mist: rgb(200 228 252 / 0.85);
 }
 :root[data-theme="dark"] { --r29-shell: rgb(22 32 48 / 1); }
 
@@ -113,4 +114,34 @@
   :root:root:root:root:root .escalator-glow > button.stk, .stkp-task { transition: none; }
   :root:root:root:root .stkp.fx3 .fr-flame, .stkp-praise { animation: none; }
   .stkp-task.is-going { animation-duration: 0.01s; }
+}
+
+/* "Mükemmel!" anında alevin çevresinden süzülen sis */
+.stkp-hero { position: relative; }
+.stkp-mist { position: absolute; left: 50%; top: 34%; width: 0; height: 0; pointer-events: none; z-index: 0; }
+.stkp-hero .flame-ring { position: relative; z-index: 1; }
+.stkp-mist i {
+  position: absolute;
+  left: -70px;
+  top: -50px;
+  width: 140px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--r29-mist), transparent);
+  filter: blur(10px);
+  opacity: 0;
+}
+.stkp.is-perfect .stkp-mist i { animation: stkp-mist 4.2s ease-out infinite; }
+.stkp-mist i:nth-child(1) { --mx: -110px; --my: -30px; }
+.stkp-mist i:nth-child(2) { --mx: 110px; --my: -40px; animation-delay: 0.8s !important; }
+.stkp-mist i:nth-child(3) { --mx: -80px; --my: 70px; animation-delay: 1.6s !important; }
+.stkp-mist i:nth-child(4) { --mx: 90px; --my: 60px; animation-delay: 2.4s !important; }
+.stkp-mist i:nth-child(5) { --mx: 0px; --my: -110px; animation-delay: 3.2s !important; }
+@keyframes stkp-mist {
+  0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translate(var(--mx), var(--my)) scale(1.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stkp.is-perfect .stkp-mist i { animation: none; opacity: 0.5; transform: scale(1.3); }
 }

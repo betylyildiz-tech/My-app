@@ -5,7 +5,7 @@
 #   (1 büyür, 2 kıvılcımlar yükselir, 3 ışık süzülür; en çok 12 aşama sayılır).
 # - Bugünün adımları: dokununca açık parlak maviden koyuya dolup yukarı süzülerek kaybolur,
 #   her dokunuşta titreşim; en üstte sırayla büyük bir övgü çıkar (Nice!, You got it!,
-#   son adımda Perfect!); hepsi bitince boş ekranda yalnız o kalır.
+#   son adımda Perfect!); hepsi bitince boş ekranda yalnız o kalır ve alevin çevresinden sis süzülür.
 # - Aşağı kaydırınca yılın gün ızgarası ve "yıl sonunda gelişimini burada göreceksin".
 # Geri almak için patches.py'deki patches29 exec satırı ve build.sh içindeki
 # round29.css çıkarılıp yeniden derlenir.
@@ -59,16 +59,24 @@ p("r29-page", """  function __GlowCard({ glow: e, onOpen: t }) {""", """  // 29:
         to(`success`);
     }
     return (0, R.jsxs)(`div`, {
-      className: `glow glow-v2 stkp ${Array.from({ length: g }, (e, t) => `fx${t + 1}`).join(` `)}`,
+      className: `glow glow-v2 stkp ${d && d >= a.length ? `is-perfect` : ``} ${Array.from({ length: g }, (e, t) => `fx${t + 1}`).join(` `)}`,
       "data-stage": g,
       children: [
-        (0, R.jsx)(`div`, {
+        (0, R.jsxs)(`div`, {
           className: `stkp-hero`,
-          children: (0, R.jsx)(__FlameRing, {
-            progress: 0,
-            today: a.length ? d / a.length : 0,
-            streak: i,
-          }),
+          children: [
+            // Hepsi bitince alevin çevresinden süzülen sis
+            (0, R.jsx)(`span`, {
+              className: `stkp-mist`,
+              "aria-hidden": `true`,
+              children: [0, 1, 2, 3, 4].map((e) => (0, R.jsx)(`i`, {}, e)),
+            }),
+            (0, R.jsx)(__FlameRing, {
+              progress: 0,
+              today: a.length ? d / a.length : 0,
+              streak: i,
+            }),
+          ],
         }),
         l &&
           (0, R.jsx)(
