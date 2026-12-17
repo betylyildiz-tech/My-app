@@ -1,0 +1,266 @@
+/* Hallmark · shape: app screen · scope: menü paneli, seri kartı + hedef · palette/fonts: prototipten korunur · v2.0.0 */
+/* critique: referanstaki koyu/pembe seri kartı uygulamanın bej yüzeyine ve kahve sıvı alevine taşındı; parlayan çubuk tarama düğmesindeki soğuk beyaz ışıkla aynı dili konuşuyor. Kart tek bir yüzey, içindeki üç bölge (alev kutusu, sayı+çubuk, hafta) ayrı tonlarla ayrılıyor; süs yok. */
+
+/* 28. tur — menü: kategori listesi yerine seri kartı ve "Set a goal". */
+:root {
+  --r28-tile: var(--fr-track);
+  --r28-well: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --r28-dot: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --r28-done: var(--fr-deep);
+  --r28-done-ink: var(--fr-shell);
+  --r28-bar-core: rgb(255 255 255 / 1);
+  --r28-bar-cool: rgb(214 234 255 / 1);
+  --r28-bar-halo: rgb(176 210 255 / 0.85);
+  --r28-flame-glow: color-mix(in oklab, var(--fr-mid) 55%, transparent);
+  --r28-core: rgb(255 250 240 / 0.92);
+  --r28-focus: rgb(150 196 255 / 0.9);
+}
+:root[data-theme="dark"] {
+  --r28-done-ink: var(--background);
+  --r28-core: rgb(255 246 230 / 0.85);
+}
+
+/* Eski katalog ve ipucu kalktı; panel içeriği üstten akar */
+:root:root:root:root:root .escalator-panel > .esc-home {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 64px 14px 20px;
+}
+
+/* ---------------------------------------------------------------- Seri kartı */
+.stk {
+  border-radius: 30px;
+  padding: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px -26px var(--fr-glow), 0 2px 6px -4px var(--fr-glow);
+}
+.stk-main {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(104px, 32%) 1fr;
+  gap: 10px;
+  cursor: pointer;
+  border-radius: 22px;
+}
+.stk-main:focus-visible { outline: 2px solid var(--r28-focus); outline-offset: 3px; }
+.stk-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 14px 6px 12px;
+  border-radius: 22px;
+  background: var(--r28-tile);
+  text-align: center;
+}
+.stk-flame {
+  width: 66px;
+  height: 66px;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 8px 14px var(--r28-flame-glow));
+}
+.stk-flame-core { fill: var(--r28-core); }
+.stk-days {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stk-tile small { font-size: 0.8125rem; color: var(--muted-foreground); }
+
+.stk-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px 0;
+}
+.stk-score { display: flex; align-items: baseline; gap: 2px; padding-left: 4px; }
+.stk-score strong {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stk-score span { margin-left: 4px; font-size: 1.0625rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.stk-score small { margin-left: auto; font-size: 0.8125rem; color: var(--muted-foreground); }
+
+/* Parlayan çubuk: tarama düğmesindeki soğuk beyaz ışığın aynısı */
+.stk-bar {
+  display: block;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--r28-well);
+  padding: 2px;
+}
+.stk-bar i {
+  display: block;
+  height: 100%;
+  min-width: 10px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--r28-bar-cool), var(--r28-bar-core) 55%);
+  box-shadow: 0 0 0 1px var(--r28-bar-core), 0 0 10px 2px var(--r28-bar-halo), 0 0 24px 4px var(--r28-bar-cool);
+}
+
+.stk-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  padding: 9px 4px 7px;
+  border-radius: 18px;
+  background: var(--r28-well);
+}
+.stk-day { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.stk-day i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--r28-dot);
+}
+.stk-day small {
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+}
+.stk-day.is-today small { color: var(--foreground); font-weight: 600; }
+.stk-day.is-done i { background: var(--r28-done); }
+.stk-day svg, .stk-check svg { width: 70%; height: 70%; }
+.stk-day svg path, .stk-check svg path {
+  fill: none;
+  stroke: var(--r28-done-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Bugünün görevleri (karta dokununca) */
+.stk-tasks {
+  margin: 10px 2px 2px;
+  padding: 6px 0 0;
+  border-top: 1px solid var(--border);
+  animation: adorn-fade 0.25s ease both;
+}
+.stk-task { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 8px; }
+.stk-check {
+  all: unset;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+button.stk-check { cursor: pointer; }
+.stk-check:focus-visible, .stk-task-label:focus-visible { outline: 2px solid var(--r28-focus); outline-offset: 2px; }
+.stk-task.is-done .stk-check { background: var(--r28-done); border-color: var(--r28-done); }
+.stk-task-label {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+button.stk-task-label { cursor: pointer; }
+.stk-task-label svg { flex: 0 0 auto; width: 18px; height: 18px; opacity: 0.5; }
+.stk-task.is-done .stk-task-label { color: var(--muted-foreground); }
+
+/* ---------------------------------------------------------------- Hedef */
+.goal { display: flex; flex-direction: column; padding: 0 6px; }
+.goal-h {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.goal-sub { margin-top: 6px; font-size: 0.9375rem; line-height: 1.4; color: var(--muted-foreground); max-width: 32ch; }
+.goal-form { display: flex; flex-direction: column; }
+.goal-input {
+  margin-top: 14px;
+  width: 100%;
+  min-height: 84px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 1rem;
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.goal-input:focus { border-color: var(--r28-focus); box-shadow: 0 0 0 4px color-mix(in oklab, var(--r28-focus) 25%, transparent); }
+.goal-actions { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 12px; }
+.goal-go {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 99px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.goal-go:active:not(:disabled) { transform: scale(0.97); }
+.goal-go:disabled { opacity: 0.38; cursor: default; }
+.goal-go:focus-visible, .goal-change:focus-visible, .goal-card:focus-visible { outline: 2px solid var(--r28-focus); outline-offset: 3px; }
+.goal-change {
+  align-self: flex-start;
+  min-height: 40px;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.goal-actions .goal-change { align-self: auto; }
+.goal-err { margin-top: 8px; font-size: 0.875rem; color: var(--destructive); }
+.goal-card {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 16px 16px 18px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+}
+.goal-card > span { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.goal-card small { font-size: 0.8125rem; color: var(--muted-foreground); }
+.goal-card strong { font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
+.goal-card em { font-style: normal; font-size: 0.875rem; color: var(--muted-foreground); }
+.goal-card > svg { flex: 0 0 auto; width: 18px; height: 18px; opacity: 0.5; }
+.goal-change { margin-top: 6px; }
+[dir="rtl"] .goal-card { text-align: right; }
+[dir="rtl"] .stk-score small { margin-left: 0; margin-right: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stk-tasks { animation: none; }
+}
