@@ -1,0 +1,33 @@
+/* Hallmark · shape: app screen · scope: seri mavisi (menü kartı + seri sayfası) · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: menüdeki seri kartı canlı, seri sayfası çelik bir mavi kullanıyordu; yan yana yabancı duruyordu. İkisi tek bir orta mavi ailesine çekildi (C). */
+
+/* tek mavi ailesi: koyu → açık */
+:root:root:root:root {
+  --r34-b0: rgb(44 100 170 / 1);
+  --r34-b1: rgb(74 144 220 / 1);
+  --r34-b2: rgb(138 196 250 / 1);
+  --r34-b3: rgb(220 240 255 / 1);
+  /* seri sayfası */
+  --r29-c0: var(--r34-b0);
+  --r29-c1: var(--r34-b1);
+  --r29-c2: var(--r34-b2);
+  --r29-c3: var(--r34-b3);
+  --r33-num: var(--r34-b1);
+  /* menüdeki seri kartı */
+  --r28-blue-1: var(--r34-b1);
+  --r28-blue-2: var(--r34-b2);
+  --r28-blue-3: var(--r34-b3);
+  --r28-blue-glow: color-mix(in oklab, var(--r34-b1) 55%, transparent);
+}
+
+/* yıl kartı ışığı: iOS Safari bulanıklığı öğenin kutusunda kesiyordu. Öğe 40 px daha geniş,
+   renk yalnızca içteki alanda; bulanıklık şeffaf kenar payının içinde kalır, köşeli kesik görünmez. */
+:root:root:root:root:root:root:root .stkp-year::after {
+  inset: -40px;
+  padding: 36px;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root:root .stkp-year::after { animation: none; }
+}

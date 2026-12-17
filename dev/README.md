@@ -65,6 +65,7 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `round31.css`: 31. tur. Koyu temada sohbet vurguları (kullanıcı balonu, ürün harf rozetleri, "Read the full answer" artısı) bej yerine açık mavimsi gri (--r31-chat); açık tema değişmez.
 - `round32.css`: 32. tur. Sohbette (`:has(.user-bubble)`) tarama düğmesi ışıksız, hafif gri dairede (--r32-disc) küçük soluk kamera ikonu (--r32-ink); ana sayfada değişmez.
 - `round33.css`: 33. tur. Seri sayfası: hap adımlar (gölgeli, çizgisiz), gün sayısı DM Sans 600 3.5rem, gün sayısı rengi --r33-num; yıl kartının arkasında `@property --r33-a` ile 9 sn'de bir dönen, bulanık mavi-beyaz conic hale (kart opak, giriş animasyonu kapalı ki ışık arkada kalsın).
+- `round34.css`: 34. tur. --r34-b0..b3 tek mavi ailesi; --r29-c*, --r33-num ve --r28-blue-* buna bağlı. Yıl kartı halesi 40 px kenar paylı (background-clip: content-box) ki Safari bulanıklığı kesmesin.
 - Giriş kimlikleri, sunucu adresi ve ödeme kimlikleri kökteki `config.js` dosyasında. Gizli anahtarlar oraya yazılmaz; bkz. `../docs/CANLIYA-GECIS.md`.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.
