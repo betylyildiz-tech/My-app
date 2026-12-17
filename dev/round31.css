@@ -1,0 +1,18 @@
+/* Hallmark · shape: app screen · scope: koyu temada sohbet vurguları · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: koyu temada bej sohbet vurguları beyaz-mavi tarama ışığıyla uyuşmuyordu. Kullanıcı balonu, ürün harf rozetleri ve "Read the full answer" artısı açık mavimsi griye döner; tarama ışığı aynı kalır. Açık tema değişmez. */
+
+:root[data-theme="dark"] {
+  --r31-chat: rgb(190 200 214 / 1);
+  --r31-chat-ink: rgb(16 22 32 / 1);
+}
+:root[data-theme="dark"]:root:root:root:root .user-bubble,
+:root[data-theme="dark"]:root:root:root:root .user-bubble * { color: var(--r31-chat-ink); }
+:root[data-theme="dark"]:root:root:root:root .user-bubble { background: var(--r31-chat); }
+:root[data-theme="dark"]:root:root:root:root .bag-row-photo.is-empty { background: var(--r31-chat); color: var(--r31-chat-ink); }
+:root[data-theme="dark"]:root:root:root:root .reply-more-plus { background: var(--r31-chat); }
+:root[data-theme="dark"]:root:root:root:root .reply-more-plus::before,
+:root[data-theme="dark"]:root:root:root:root .reply-more-plus::after { background: var(--r31-chat-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dark"]:root:root:root:root .reply-more-plus { transition: none; }
+}
