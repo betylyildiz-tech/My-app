@@ -1,21 +1,15 @@
 /* Hallmark · shape: app screen · scope: sohbet boş durumu + tarama düğmesi · palette/fonts: prototipten korunur · v2.0.0 */
-/* critique: selamlama üç dikdörtgen gibi üst üste yığılıydı; şimdi boş sohbetin optik merkezinde, nefes alan aralıklarla ve arkasında yavaşça şekil değiştiren sıcak bir ışıkla duruyor. */
+/* critique: selamlama üç dikdörtgen gibi üst üste yığılıydı; şimdi üst kısımda, satırlar kendi aralarında kademeli ve ayrık, süs yok, boşluğu büyük başlık ve satır aralıkları dolduruyor. Sohbet ekranı sohbet ekranı olarak kalıyor. */
 /* waive 7b: tarama düğmesinin saf siyah/beyazı kullanıcının verdiği referanstan (siyah kapsül) geliyor. */
 :root {
   --r27-scan-bg: #000;
   --r27-scan-ink: #fff;
   --r27-scan-shadow: rgb(0 0 0 / 0.45);
   --r27-focus: var(--primary);
-  --r27-glow-a: rgb(236 200 170 / 0.75);
-  --r27-glow-b: rgb(246 220 196 / 0.7);
-  --r27-glow-c: rgb(222 184 160 / 0.45);
 }
 :root[data-theme="dark"] {
   --r27-scan-bg: #fff;
   --r27-scan-ink: #000;
-  --r27-glow-a: rgb(120 84 62 / 0.38);
-  --r27-glow-b: rgb(90 64 50 / 0.34);
-  --r27-glow-c: rgb(150 110 86 / 0.22);
 }
 /* 27. tur — sohbette tarama düğmesi: yazma çubuğunun sağ üstünde siyah yuvarlak düğme,
    içinde imza kamera simgesi. */
@@ -63,64 +57,30 @@
   :root:root:root:root .composer-wrap > .scan-pill { transition: none; }
 }
 
-/* Genel açılış (hazır soru yokken): selamlama boş sohbetin optik merkezinde, ortalı.
-   Arkasında köşesiz, yavaşça biçim değiştiren sıcak bir ışık; satırlar arasında bol boşluk. */
+
+/* Genel açılış (hazır soru yokken): selamlama üst kısımda, sola yaslı; üç satır ayrık ve
+   kademeli (tarih, başlık, soru biraz içeriden). Süs yok; ekranı büyük başlık doldurur. */
 :root:root:root:root .home:not(:has(.home-rows)) {
-  position: relative;
-  isolation: isolate;
-  flex: 1 1 auto;
-  min-height: 100%;
-  padding: 0 8px 14vh;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  padding-top: clamp(32px, 9vh, 96px);
 }
-:root:root:root:root .home:not(:has(.home-rows)) .home-head {
-  align-items: center;
-  gap: 0;
-}
+:root:root:root:root .home:not(:has(.home-rows)) .home-head { gap: 0; }
 :root:root:root:root .home:not(:has(.home-rows)) .home-eyebrow {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   font-size: 0.875rem;
-  letter-spacing: 0;
 }
 :root:root:root:root .home:not(:has(.home-rows)) .home-title {
-  font-size: clamp(2.5rem, 11vw, 3.25rem);
-  line-height: 1.04;
+  font-size: clamp(2.75rem, 13vw, 3.75rem);
+  line-height: 1;
   letter-spacing: -0.03em;
   overflow-wrap: break-word;
   min-width: 0;
-  max-width: 11ch;
+  max-width: 9ch;
 }
 :root:root:root:root .home:not(:has(.home-rows)) .home-sub {
-  margin-top: 20px;
+  margin-top: 28px;
+  margin-inline-start: clamp(32px, 18%, 120px);
   font-size: 1.0625rem;
   line-height: 1.45;
-  max-width: 24ch;
-}
-:root:root:root:root .home:not(:has(.home-rows))::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: calc(50% - 6vh);
-  width: min(78vw, 340px);
-  aspect-ratio: 1.15;
-  translate: -50% -50%;
-  border-radius: 58% 42% 55% 45% / 46% 56% 44% 54%;
-  background:
-    radial-gradient(closest-side at 38% 44%, var(--r27-glow-a), transparent),
-    radial-gradient(closest-side at 64% 58%, var(--r27-glow-b), transparent),
-    radial-gradient(closest-side at 58% 34%, var(--r27-glow-c), transparent);
-  filter: blur(28px);
-  pointer-events: none;
-  animation: r27-breathe 16s ease-in-out infinite alternate;
-}
-@keyframes r27-breathe {
-  0%   { border-radius: 58% 42% 55% 45% / 46% 56% 44% 54%; transform: rotate(0deg) scale(1); }
-  50%  { border-radius: 44% 56% 40% 60% / 58% 42% 58% 42%; transform: rotate(14deg) scale(1.06); }
-  100% { border-radius: 52% 48% 62% 38% / 40% 60% 46% 54%; transform: rotate(-8deg) scale(0.97); }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root:root:root:root .home:not(:has(.home-rows))::before { animation: none; }
+  max-width: 28ch;
+  text-wrap: balance;
 }
