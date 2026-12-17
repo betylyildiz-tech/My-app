@@ -3,13 +3,14 @@
 
 /* 29. tur — mavi alev: glow-up alevinin renk değişkenleri bu sayfada maviye döner. */
 :root {
-  --r29-deep: rgb(46 108 196 / 1);
-  --r29-mid: rgb(110 168 240 / 1);
-  --r29-light: rgb(206 228 255 / 1);
-  --r29-core: rgb(255 255 255 / 0.95);
-  --r29-glow: rgb(120 178 255 / 0.4);
-  --r29-shell: rgb(232 241 252 / 1);
-  --r29-track: rgb(226 236 248 / 1);
+  /* Kredi taşının (round23) yontulmuş mavisinden alınan tonlar */
+  --r29-deep: rgb(34 88 140 / 1);
+  --r29-mid: rgb(72 144 200 / 1);
+  --r29-light: rgb(150 208 246 / 1);
+  --r29-core: rgb(232 247 255 / 0.95);
+  --r29-glow: rgb(24 62 110 / 0.25);
+  --r29-shell: rgb(236 245 252 / 1);
+  --r29-track: rgb(222 236 248 / 1);
 }
 :root[data-theme="dark"] {
   --r29-shell: rgb(22 32 48 / 1);
@@ -25,6 +26,7 @@
   --fr-shell: var(--r29-shell);
   --fr-glow: var(--r29-glow);
   --flame-core-1: var(--r29-core);
+  --fr-spark: var(--r29-mid);
 }
 
 /* Menüdeki kart artık düğme */
