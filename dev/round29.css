@@ -1,0 +1,147 @@
+/* Hallmark · shape: app screen · scope: seri sayfası · palette/fonts: prototipten korunur · v2.0.0 */
+/* critique: üstte yalnızca glow-up'ın sıvı alevi ve gün sayısı; halka, hale ve noktalar yok. Renkler kredi taşının yontulmuş mavisinden. Adımlar bitince boşalan yeri tek bir aferin sözü dolduruyor. */
+
+:root {
+  --r29-c0: rgb(34 88 140 / 1);
+  --r29-c1: rgb(57 129 187 / 1);
+  --r29-c2: rgb(125 196 247 / 1);
+  --r29-c3: rgb(218 244 255 / 1);
+  --r29-core: rgb(232 247 255 / 0.95);
+  --r29-shadow: rgb(24 62 110 / 0.25);
+  --r29-shell: rgb(236 245 252 / 1);
+  --r29-off: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --r29-ink: rgb(255 255 255 / 0.96);
+  --r29-mist: rgb(200 228 252 / 0.85);
+}
+:root[data-theme="dark"] { --r29-shell: rgb(22 32 48 / 1); }
+
+/* Glow-up alevi bu sayfada maviye döner */
+:root:root:root:root .stkp {
+  --fr-deep: var(--r29-c0);
+  --fr-mid: var(--r29-c1);
+  --fr-light: var(--r29-c2);
+  --fr-shell: var(--r29-shell);
+  --fr-glow: var(--r29-shadow);
+  --fr-spark: var(--r29-c2);
+  --flame-core-1: var(--r29-core);
+}
+/* Halka ve arkadaki hale yok; yalnızca alev ve rakam */
+:root:root:root:root .stkp .fr-track,
+:root:root:root:root .stkp .fr-arc { display: none; }
+:root:root:root:root .stkp .flame-ring::before,
+:root:root:root:root .stkp .flame-ring::after { display: none; }
+:root:root:root:root .stkp .fr-flame { filter: drop-shadow(0 3px 4px var(--r29-shadow)); }
+
+/* Menüdeki kart artık düğme */
+:root:root:root:root:root .escalator-glow > button.stk {
+  appearance: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+:root:root:root:root:root .escalator-glow > button.stk:active { transform: scale(0.985); }
+:root:root:root:root:root .escalator-glow > button.stk:focus-visible { outline: 2px solid var(--r28-blue-2); outline-offset: 3px; }
+
+.stkp { display: flex; flex-direction: column; padding-bottom: 32px; }
+.stkp-hero { display: flex; justify-content: center; padding-top: 4px; }
+
+/* Aylık aşamalar: devam eden seride her 30 günde bir */
+.stkp.fx1 .flame-ring svg { transform: scale(1.12); transform-origin: 50% 60%; }
+.stkp.fx2 .fr-spark { transform: scale(1.5); }
+:root:root:root:root .stkp.fx3 .fr-flame { animation: fx-shine 3.4s ease-in-out infinite, fr-squash 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@keyframes fx-shine { 0%, 70%, 100% { filter: drop-shadow(0 3px 4px var(--r29-shadow)); } 80% { filter: drop-shadow(0 0 14px var(--r29-c2)) brightness(1.2); } }
+
+/* ---------------------------------------------------------------- Bugünün adımları */
+.stkp-tasks { display: flex; flex-direction: column; gap: 8px; margin-top: 26px; }
+.stkp-task {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.stkp-task:active:not(:disabled) { transform: scale(0.98); }
+.stkp-task:focus-visible { outline: 2px solid var(--r29-c2); outline-offset: 3px; }
+/* Dokununca açık parlak maviden koyuya dolar, yukarı süzülüp kaybolur */
+.stkp-task.is-going {
+  cursor: default;
+  color: var(--r29-ink);
+  border-color: transparent;
+  animation: stkp-rise 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) forwards;
+}
+@keyframes stkp-rise {
+  0% { background: var(--r29-c3); color: var(--foreground); transform: translateY(0); opacity: 1; }
+  35% { background: var(--r29-c2); }
+  70% { background: var(--r29-c1); opacity: 1; }
+  100% { background: var(--r29-c0); transform: translateY(-56px) scale(0.96); opacity: 0; }
+}
+/* Boşalan yerde aferin sözü */
+.stkp-praise {
+  margin-top: 18px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--r29-c1);
+  text-wrap: balance;
+  animation: stkp-praise 0.5s var(--ios-spring, ease) both;
+}
+@keyframes stkp-praise { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+
+/* ---------------------------------------------------------------- Yıl ızgarası (aşağı kaydırınca) */
+.stkp-year {
+  margin-top: 56px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.stkp-grid { display: grid; grid-template-columns: repeat(26, 1fr); gap: 3px; }
+.stkp-grid i { aspect-ratio: 1; border-radius: 3px; background: var(--r29-off); }
+.stkp-grid i.is-on { background: var(--r29-c1); }
+.stkp-grid i.is-today { background: var(--r29-c2); box-shadow: 0 0 0 2px var(--r29-c3), 0 0 8px var(--r29-c2); }
+.stkp-legend { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.75rem; color: var(--muted-foreground); }
+.stkp-legend span:nth-child(2) { flex: 1; text-align: center; text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root .escalator-glow > button.stk, .stkp-task { transition: none; }
+  :root:root:root:root .stkp.fx3 .fr-flame, .stkp-praise { animation: none; }
+  .stkp-task.is-going { animation-duration: 0.01s; }
+}
+
+/* "Mükemmel!" anında alevin çevresinden süzülen sis */
+.stkp-hero { position: relative; }
+.stkp-mist { position: absolute; left: 50%; top: 34%; width: 0; height: 0; pointer-events: none; z-index: 0; }
+.stkp-hero .flame-ring { position: relative; z-index: 1; }
+.stkp-mist i {
+  position: absolute;
+  left: -70px;
+  top: -50px;
+  width: 140px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--r29-mist), transparent);
+  filter: blur(10px);
+  opacity: 0;
+}
+.stkp.is-perfect .stkp-mist i { animation: stkp-mist 4.2s ease-out infinite; }
+.stkp-mist i:nth-child(1) { --mx: -110px; --my: -30px; }
+.stkp-mist i:nth-child(2) { --mx: 110px; --my: -40px; animation-delay: 0.8s !important; }
+.stkp-mist i:nth-child(3) { --mx: -80px; --my: 70px; animation-delay: 1.6s !important; }
+.stkp-mist i:nth-child(4) { --mx: 90px; --my: 60px; animation-delay: 2.4s !important; }
+.stkp-mist i:nth-child(5) { --mx: 0px; --my: -110px; animation-delay: 3.2s !important; }
+@keyframes stkp-mist {
+  0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translate(var(--mx), var(--my)) scale(1.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stkp.is-perfect .stkp-mist i { animation: none; opacity: 0.5; transform: scale(1.3); }
+}
