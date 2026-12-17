@@ -1,0 +1,25 @@
+/* 27. tur (b) — sadeleştirme: menü kategori simgeleri görünmez dokunma alanı olur,
+   adlar sola kayar; ritüel listesinde simge sütunu kalkınca metin hizalanır. */
+:root:root:root:root:root .esc-row > .esc-icon {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  opacity: 0;
+  background: none;
+  box-shadow: none;
+  z-index: 0;
+}
+:root:root:root:root:root .esc-row > .esc-info { z-index: 1; }
+:root:root:root:root:root .esc-row > .esc-peek { left: 0; }
+
+/* Ritüel süresi ("5 min"): biraz daha büyük ve belirgin. */
+:root:root:root:root:root .routine-list-item small.routine-time {
+  margin-top: 3px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
