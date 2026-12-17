@@ -33,7 +33,7 @@
 /* Gün sayısı, aferin sözü ve adımlar: yuvarlak, kalın, yumuşak */
 :root:root:root:root:root .stkp .flame-ring-count strong {
   font-family: var(--r29-round);
-  font-weight: 900;
+  font-weight: 850;
   font-size: 3.25rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
@@ -41,24 +41,31 @@
 }
 :root:root:root:root:root .stkp .flame-ring-count small {
   font-family: var(--r29-round);
-  font-weight: 800;
+  font-weight: 750;
   font-size: 1rem;
   letter-spacing: 0;
   color: var(--r29-c1);
 }
 :root:root:root:root:root .stkp-praise {
   font-family: var(--r29-round);
-  font-weight: 900;
+  font-weight: 850;
   font-size: 1.625rem;
   letter-spacing: 0;
 }
 :root:root:root:root:root .stkp-task {
   font-family: var(--r29-round);
-  font-weight: 800;
-  font-size: 1.0625rem;
-  min-height: 56px;
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  min-height: 60px;
+  padding-block: 14px;
   border-width: 2px;
   border-bottom-width: 4px;
   border-radius: 20px;
 }
 :root:root:root:root:root .stkp-task:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+
+/* Alev ile gün sayısı arasında nefes payı */
+:root:root:root:root:root .stkp .flame-ring-count { bottom: -8%; }
+:root:root:root:root:root .stkp-hero { padding-bottom: 28px; }
