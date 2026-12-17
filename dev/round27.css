@@ -1,0 +1,85 @@
+/* Hallmark · shape: app screen · scope: sohbet boş durumu + tarama düğmesi · palette/fonts: prototipten korunur · v2.0.0 */
+/* critique: selamlama üç dikdörtgen gibi üst üste yığılıydı; şimdi üst kısımda, satırlar kendi aralarında kademeli ve ayrık, süs yok, boşluğu büyük başlık ve satır aralıkları dolduruyor. Sohbet ekranı sohbet ekranı olarak kalıyor. */
+/* waive 7b: tarama düğmesinin saf siyah/beyazı kullanıcının verdiği referanstan (siyah kapsül) geliyor. */
+:root {
+  --r27-scan-bg: #000;
+  --r27-scan-ink: #fff;
+  --r27-scan-shadow: rgb(0 0 0 / 0.45);
+  --r27-focus: var(--primary);
+}
+:root[data-theme="dark"] {
+  --r27-scan-bg: #fff;
+  --r27-scan-ink: #000;
+}
+/* 27. tur — sohbette tarama düğmesi: yazma çubuğunun sağ üstünde siyah yuvarlak düğme,
+   içinde imza kamera simgesi. */
+:root:root:root:root .composer-wrap > .scan-pill {
+  position: absolute;
+  right: 32px;
+  bottom: calc(100% + 10px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--r27-scan-bg);
+  color: var(--r27-scan-ink);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  box-shadow: 0 10px 28px -12px var(--r27-scan-shadow);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+:root:root:root:root .composer-wrap > .scan-pill:active { transform: scale(0.96); }
+:root:root:root:root .composer-wrap > .scan-pill:focus-visible { outline: 2px solid var(--r27-focus); outline-offset: 3px; }
+:root:root:root:root .scan-pill-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+:root:root:root:root .scan-pill-icon svg { width: 38px; height: 38px; stroke-width: 1.1; }
+/* Yazı yalnızca ekran okuyucu için; görünen yalnızca kamera simgesi. */
+:root:root:root:root .scan-pill-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[dir="rtl"]:root:root:root:root .composer-wrap > .scan-pill { right: auto; left: 32px; }
+/* Koyu temada siyah kapsül kaybolmasın: beyaz zemin, siyah yazı. */
+
+/* Klavye açıkken yazmaya yer kalsın. */
+:root:root:root:root.kb-open .composer-wrap > .scan-pill { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root .composer-wrap > .scan-pill { transition: none; }
+}
+
+
+/* Genel açılış (hazır soru yokken): selamlama üst kısımda, sola yaslı; üç satır ayrık ve
+   ayrık (tarih, tek satırlık büyük başlık, soru), aralarında başlığa orantılı dar boşluk. Süs yok. */
+:root:root:root:root .home:not(:has(.home-rows)) {
+  padding-top: clamp(48px, 8vh, 96px);
+}
+:root:root:root:root .home:not(:has(.home-rows)) .home-head { gap: 0; }
+:root:root:root:root .home:not(:has(.home-rows)) .home-eyebrow {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+:root:root:root:root .home:not(:has(.home-rows)) .home-title {
+  font-size: 2.125rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+:root:root:root:root .home:not(:has(.home-rows)) .home-sub {
+  margin-top: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  max-width: 28ch;
+  text-wrap: balance;
+}
