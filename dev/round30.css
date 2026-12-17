@@ -1,0 +1,16 @@
+/* Hallmark · shape: app screen · scope: sohbet kutusu ve hızlı başlangıç satırları · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: yazı kutusuna dokununca çıkan siyah/beyaz odak çerçeveleri kalkıyor; odak, kutunun hafif yükselişi ve gölgesiyle belli. Hızlı başlangıç satırları ikonsuz, yalnızca metin ve ok. */
+
+/* sohbet kutusu: odak çerçevesi yok (iç ve dış) */
+:root:root:root:root:root .composer:has(textarea:focus-visible),
+:root:root:root:root:root .composer:focus-within { outline: none; border-color: transparent; }
+/* not: round18e'deki genel input odak kuralı (0,8,1) daha güçlü; sınıf tekrarıyla geçiyoruz */
+:root:root:root:root:root .composer.composer.composer textarea:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+
+/* hızlı başlangıç: halka ikonları her kategoriden kalkar */
+:root:root:root:root:root .home-row-icon { display: none; }
+:root:root:root:root:root .home-row { padding-inline: 20px 16px; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root .composer:focus-within { transform: none; }
+}
