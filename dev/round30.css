@@ -11,6 +11,44 @@
 :root:root:root:root:root .home-row-icon { display: none; }
 :root:root:root:root:root .home-row { padding-inline: 20px 16px; gap: 12px; }
 
+/* waiver: renkli sıfır ofsetli hale bilerek (kullanıcının istediği "ampul" ışığı), derinlik için değil */
+/* tarama düğmesi yazı çubuğundan biraz daha yukarıda (10 → 22 px), ışığı çubuğa taşmasın */
+:root:root:root:root:root .composer-wrap > .scan-pill { bottom: calc(100% + 22px); }
+/* koyu tema: aynı ışık şekli, parlaklık yaklaşık yüzde 57 (C ile D arası) */
+:root[data-theme="dark"] {
+  --r30-halo: rgb(196 222 255 / 0.54);
+  --r30-halo-far: rgb(206 228 255 / 0.43);
+}
+:root[data-theme="dark"]:root:root:root:root .composer-wrap > .scan-pill {
+  box-shadow:
+    0 0 0 1.5px var(--r27-scan-rim),
+    0 0 18px 5px var(--r30-halo),
+    0 0 44px 10px var(--r30-halo-far);
+}
+:root[data-theme="dark"]:root:root:root:root .composer-wrap > .scan-pill::before {
+  bottom: -11px;
+  opacity: 0.57;
+  animation: none;
+}
+
+/* yıl ızgarası, GitHub gibi tonlar: l1 yalnızca girildi, l2 adımların bir kısmı, l3 hepsi */
+:root {
+  --r30-l1: color-mix(in oklab, var(--r29-c2) 38%, transparent);
+  --r30-l2: var(--r29-c1);
+  --r30-l3: var(--r29-c0);
+}
+:root[data-theme="dark"] {
+  --r30-l1: color-mix(in oklab, var(--r29-c0) 70%, transparent);
+  --r30-l2: var(--r29-c1);
+  --r30-l3: var(--r29-c2);
+}
+:root:root:root:root:root .stkp-grid i.l1 { background: var(--r30-l1); }
+:root:root:root:root:root .stkp-grid i.l2 { background: var(--r30-l2); }
+:root:root:root:root:root .stkp-grid i.l3 { background: var(--r30-l3); }
+/* bugün: kendi tonunu korur, yalnızca çevresinde ince bir halka */
+:root:root:root:root:root .stkp-grid i.is-today { box-shadow: 0 0 0 1.5px var(--r29-c1); }
+:root:root:root:root:root .stkp-grid i.is-today:not(.is-on) { background: var(--r29-off); }
+
 @media (prefers-reduced-motion: reduce) {
   :root:root:root:root:root .composer:focus-within { transform: none; }
 }
