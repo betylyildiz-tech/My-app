@@ -65,7 +65,7 @@
 }
 :root:root:root:root .home:not(:has(.home-rows)) .home-head { gap: 0; }
 :root:root:root:root .home:not(:has(.home-rows)) .home-eyebrow {
-  margin-bottom: 24px;
+  margin-bottom: 36px;
   font-size: 0.875rem;
 }
 :root:root:root:root .home:not(:has(.home-rows)) .home-title {
