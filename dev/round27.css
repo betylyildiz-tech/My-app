@@ -69,8 +69,8 @@
   font-size: 0.875rem;
 }
 :root:root:root:root .home:not(:has(.home-rows)) .home-title {
-  font-size: clamp(2.5rem, 11vw, 3rem);
-  line-height: 1.05;
+  font-size: 2rem;
+  line-height: 1.1;
   letter-spacing: -0.03em;
   overflow-wrap: break-word;
   min-width: 0;
