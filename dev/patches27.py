@@ -55,3 +55,14 @@ p("r27-composer-camera-off", """                            (0, R.jsx)(q, {
 # Ana sohbet açılışındaki "Share only what you're comfortable with…" dipnotu kaldırılır.
 p("r27-home-foot-off", """        (0, R.jsx)(`p`, { className: `home-foot`, children: a }),
 """, "")
+
+# Genel sohbet açılışında "Quick start" başlığı ve hazır sorular gösterilmez; yalnızca bir
+# kategori (ör. Haircare) seçilince o kategorinin hazır soruları çıkar (r = seçili konu).
+p("r27-quick-label-topic", """        (0, R.jsx)(`h2`, {
+          className: `home-label`,""", """        r &&
+        (0, R.jsx)(`h2`, {
+          className: `home-label`,""")
+p("r27-quick-rows-topic", """        (0, R.jsx)(`ul`, {
+          className: `home-rows`,""", """        r &&
+        (0, R.jsx)(`ul`, {
+          className: `home-rows`,""")
