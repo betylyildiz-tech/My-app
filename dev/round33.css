@@ -1,0 +1,65 @@
+/* Hallmark · shape: app screen · scope: seri sayfası adımları, gün sayısı, yıl kartı · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: adımlar dikdörtgenimsi duruyordu; artık çizgisiz, hafif gölgeyle havada duran hap butonlar. Gün sayısı uygulamanın kendi yazısıyla daha keskin. Yıl kartının çevresinde tarama düğmesinin ışık tonunda mavi ve beyaz parçalar birbirini kovalayarak yavaşça döner. */
+/* waiver: dönen renkli çerçeve ve hale bilerek (kullanıcının istediği "çark" ışığı), derinlik için değil */
+
+@property --r33-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+:root {
+  --r33-shadow: rgb(24 62 110 / 0.45);
+  --r33-blue: rgb(125 196 247 / 1);
+  --r33-ice: rgb(196 222 255 / 1);
+  --r33-white: rgb(255 255 255 / 1);
+  --r33-mask: rgb(0 0 0 / 1);
+}
+
+/* adımlar: B — çizgisiz hap, hafif gölge */
+:root:root:root:root:root:root .stkp-task {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  min-height: 56px;
+  padding-inline: 24px;
+  box-shadow: 0 6px 16px -10px var(--r33-shadow);
+}
+:root:root:root:root:root:root .stkp-task:active:not(:disabled) { transform: scale(0.98); border-bottom-width: 1px; }
+
+/* gün sayısı: D — DM Sans, orta kalınlık, biraz daha büyük ve sıkı */
+:root:root:root:root:root:root .stkp .flame-ring-count strong {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 3.5rem;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* yıl kartı: mavi-beyaz parçalar birbirini kovalayan, yavaşça dönen ışık çerçevesi */
+:root:root:root:root:root:root .stkp-year { position: relative; isolation: isolate; border-color: transparent; }
+:root:root:root:root:root:root .stkp-year::before,
+:root:root:root:root:root:root .stkp-year::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: repeating-conic-gradient(from var(--r33-a),
+    var(--r33-blue) 0deg, var(--r33-ice) 30deg, var(--r33-white) 60deg, var(--r33-ice) 90deg, var(--r33-blue) 120deg);
+  animation: r33-spin 9s linear infinite;
+}
+/* ince parlak kenar ve onun ışığı: ikisi de yalnızca kenar halkasında, kartın içi temiz kalır */
+:root:root:root:root:root:root .stkp-year::before,
+:root:root:root:root:root:root .stkp-year::after {
+  padding: 2px;
+  -webkit-mask: linear-gradient(var(--r33-mask) 0 0) content-box, linear-gradient(var(--r33-mask) 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--r33-mask) 0 0) content-box exclude, linear-gradient(var(--r33-mask) 0 0);
+}
+/* kenarın arkasından yayılan yumuşak ışık */
+:root:root:root:root:root:root .stkp-year::after { padding: 3px; inset: -3px; filter: blur(6px); opacity: 0.85; }
+@keyframes r33-spin { to { --r33-a: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root .stkp-year::before,
+  :root:root:root:root:root:root .stkp-year::after { animation: none; }
+}
