@@ -49,22 +49,30 @@
 :root:root:root:root:root .stkp-praise {
   font-family: var(--r29-round);
   font-weight: 850;
-  font-size: 1.625rem;
+  font-size: 2.25rem;
   letter-spacing: 0;
+  margin: 0 0 18px;
+  position: relative;
+  z-index: 3;
+  animation: stkp-pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
+/* Hepsi bitince boş ekranda tek başına, daha büyük */
+:root:root:root:root:root .stkp-praise.is-final { font-size: 2.75rem; margin: 24px 0 8px; }
+@keyframes stkp-pop { 0% { opacity: 0; transform: scale(0.6); } 100% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { :root:root:root:root:root .stkp-praise { animation: none; } }
 :root:root:root:root:root .stkp-task {
-  font-family: var(--r29-round);
-  font-weight: 700;
-  font-size: 1.125rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.0625rem;
   line-height: 1.35;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.005em;
   min-height: 60px;
   padding-block: 14px;
-  border-width: 2px;
-  border-bottom-width: 4px;
+  border-width: 1.5px;
+  border-bottom-width: 3px;
   border-radius: 20px;
 }
-:root:root:root:root:root .stkp-task:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+:root:root:root:root:root .stkp-task:active:not(:disabled) { transform: translateY(1px); border-bottom-width: 2px; }
 
 /* Alev ile gün sayısı arasında nefes payı */
 :root:root:root:root:root .stkp .flame-ring-count { bottom: -8%; }

@@ -4,7 +4,8 @@
 #   Alev bugünün adımlarıyla dolar. Devam eden seride her 30 günde aleve bir efekt eklenir
 #   (1 büyür, 2 kıvılcımlar yükselir, 3 ışık süzülür; en çok 12 aşama sayılır).
 # - Bugünün adımları: dokununca açık parlak maviden koyuya dolup yukarı süzülerek kaybolur,
-#   her dokunuşta titreşim; boşalan yerde her seferinde yeni bir aferin sözü çıkar.
+#   her dokunuşta titreşim; en üstte sırayla büyük bir övgü çıkar (Nice!, You got it!,
+#   son adımda Perfect!); hepsi bitince boş ekranda yalnız o kalır.
 # - Aşağı kaydırınca yılın gün ızgarası ve "yıl sonunda gelişimini burada göreceksin".
 # Geri almak için patches.py'deki patches29 exec satırı ve build.sh içindeki
 # round29.css çıkarılıp yeniden derlenir.
@@ -12,20 +13,6 @@
 p("r29-page", """  function __GlowCard({ glow: e, onOpen: t }) {""", """  // 29: seri sayfası. Üstte kristal alev, gün ve günün cesaret sözü; altında bugünün adımları
   // (dokununca maviye dolup yukarı süzülerek kaybolur), kontrol düğmesi; aşağı kaydırınca yılın
   // gün ızgarası. Devam eden seride her 30 günde aleve bir efekt daha eklenir (en çok 12).
-  var __MOTIV = [
-    `You’re doing great!`,
-    `Perfect!`,
-    `Don’t give up!`,
-    `Keep shining!`,
-    `Look at you go!`,
-    `Small steps, big glow.`,
-    `You showed up. That counts.`,
-    `Brilliant!`,
-    `Your flame is growing.`,
-    `Proud of you!`,
-    `Keep going, you’ve got this!`,
-    `Glowing already!`,
-  ];
   function __doy(e = new Date()) {
     return Math.round((new Date(e.getFullYear(), e.getMonth(), e.getDate()) - new Date(e.getFullYear(), 0, 1)) / 864e5);
   }
@@ -49,14 +36,15 @@ p("r29-page", """  function __GlowCard({ glow: e, onOpen: t }) {""", """  // 29:
       a = ou(`skin`, ((Math.max(1, i) - 1) % 30) + 1),
       o = t.done[r] || [],
       [s, c] = (0, y.useState)(() => new Set(o)),
-      [l, u] = (0, y.useState)(() => (o.length ? __MOTIV[__doy() % __MOTIV.length] : ``)),
       d = a.filter((e) => o.includes(e.id)).length,
       g = __stkStage(i),
       h = new Set(t.days),
       m = new Date(),
       v = m.getFullYear(),
       x = new Date(v, 1, 29).getMonth() === 1 ? 366 : 365,
-      b = __doy(m);
+      b = __doy(m),
+      // Övgü sırası: son adımda "Perfect!", öncekilerde sırayla "Nice!" ve "You got it!"
+      l = d ? (d >= a.length ? `Perfect!` : d % 2 ? `Nice!` : `You got it!`) : ``;
     function p(e) {
       let t = __stkRead(),
         a = t.done[r] || [],
@@ -68,11 +56,6 @@ p("r29-page", """  function __GlowCard({ glow: e, onOpen: t }) {""", """  // 29:
       (c[v] = (c[v] || 0) + 1),
         __stkWrite({ done: { ...s, [r]: [...a, e] }, steps: c }),
         n(__stkRead()),
-        // Her tamamlanan adımda boşalan yere yeni bir aferin sözü
-        u((e) => {
-          let t = __MOTIV.filter((t) => t !== e);
-          return t[Math.floor(Math.random() * t.length)];
-        }),
         to(`success`);
     }
     return (0, R.jsxs)(`div`, {
@@ -87,6 +70,12 @@ p("r29-page", """  function __GlowCard({ glow: e, onOpen: t }) {""", """  // 29:
             streak: i,
           }),
         }),
+        l &&
+          (0, R.jsx)(
+            `p`,
+            { className: `stkp-praise ${d >= a.length ? `is-final` : ``}`, role: `status`, children: I(l) },
+            l,
+          ),
         (0, R.jsx)(`ul`, {
           className: `stkp-tasks`,
           "aria-label": I(`Today`),
@@ -112,12 +101,6 @@ p("r29-page", """  function __GlowCard({ glow: e, onOpen: t }) {""", """  // 29:
               ),
             ),
         }),
-        l &&
-          (0, R.jsx)(
-            `p`,
-            { className: `stkp-praise`, role: `status`, children: I(l) },
-            l,
-          ),
         (0, R.jsxs)(`section`, {
           className: `stkp-year`,
           "aria-label": I(`Your year`),

@@ -78,3 +78,15 @@ for lang in LANGS:
     d["#plural:{n} steps left today"] = PLURAL[lang]
     open(path, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
 print("29 çevirileri yazıldı")
+
+# 29 (b): sıralı övgüler
+EXTRA = {
+    "Nice!": row("Güzel!", "Schön!", "¡Bien!", "Bien !", "Bene!", "Boa!", "Отлично!", "جميل!", "不错！", "いいね！", "좋아요!", "Hienoa!", "Snyggt!"),
+    "You got it!": row("Kaptın!", "Du hast es drauf!", "¡Lo tienes!", "Tu l’as !", "Ci sei!", "Pegou o jeito!", "Ты справляешься!", "أتقنتها!", "你掌握了！", "その調子！", "감 잡았어요!", "Sinä osaat!", "Du har det!"),
+}
+for lang in LANGS:
+    path = os.path.join(L10N, f"{lang}.json")
+    d = json.load(open(path, encoding="utf-8"))
+    for k, tr in EXTRA.items():
+        d[k] = tr[lang]
+    open(path, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
