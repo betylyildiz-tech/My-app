@@ -51,13 +51,14 @@
   font-weight: 850;
   font-size: 2.25rem;
   letter-spacing: 0;
-  margin: 0 0 18px;
+  margin: 0 0 24px;
+  line-height: 1.1;
   position: relative;
   z-index: 3;
   animation: stkp-pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
 /* Hepsi bitince boş ekranda tek başına, daha büyük */
-:root:root:root:root:root .stkp-praise.is-final { font-size: 2.75rem; margin: 24px 0 8px; }
+:root:root:root:root:root .stkp-praise.is-final { font-size: 2.75rem; margin: 0 0 8px; }
 @keyframes stkp-pop { 0% { opacity: 0; transform: scale(0.6); } 100% { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { :root:root:root:root:root .stkp-praise { animation: none; } }
 :root:root:root:root:root .stkp-task {
@@ -67,13 +68,16 @@
   line-height: 1.35;
   letter-spacing: -0.005em;
   min-height: 60px;
-  padding-block: 14px;
+  padding-block: 16px;
   border-width: 1.5px;
   border-bottom-width: 3px;
   border-radius: 20px;
 }
 :root:root:root:root:root .stkp-task:active:not(:disabled) { transform: translateY(1px); border-bottom-width: 2px; }
 
-/* Alev ile gün sayısı arasında nefes payı */
-:root:root:root:root:root .stkp .flame-ring-count { bottom: -8%; }
-:root:root:root:root:root .stkp-hero { padding-bottom: 28px; }
+/* Apple 8 pt ızgarası: alev → sayı 16, sayı → "gün" 4, blok → içerik 24 */
+:root:root:root:root:root .stkp .flame-ring-count { top: calc(55% + 16px); bottom: auto; gap: 4px; }
+:root:root:root:root:root .stkp .flame-ring-count strong { line-height: 1; }
+:root:root:root:root:root .stkp .flame-ring-count small { line-height: 1.2; margin: 0; }
+:root:root:root:root:root .stkp-hero { padding-bottom: 0; margin-bottom: 24px; }
+:root:root:root:root:root .stkp-tasks { margin-top: 0; }
