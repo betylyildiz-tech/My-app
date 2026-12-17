@@ -1,5 +1,5 @@
-/* 27. tur — sohbette "Scan" kapsülü: yazma çubuğunun üstünde, sağ kenara yaslı siyah kapsül;
-   yarım yuvarlak uçta imza kamera simgesi. */
+/* 27. tur — sohbette tarama düğmesi: yazma çubuğunun sağ üstünde siyah yuvarlak düğme,
+   içinde imza kamera simgesi. */
 :root:root:root:root .composer-wrap > .scan-pill {
   position: absolute;
   right: 0;
@@ -8,8 +8,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 56px;
-  padding: 0 10px;
+  width: 60px;
+  height: 60px;
+  padding: 0;
   border-radius: 999px;
   background: #000;
   color: #fff;
@@ -34,20 +35,6 @@
 :root:root:root:root .scan-pill-icon svg { width: 38px; height: 38px; stroke-width: 1.1; }
 /* Yazı yalnızca ekran okuyucu için; görünen yalnızca kamera simgesi. */
 :root:root:root:root .scan-pill-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* Telefonda referanstaki gibi ekranın sağ kenarına yapışır, sağ ucu düz. */
-@media (max-width: 700px) {
-  :root:root:root:root .composer-wrap > .scan-pill {
-    right: -14px;
-    padding: 0 16px 0 10px;
-    border-radius: 999px 0 0 999px;
-  }
-  [dir="rtl"]:root:root:root:root .composer-wrap > .scan-pill {
-    right: auto;
-    left: -14px;
-    padding: 0 10px 0 16px;
-    border-radius: 0 999px 999px 0;
-  }
-}
 [dir="rtl"]:root:root:root:root .composer-wrap > .scan-pill { right: auto; left: 0; }
 /* Koyu temada siyah kapsül kaybolmasın: beyaz zemin, siyah yazı. */
 [data-theme="dark"]:root:root:root:root .composer-wrap > .scan-pill { background: #fff; color: #000; }
@@ -56,3 +43,6 @@
 @media (prefers-reduced-motion: reduce) {
   :root:root:root:root .composer-wrap > .scan-pill { transition: none; }
 }
+/* Genel açılışta (hazır soru yokken) selamlama ekranın üçte birine iner, boşluk dengelenir. */
+:root:root:root:root .home:not(:has(.home-rows)) { padding-top: clamp(40px, 17vh, 180px); }
+:root:root:root:root .home:not(:has(.home-rows)) .home-title { font-size: clamp(2.25rem, 9vw, 2.75rem); }

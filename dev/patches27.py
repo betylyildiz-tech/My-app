@@ -1,6 +1,5 @@
 # Yirmi yedinci tur (CSS: round27.css):
-# - Sohbette yazma çubuğunun ("Ask Adorn") hemen üstünde, sağ kenara yaslanan siyah yarım
-#   yuvarlak bir tarama düğmesi; içinde uygulamanın imza kamera simgesi (yc, camera) durur.
+# - Sohbette yazma çubuğunun ("Ask Adorn") sağ üstünde siyah yuvarlak bir tarama düğmesi; içinde uygulamanın imza kamera simgesi (yc, camera) durur.
 #   "Scan" yazısı yalnızca ekran okuyucuya söylenir. Yazma çubuğundaki kamera düğmesi kalkar.
 #   Dokununca menüdeki "kamera" kısayoluyla aynı yol çalışır (Ae: arka kamera, capture
 #   environment); çekilen fotoğraf Ürün ekle paneline gider ve ürün okunup çantaya eklenir.
