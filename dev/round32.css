@@ -1,0 +1,25 @@
+/* Hallmark · shape: app screen · scope: sohbetteyken tarama düğmesi · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: sohbet açıkken büyük parlayan tarama düğmesi yazarken göze batıyordu. Sohbette düğme aynı yerde kalır ama halkasız, ışıksız, soluk bir kamera ikonuna döner; ana sayfaya dönünce eski haline gelir. */
+
+:root {
+  --r32-ink: color-mix(in oklab, var(--foreground) 55%, transparent);
+}
+:root[data-theme="dark"] {
+  --r32-ink: color-mix(in oklab, var(--foreground) 38%, transparent);
+}
+/* sohbet ekranı: içinde en az bir kullanıcı mesajı olan görünüm */
+:root:root:root:root:root:root:has(.user-bubble) .composer-wrap > .scan-pill {
+  width: 40px;
+  height: 40px;
+  right: 36px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--r32-ink);
+}
+:root:root:root:root:root:root:has(.user-bubble) .composer-wrap > .scan-pill::before { display: none; }
+:root:root:root:root:root:root:has(.user-bubble) .composer-wrap > .scan-pill .scan-pill-icon svg { width: 28px; height: 28px; }
+[dir="rtl"]:root:root:root:root:root:has(.user-bubble) .composer-wrap > .scan-pill { right: auto; left: 36px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root:has(.user-bubble) .composer-wrap > .scan-pill { transition: none; }
+}
