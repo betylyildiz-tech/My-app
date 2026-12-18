@@ -1,0 +1,26 @@
+/* Hallmark · shape: app screen · scope: seri sayfası alevi ve yıl çizelgesi · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: alev mat duruyordu; artık içinden ışık veren bir lamba gibi parlar. Yıl çizelgesi ilk ekranda görünmez, aşağı kaydırınca çıkar. */
+/* waiver: alevin renkli sıfır ofsetli parıltısı bilerek (ışık hissi), derinlik için değil */
+
+:root {
+  --r35-glow-near: color-mix(in oklab, var(--r34-b2) 85%, transparent);
+  --r35-glow-far: color-mix(in oklab, var(--r34-b1) 45%, transparent);
+}
+/* koyu tema: boş alevin kabuğu biraz daha aydınlık, ışık hissi kaybolmasın */
+:root[data-theme="dark"]:root:root:root { --r29-shell: rgb(34 54 86 / 1); }
+
+/* yıl çizelgesi ilk ekranın altında: aşağı kaydırınca görünür */
+:root:root:root:root:root:root:root .stkp-year { margin-top: max(56px, 64svh); }
+
+/* alev: içinden ışık veren lamba gibi */
+:root:root:root:root:root:root:root .stkp .fr-flame {
+  filter:
+    brightness(1.12) saturate(1.15)
+    drop-shadow(0 0 8px var(--r35-glow-near))
+    drop-shadow(0 0 22px var(--r35-glow-far));
+}
+
+/* alevin kendi hareketleri (fr-squash, aylık efektler) olduğu gibi kalır; burada yalnızca ışık eklenir */
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root:root .stkp .fr-flame { transition: none; }
+}
