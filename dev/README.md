@@ -67,6 +67,7 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `round33.css`: 33. tur. Seri sayfası: hap adımlar (gölgeli, çizgisiz), gün sayısı DM Sans 600 3.5rem, gün sayısı rengi --r33-num; yıl kartının arkasında `@property --r33-a` ile 9 sn'de bir dönen, bulanık mavi-beyaz conic hale (kart opak, giriş animasyonu kapalı ki ışık arkada kalsın).
 - `round34.css`: 34. tur. --r34-b0..b3 tek mavi ailesi; --r29-c*, --r33-num ve --r28-blue-* buna bağlı. Yıl kartı halesi 40 px kenar paylı (background-clip: content-box) ki Safari bulanıklığı kesmesin.
 - `round35.css`: 35. tur. Seri alevine brightness/saturate + iki katlı mavi drop-shadow; koyu temada boş alev kabuğu biraz aydınlık; .stkp-year margin-top max(56px, 64svh) ile ilk ekranın altında.
+- `patches36.py` + `l10n_round36.py`: 36. tur. Övgü sırası: ilk adımlar "Nice!", sondan bir önceki "Almost there!", son "Perfect!"; "Almost there!" 13 dile çevrildi.
 - Giriş kimlikleri, sunucu adresi ve ödeme kimlikleri kökteki `config.js` dosyasında. Gizli anahtarlar oraya yazılmaz; bkz. `../docs/CANLIYA-GECIS.md`.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.
