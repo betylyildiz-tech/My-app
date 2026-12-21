@@ -1,0 +1,37 @@
+/* Hallmark · shape: app screen · scope: seri sayfasında alevin çevresinde yumuşak, süzülen yıldızlar · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: mevcut sivri yıldızlar yuvarlatılmış köşe ve hafif bulanıklıkla yumuşadı; alevin çevresinde yavaşça belirip yükselerek sönüyorlar. Renkler uygulamanın mavi ailesinden. */
+/* waiver: yıldızların renkli sıfır ofsetli parıltısı bilerek (kullanıcının istediği yumuşak ışık), derinlik için değil */
+
+:root {
+  --r42-star-a: var(--r34-b2);
+  --r42-star-b: var(--r34-b3);
+  --r42-glow: color-mix(in srgb, var(--r34-b2) 70%, transparent);
+}
+
+:root:root:root:root:root:root .stkp .fr-spark {
+  fill: var(--r42-star-a);
+  stroke: var(--r42-star-a);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  filter: blur(0.6px) drop-shadow(0 0 4px var(--r42-glow));
+  animation: r42-float 4.4s ease-in-out infinite;
+}
+:root:root:root:root:root:root .stkp .fr-sparks > g:nth-child(2n) .fr-spark {
+  fill: var(--r42-star-b);
+  stroke: var(--r42-star-b);
+  animation-duration: 5.2s;
+}
+:root:root:root:root:root:root .stkp .fr-sparks > g:nth-child(3n) .fr-spark {
+  animation-duration: 6s;
+}
+
+@keyframes r42-float {
+  0% { opacity: 0; transform: translateY(6px) scale(0.55); }
+  30% { opacity: 0.95; transform: translateY(0) scale(1); }
+  70% { opacity: 0.6; transform: translateY(-8px) scale(0.9); }
+  100% { opacity: 0; transform: translateY(-14px) scale(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root .stkp .fr-spark { animation: none; opacity: 0.7; }
+}

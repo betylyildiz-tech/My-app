@@ -72,6 +72,8 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `patches38.py` + `round38.css`: 38. tur. __stepText: ritüelde detail, derste title (sondaki nokta atılır); ask'i olan adımda .stkp-info düğmesi I(e.ask)'i Adorn'a sorar. Gün sayısı --r38-num/--r38-day.
 - `patches39.py`: 39. tur. Tarama düğmesi kendi kamera girişini (__scanIn) açar; fotoğraf "Bu ürün bana uygun mu? 10 üzerinden puanla" notuyla bn() (canlı) ya da __photoSample (demo) üzerinden sohbete gider.
 - `patches40.py` + `round40.css`: 40. tur. Ürün kartı (Jl) puan halkası/yıldız/çubuklar yerine uyum etiketi + fit özeti, buyFor/skipFor, "Diğer kullanıcılar ne diyor"; şemaya fit/buyFor/skipFor; tarama notu kısaldı; demoda örnek kart.
+- `patches41.py` + `round41.css`: 41. tur. __spend demo modda da (yn ve __photoSample); seride yapılan görevler li.is-done olarak sona; onboarding'de evet doğrudan d('chat'); .stkp-year margin max(48px,20svh), yatay overflow clip; .budget-chips gap 8px.
+- `round42.css`: 42. tur. .stkp .fr-spark yuvarlatılmış kontur + hafif bulanıklık, r42-float ile belirip yükselen yıldızlar (mavi aile).
 - Giriş kimlikleri, sunucu adresi ve ödeme kimlikleri kökteki `config.js` dosyasında. Gizli anahtarlar oraya yazılmaz; bkz. `../docs/CANLIYA-GECIS.md`.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.

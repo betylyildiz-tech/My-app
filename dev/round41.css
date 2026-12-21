@@ -1,0 +1,33 @@
+/* Hallmark · shape: app screen · scope: seri sayfasında yapılan görevler, yıllık kart mesafesi, yatay kayma; bütçe seçenekleri aralığı · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: seri bitince sayfa boş kalmıyor; yapılanlar altta soluk duruyor ve sayfa yalnızca dikey kayıyor. Bütçe seçenekleri diğer seçim satırları gibi 8px aralıklı. */
+
+:root {
+  --r41-done-opacity: 0.42;
+  --r41-rise: 24px;
+}
+
+/* Yapılan görev: listenin sonundan soluk olarak yükselir */
+:root:root:root:root:root:root:root .stkp-tasks li.is-done .stkp-task.is-done {
+  opacity: var(--r41-done-opacity);
+  pointer-events: none;
+  text-decoration: none;
+  animation: r41-back 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+@keyframes r41-back {
+  from { opacity: 0; transform: translateY(var(--r41-rise)); }
+  to { opacity: var(--r41-done-opacity); transform: none; }
+}
+
+/* Yıllık kart: kısa bir kaydırmayla görünür */
+:root:root:root:root:root:root:root:root .stkp-year { margin-top: max(48px, 20svh); }
+
+/* Sayfa sağa sola kaymasın: halenin taşan bulanıklığı yatay kaydırma yaratmaz */
+:root:root:root:root:root:root .stkp { overflow-x: clip; }
+:root:root:root:root:root:root :has(> .stkp) { overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; }
+
+/* Bütçe seçenekleri: diğer seçim satırları gibi aralıklı */
+:root:root:root:root .budget-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root:root .stkp-tasks li.is-done .stkp-task.is-done { animation: none; }
+}
