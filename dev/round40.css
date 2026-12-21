@@ -1,0 +1,64 @@
+/* Hallmark · shape: app screen · scope: sohbetteki ürün kartı, puan yerine kişiye uyum özeti · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: kart önce "sana uygun mu" sorusunu sözle cevaplar (etiket + kısa özet), sonra kişiye özel al / alma nedenleri, en sonda diğer kullanıcıların görüşü. Sayı yok; renkler mevcut memnuniyet tonlarından. */
+
+:root {
+  --r40-pill-high: var(--sat-loved);
+  --r40-pill-mid: var(--sat-mixed);
+  --r40-pill-low: var(--sat-disliked);
+  --r40-pill-ink: rgb(255 255 255 / 1);
+}
+:root[data-theme="dark"] {
+  --r40-pill-ink: rgb(16 22 32 / 1);
+}
+
+.review .review-verdict {
+  margin-top: 12px;
+}
+.review .review-verdict h4,
+.review h4.review-others {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.review .review-verdict p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.review .review-pill {
+  border-radius: var(--r-pill);
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--r40-pill-ink);
+  background: var(--r40-pill-high);
+}
+.review .review-pill.is-mid {
+  background: var(--r40-pill-mid);
+}
+.review .review-pill.is-low {
+  background: var(--r40-pill-low);
+}
+.review .review-decide li {
+  color: var(--foreground);
+}
+.review .review-decide > div:last-child li svg {
+  color: var(--muted-foreground);
+}
+.review h4.review-others {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+}
+.review h4.review-others + .review-sat {
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review .review-pill {
+    transition: none;
+  }
+}
