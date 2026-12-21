@@ -130,3 +130,6 @@ p("r43-adder", """                              children: [
                                 ` `,
                                 I(e.category),
                               ],""")
+
+# --- profilde "Makeup" başlığı iki kez çevriliyordu (wl başlığı zaten I() ile çevirir); İsveççede İngilizce kalıyordu
+p("r43-mk-title", """          title: I(`Makeup`),""", """          title: `Makeup`,""")
