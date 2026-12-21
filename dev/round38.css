@@ -1,0 +1,41 @@
+/* Hallmark · shape: app screen · scope: seri sayfası adımları ve gün sayısı rengi · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: adımlar artık ne yapılacağını söylüyor; sorusu olan adımın sağında Adorn'a soran küçük bir "i". Gün sayısı kahve, "gün" kum rengi; koyu temada keten ve bej. Alev mavi kalıyor. */
+
+:root {
+  --r38-num: rgb(60 42 33 / 1);
+  --r38-day: rgb(167 146 119 / 1);
+  --r38-info: rgb(167 146 119 / 1);
+}
+:root[data-theme="dark"] {
+  --r38-num: rgb(234 216 192 / 1);
+  --r38-day: rgb(209 187 158 / 1);
+  --r38-info: rgb(209 187 158 / 1);
+}
+:root:root:root:root:root:root:root:root .stkp .flame-ring-count strong { color: var(--r38-num); }
+:root:root:root:root:root:root:root:root .stkp .flame-ring-count small { color: var(--r38-day); }
+
+/* "i" düğmesi: hap butonun içinde sağda, kendi başına dokunulur */
+:root:root:root:root:root:root .stkp-tasks li { position: relative; }
+:root:root:root:root:root:root .stkp-tasks li.has-ask .stkp-task { padding-inline-end: 64px; }
+:root:root:root:root:root:root .stkp-info {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--r38-info);
+  background: transparent;
+  cursor: pointer;
+}
+:root:root:root:root:root:root .stkp-info svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+:root:root:root:root:root:root .stkp-info svg .dot { fill: currentColor; stroke-width: 1.4; }
+:root:root:root:root:root:root .stkp-info:active { scale: 0.92; }
+:root:root:root:root:root:root .stkp-info:focus-visible { outline: 2px solid var(--r38-info); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root:root:root:root .stkp-info:active { scale: 1; }
+}
