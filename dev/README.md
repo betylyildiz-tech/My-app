@@ -68,6 +68,7 @@ Bu işlem `index.html` dosyasını yeniden yazar. Ardından `sw.js` içindeki `C
 - `round34.css`: 34. tur. --r34-b0..b3 tek mavi ailesi; --r29-c*, --r33-num ve --r28-blue-* buna bağlı. Yıl kartı halesi 40 px kenar paylı (background-clip: content-box) ki Safari bulanıklığı kesmesin.
 - `round35.css`: 35. tur. Seri alevine brightness/saturate + iki katlı mavi drop-shadow; koyu temada boş alev kabuğu biraz aydınlık; .stkp-year margin-top max(56px, 64svh) ile ilk ekranın altında.
 - `patches36.py` + `l10n_round36.py`: 36. tur. Övgü sırası: ilk adımlar "Nice!", sondan bir önceki "Almost there!", son "Perfect!"; "Almost there!" 13 dile çevrildi.
+- `patches37.py` + `l10n_round37.py`: 37. tur. Capacitor LocalNotifications varsa (yalnızca yerel sürüm) her açılışta 3701/3703 kimlikli hatırlatıcılar iptal edilip ertesi gün ve +3 gün 19:00'a yeniden kurulur; izin seri sayfası ilk açılınca istenir. Web'de no-op.
 - Giriş kimlikleri, sunucu adresi ve ödeme kimlikleri kökteki `config.js` dosyasında. Gizli anahtarlar oraya yazılmaz; bkz. `../docs/CANLIYA-GECIS.md`.
 - `face.css`: Yüz tarama ekranı, premium altın hüzme ve dokunuşlardaki yumuşak geçişler. Prototipin görünümünü değiştirmez.
 - `additions.css`: Yeni parçaların stilleri. Prototipin kendi renk değişkenlerini (`--tint`, `--paper`, `--ink-2` vb.) kullanır.

@@ -35,3 +35,9 @@ Banka bilgileri hiçbir dosyaya yazılmaz. Stripe, Paddle ya da App Store Connec
 - **Yapay zeka onayı:** Asistan ilk kullanılmadan önce onay ekranı çıkar. Onay yoksa hiçbir mesaj ya da fotoğraf gönderilmez. Bu engel hem arayüzde hem ağ katmanında (`dev/pwa-head.html`) vardır. Onay, Ayarlar → Veri ve gizlilik → "Yapay zeka veri paylaşımı" anahtarıyla geri alınabilir.
 - **Hesap silme:** Ayarlar → Veri ve gizlilik → "Hesabı sil". Ne silineceği gösterilir, onay istenir, sonra kalıcı olarak silinir ve uygulama sıfırdan açılır.
 - **Demo kullanıcı:** Sunucu yokken hesap ve veriler yalnızca cihazda tutulur.
+
+## "Seni özledim" bildirimi (App Store sürümü)
+
+Hatırlatıcı yerel bildirimle çalışır, sunucu gerekmez. Uygulama Capacitor ile paketlenirken
+`@capacitor/local-notifications` eklentisi kurulmalıdır (`npm i @capacitor/local-notifications && npx cap sync`).
+Eklenti yoksa ya da uygulama web/PWA olarak açılmışsa kod hiçbir şey yapmaz. İzin, seri sayfası ilk açıldığında istenir.
