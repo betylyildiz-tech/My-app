@@ -1,0 +1,20 @@
+/* 46. tur (yalnızca CSS) — Premium mesaj çubuğu inceldi. Altının tonu ve altın "adorn" yazısı aynı (--gold-a..d);
+   kalın dış halka ve ışıma kalktı. Altın çizgi çubuğun iki ucunda parlar, ortaya doğru kaybolur;
+   gönder düğmesi dolu değil, ince altın halka. Çubuğun şekli ve ölçüleri değişmez. */
+:root { --r46-fill: #ffffff; --r46-line: #e4e0d9; --r46-shadow: 0 6px 20px -16px rgba(0, 0, 0, 0.25); }
+:root[data-theme="dark"] { --r46-fill: #141312; --r46-line: #2b2925; --r46-shadow: 0 0 0 0 transparent; }
+
+:root:root:root:root[data-gold="true"] .composer,
+:root:root:root:root[data-gold="true"] .composer:focus-within {
+  background:
+    linear-gradient(var(--r46-fill), var(--r46-fill)) padding-box,
+    linear-gradient(100deg, var(--gold-b) 6%, var(--r46-line) 34%, var(--r46-line) 66%, var(--gold-b) 94%) border-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--r46-shadow) !important;
+}
+:root:root:root:root[data-gold="true"] .composer::after { display: none !important; }
+:root:root:root:root[data-gold="true"] .composer > button[type="submit"]:not(:disabled) {
+  background: transparent !important;
+  color: var(--gold-b) !important;
+  box-shadow: inset 0 0 0 1px var(--gold-b) !important;
+}

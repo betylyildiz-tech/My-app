@@ -40,6 +40,7 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **Krediler:** Kısa mesaj 3, uzun mesaj 5 kredi; fotoğraf analizi 5 kredi. Her gün 12 ücretsiz kredi. Krediler üst çubukta küçük "a" harfli altın para olarak görünür; bitince kredi paneli açılır.
 - **Kredi kazanma görevleri:** Kısa reklam izle (+4, günde 3 kez; her izlemeden sonra kalan hak gösterilir), günlük giriş (+2, son alımdan tam 24 saat sonra), arkadaşını davet et (+10, yalnızca paylaşım menüsünden gerçekten paylaşılınca), bugünün glow-up görevlerini bitir (+2). Seri paylaşmak artık kredi vermez.
 - **Premium (aylık 6 €):** Sınırsız mesaj. "Premium'a geç" kredi panelinde ve Ayarlar'da; fiyat ekranı açılır. Ödeme henüz bağlı değil.
+- **Premium mesaj çubuğu (46. tur):** Altın çizgi çubuğun iki ucunda parlar, ortaya doğru kaybolur; gönder düğmesi ince bir altın halkadır. Kalın dış halka kalktı, altının tonu ve altın "adorn" yazısı aynı.
 - **Seri paylaşım kartı:** Seri sayfasındaki Paylaş düğmesi Adorn logolu, seri günü ve programı yazan bir görsel kart oluşturur.
 - **Profil resmi:** Cilt rengi yerine adın baş harfi görünür; Profil'de fotoğraf eklenebilir, değiştirilebilir, kaldırılabilir.
 - **Apple / Google ile giriş:** Profil'in başında "Apple ile devam et" ve "Google ile devam et" düğmeleri. Çalışması için `config.js` içindeki `auth` bölümüne Google istemci kimliği ve Apple Services ID yazılmalı.
