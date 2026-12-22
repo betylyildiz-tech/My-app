@@ -71,24 +71,15 @@ NEW = {
         "Olen Adorn, kauneusavustajasi. Muistan profiilisi ja meikkipussisi, joten sinun tarvitsee harvoin selittää asioita kahdesti. Kysy ihonhoidosta tai hiuksista tai skannaa tuote nähdäksesi, sopiiko se sinulle.",
         "Jag är Adorn, din skönhetsassistent. Jag kommer ihåg din profil och din necessär, så du behöver sällan förklara dig två gånger. Fråga om hudvård eller hår, eller skanna en produkt för att se om den passar dig.",
     ),
-    "A warm word now and then": row(
-        "Arada bir sıcak bir hitap", "Ab und zu ein liebes Wort", "De vez en cuando, una palabra cariñosa",
-        "Un mot doux de temps en temps", "Ogni tanto una parola gentile", "De vez em quando, uma palavra carinhosa",
-        "Иногда тёплое слово", "كلمة لطيفة بين حين وآخر", "偶尔一句暖心的称呼",
-        "ときどき温かいひとこと", "가끔 다정한 한마디", "Silloin tällöin lämmin sana", "Ett varmt ord ibland",
-    ),
-    "Just my name": row(
-        "Sadece adım", "Nur mein Name", "Solo mi nombre", "Juste mon prénom", "Solo il mio nome", "Só meu nome",
-        "Только по имени", "اسمي فقط", "只叫我的名字", "名前だけ", "이름만", "Vain nimeni", "Bara mitt namn",
-    ),
 }
 
 # Hitap sözcükleri ve seçenek adları: yalnızca doğal karşılığı olan diller
 ADDR = {
     "beautiful": {"tr": "güzellik", "de": "meine Schöne", "es": "guapa", "fr": "ma belle", "it": "bella", "pt": "linda", "ru": "красавица", "ar": "يا جميلة", "zh": "美女"},
     "handsome": {"tr": "yakışıklı", "de": "mein Hübscher", "es": "guapo", "fr": "beau gosse", "it": "bello", "pt": "lindo", "ru": "красавчик", "ar": "يا وسيم", "zh": "帅哥"},
-    "Beautiful": {"tr": "Güzellik", "de": "Schöne", "es": "Guapa", "fr": "Ma belle", "it": "Bella", "pt": "Linda", "ru": "Красавица", "ar": "جميلة", "zh": "美女"},
-    "Handsome": {"tr": "Yakışıklı", "de": "Hübscher", "es": "Guapo", "fr": "Beau gosse", "it": "Bello", "pt": "Lindo", "ru": "Красавчик", "ar": "وسيم", "zh": "帅哥"},
+    # 45: profil seçimi kalktı; "Beautiful" / "Handsome" seçenek adları artık yazılmaz
+    "__unused_Beautiful": {"tr": "Güzellik", "de": "Schöne", "es": "Guapa", "fr": "Ma belle", "it": "Bella", "pt": "Linda", "ru": "Красавица", "ar": "جميلة", "zh": "美女"},
+    "__unused_Handsome": {"tr": "Yakışıklı", "de": "Hübscher", "es": "Guapo", "fr": "Beau gosse", "it": "Bello", "pt": "Lindo", "ru": "Красавчик", "ar": "وسيم", "zh": "帅哥"},
 }
 
 for lang in LANGS:
@@ -97,6 +88,8 @@ for lang in LANGS:
     for k, tr in NEW.items():
         d[k] = tr[lang]
     for k, tr in ADDR.items():
+        if k.startswith("__unused_"):
+            continue
         if lang in tr:
             d[k] = tr[lang]
         else:

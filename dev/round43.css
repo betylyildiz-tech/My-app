@@ -1,9 +1,0 @@
-/* 43. tur: profilde adın altındaki isteğe bağlı sıcak hitap seçimi */
-.profile-address {
-  display: grid;
-  gap: 8px;
-  margin: 2px 0 12px;
-}
-.profile-address .chip-row {
-  margin: 0;
-}
