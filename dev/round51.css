@@ -1,0 +1,44 @@
+/* Hallmark · shape: app screen · scope: Premium paket seçimi · palette/fonts: Buz tonları (round50), yazı prototipten · v1.0.0 */
+/* critique: tek büyük fiyat yerine üç satır; asıl paket seçili gelir. Seçim yalnızca renkle değil, dolu noktayla da belli olur. */
+.plans { width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 12px 0 4px; text-align: start; }
+.plan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.66);
+  box-shadow: inset 0 0 0 1px rgb(20 48 76 / 0.12);
+  color: #14304c;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.plan input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.plan.is-on { background: #fff; box-shadow: inset 0 0 0 2px #2f6da8, 0 12px 26px -18px rgb(20 48 76 / 0.55); }
+.plan:focus-within:has(:focus-visible) { outline: 2px solid #4a90dc; outline-offset: 2px; }
+.plan-dot { flex: none; box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgb(20 48 76 / 0.4); }
+.plan.is-on .plan-dot { border: 6px solid #2f6da8; background: #fff; }
+.plan-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.plan-name { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.plan-name strong { font-size: 17px; line-height: 22px; font-weight: 600; }
+.plan-name em { padding: 1px 8px; border-radius: 999px; background: #dcebfa; color: #1f5288; font-size: 11px; line-height: 16px; font-style: normal; font-weight: 600; }
+.plan small { font-size: 13px; line-height: 17px; color: #48607a; }
+.plan-quota { font-variant-numeric: tabular-nums; }
+.plan-price { flex: none; display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+.plan-price b { font-size: 18px; line-height: 23px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .plan { background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(200 224 248 / 0.14); color: #eaf3fc; }
+:root[data-theme="dark"] .plan.is-on { background: rgb(74 144 220 / 0.16); box-shadow: inset 0 0 0 2px #6aaeee; }
+:root[data-theme="dark"] .plan-dot { border-color: rgb(200 224 248 / 0.45); }
+:root[data-theme="dark"] .plan.is-on .plan-dot { border-color: #6aaeee; background: #0f1d2c; }
+:root[data-theme="dark"] .plan-name em { background: rgb(106 174 238 / 0.2); color: #b5d8fb; }
+:root[data-theme="dark"] .plan small { color: #a9bccf; }
+.credits-plan .plans + ul { gap: 5px; font-size: 14px; line-height: 19px; }
+@media (max-width: 350px) {
+  .plan { gap: 9px; padding: 9px 11px; }
+  .plan-price b { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .plan { transition: none; } }
