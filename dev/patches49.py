@@ -15,7 +15,7 @@ p("r49-courses-card", """  function __StreakCard({ onOpen: __o }) {""", """  // 
       children: [
         (0, R.jsx)(`span`, {
           className: `crs-tile`,
-          // Kep alevden ayrılsın diye mavi değil: kartın yazı renginde, düz ve net; yalnız püskül mavi
+          // Kep karttan taşar (round49.css); yalnız püskül alevin mavisinde
           children: (0, R.jsxs)(`svg`, {
             viewBox: `0 0 24 24`,
             className: `crs-cap`,

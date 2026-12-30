@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · scope: menüde Kurslar kartı, profil düğmesi, yazma çubuğunda mikrofon · palette/fonts: prototipten korunur · v1.0.0 */
-/* critique: Kurslar, seri kartının kardeşi: aynı kart ve aynı genişlikte kutu, alevle aynı eksen. Kep mavi değil yazı renginde ki alevle karışmasın. */
+/* critique: seri kartı sakin zemin, Kurslar tek renkli vurgu: büyük kep, tek kelime ve ok. Aynı şarap ışığı alev kutusunda. */
 
 /* ---------------------------------------------------------------- menü: seri + Kurslar */
 :root:root:root:root .escalator-glow {
@@ -15,18 +15,64 @@
   :root:root:root:root .escalator-panel:not(.is-few) .escalator { flex-shrink: 1; min-height: calc(var(--slot) * 1.5); }
 }
 
+/* Renk: "Şarap, kuzey ışığı dokunuşuyla". Kurslar'ın şarap ışığı alev kutusunda da var, iki kart böyle bağlanır;
+   kepin püskülü alevin mavisi. Koyu temada seri kartı siyah kalır. */
+.escalator-glow {
+  --r49-ink: #fff5f0;
+  --r49-cap: #ffe9e2;
+  --r49-cap-base: #eaa0b0;
+  --r49-tassel: #8ac4fa;
+  --r49-tile: radial-gradient(90% 80% at 50% 28%, #8a2a47, transparent 75%), #4a1022;
+  --r49-card:
+    radial-gradient(42% 150% at 103% 100%, #7d6ff0, transparent 75%),
+    radial-gradient(62% 180% at 74% 10%, #cf4f78, transparent 70%),
+    linear-gradient(100deg, #4a1022, #7a1d36);
+  --r28-ink: #3f1420;
+  --r28-mute: #85676b;
+  --r28-tile: #fbf3f0;
+  --r28-dot: #f0dcd8;
+  --r28-bar-core: linear-gradient(90deg, #7a1d36, #c4506d);
+  --r28-bar-halo: transparent;
+  --r28-shadow: rgb(84 20 42 / 0.4);
+  --r49-tick: #8f2542;
+}
+:root[data-theme="dark"] .escalator-glow {
+  --r49-tile: radial-gradient(90% 80% at 50% 28%, #6d2039, transparent 75%), #2f0c18;
+  --r49-card:
+    radial-gradient(42% 150% at 103% 100%, #6a5cdc, transparent 75%),
+    radial-gradient(62% 180% at 74% 10%, #b03f66, transparent 70%),
+    linear-gradient(100deg, #3a0d1c, #64182d);
+  --r28-ink: rgb(255 255 255 / 0.96);
+  --r28-mute: rgb(255 240 238 / 0.6);
+  --r28-tile: rgb(255 226 222 / 0.08);
+  --r28-dot: rgb(255 226 222 / 0.12);
+  --r28-bar-core: linear-gradient(90deg, #ffe9e2, #fff);
+  --r28-bar-halo: rgb(234 120 150 / 0.55);
+  --r28-shadow: rgb(0 0 0 / 0.6);
+  --r49-tick: #c4506d;
+}
+:root:root:root:root:root .escalator-glow > button.stk { border-color: transparent; }
+:root[data-theme="dark"]:root:root:root:root .escalator-glow > button.stk { border-color: rgb(255 226 222 / 0.1); }
+.escalator-glow .stk-tile { background: var(--r49-tile); color: var(--r49-ink); }
+.escalator-glow .stk-bar i { box-shadow: 0 0 10px 1px var(--r28-bar-halo); }
+.escalator-glow .stk-day.is-done i { background: var(--r49-tick); box-shadow: none; }
+
+/* Kurslar: solda ad, sağda karttan taşan büyük kep */
 :root:root:root:root:root .escalator-glow > button.crs-card {
   appearance: none;
   box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
   width: 100%;
+  min-height: 84px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 20px 8px 8px;
-  border: 1px solid var(--r28-dot);
+  padding-block: 8px;
+  padding-inline: 24px 20px;
+  border: 0;
   border-radius: 28px;
-  background: var(--r28-card);
-  color: var(--r28-ink);
+  background: var(--r49-card);
+  color: var(--r49-ink);
   box-shadow: 0 18px 36px -22px var(--r28-shadow);
   font: inherit;
   text-align: start;
@@ -36,45 +82,24 @@
 }
 :root:root:root:root:root .escalator-glow > button.crs-card:active { transform: scale(0.985); }
 :root:root:root:root:root .escalator-glow > button.crs-card:focus-visible { outline: 2px solid var(--r28-blue-2); outline-offset: 3px; }
-.crs-tile {
-  /* seri kartındaki alev kutusuyla aynı sütun (%30): alev ve kep aynı eksende, yazılar aynı hizada başlar */
-  flex: 0 0 calc((100% + 12px) * 0.3); /* 12px: kartların sağ iç boşluk farkı */
-  display: grid;
-  place-items: center;
-  height: 64px;
-  border-radius: 20px;
-  background: var(--r28-tile);
-}
-.crs-cap { width: 44px; height: 44px; }
-.crs-cap-top { fill: var(--r28-ink); }
-.crs-cap-base { fill: var(--r28-ink); opacity: 0.55; }
-.crs-cap-tassel { fill: none; stroke: var(--r28-blue-1); stroke-width: 1.7; stroke-linecap: round; }
-.crs-card strong { flex: 1; padding-inline-start: 4px; min-width: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
-.crs-card > svg { flex: none; width: 20px; height: 20px; color: var(--r28-mute); }
-[dir="rtl"] .crs-card { direction: rtl; padding: 8px 8px 8px 20px !important; }
+.crs-tile { position: absolute; inset-inline-end: 44px; top: 50%; width: 122px; height: 122px; margin-top: -58px; pointer-events: none; }
+.crs-cap { display: block; width: 100%; height: 100%; transform: rotate(-10deg); }
+.crs-cap-top { fill: var(--r49-cap); }
+.crs-cap-base { fill: var(--r49-cap-base); }
+.crs-cap-tassel { fill: none; stroke: var(--r49-tassel); stroke-width: 1.7; stroke-linecap: round; }
+.crs-card strong { position: relative; z-index: 1; flex: 1; min-width: 0; margin-inline-end: 150px; font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+.crs-card > svg { position: relative; flex: none; width: 20px; height: 20px; opacity: 0.75; }
+[dir="rtl"] .crs-card { direction: rtl; }
 [dir="rtl"] .crs-card > svg { transform: scaleX(-1); }
+[dir="rtl"] .crs-cap { transform: scaleX(-1) rotate(-10deg); }
+@media (max-width: 340px) {
+  .crs-tile { inset-inline-end: 34px; width: 100px; height: 100px; margin-top: -48px; }
+  .crs-card strong { margin-inline-end: 112px; font-size: 1.25rem; }
+}
 
 /* ---------------------------------------------------------------- profil düğmesi: yalnızca ad, dikeyde ortada */
 :root:root:root:root .escalator-profile { padding-inline-end: 20px; }
 :root:root:root:root .escalator-profile > span:last-child { font-size: 1rem; line-height: 1.25; }
-
-/* Açık tema: soluk mavi ve nötr gri yerine tek mavi ailesi. Kutular buz mavisi, alev ve çubuk daha doygun,
-   kep siyah değil lacivert. Koyu tema değişmez. */
-:root:not([data-theme="dark"]) .escalator-glow {
-  --r28-ink: #1b2a41;
-  --r28-mute: #5d6b80;
-  --r28-tile: #edf3fb;
-  --r28-dot: #d9e4f2;
-  --r28-bar-core: #3f8be6;
-  --r28-bar-halo: rgb(63 139 230 / 0.28);
-  --r28-blue-1: #2f7bdc;
-  --r28-blue-2: #4f9bf0;
-  --r28-blue-3: #86bdf8;
-  --r28-blue-glow: rgb(63 139 230 / 0.24);
-  --r28-shadow: rgb(27 58 104 / 0.3);
-}
-:root:not([data-theme="dark"]) .crs-cap-top { fill: #234a80; }
-:root:not([data-theme="dark"]) .crs-cap-base { fill: #234a80; opacity: 0.6; }
 
 /* Baş harf: satır kutusuna değil harfin kendisine göre ortalı (yazı tipinden bağımsız) */
 :root:root:root:root .profile-avatar.has-initial { display: grid; place-items: center; line-height: 1; letter-spacing: 0; }
