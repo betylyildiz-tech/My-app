@@ -2,8 +2,8 @@
 # Kartlarda üçer kısa madde yazar: Plus ve Pro limitsiz mesaj, Pro ayrıca profesyonel eğitim. Ödeme hâlâ bağlı değil.
 p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, onClose: r, onShare: i }) {", """  var __PLANS = [
     { id: `basic`, name: `Basic`, price: 6, has: [`More answers`, `More detailed answers`, `Photo analysis without credits`] },
-    { id: `plus`, name: `Plus`, price: 12.99, base: `Basic`, has: [`Unlimited messages`, `Smarter answers`], pick: !0 },
-    { id: `pro`, name: `Pro`, price: 29.99, base: `Plus`, has: [`Professional training`, `The most expert answers`] },
+    { id: `plus`, name: `Plus`, price: 12.99, has: [`Unlimited messages`, `Smarter answers`, `Gold premium look`], pick: !0 },
+    { id: `pro`, name: `Pro`, price: 29.99, has: [`Professional training`, `The most expert answers`, `Unlimited messages and photos`] },
   ];
   function __eur(e) {
     let t = document.documentElement.lang || `en`,
@@ -83,10 +83,7 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
                     ],
                   }),
                   (0, R.jsx)(`ul`, {
-                    children: [
-                      ...e.has.map((e) => I(e)),
-                      ...(e.base ? [I(`Everything in {plan}`, { plan: e.base })] : []),
-                    ].map((e) =>
+                    children: e.has.map((e) =>
                       (0, R.jsxs)(
                         `li`,
                         {
@@ -96,7 +93,7 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
                               "aria-hidden": `true`,
                               children: (0, R.jsx)(`path`, { d: `M8 12.4l2.7 2.7L16.2 9.4` }),
                             }),
-                            (0, R.jsx)(`span`, { children: e }),
+                            (0, R.jsx)(`span`, { children: I(e) }),
                           ],
                         },
                         e,
