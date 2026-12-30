@@ -1,0 +1,47 @@
+/* Hallmark · shape: app screen · scope: seri sayfasında kaydırma ve yıl kartı ışığının katmanı · palette/fonts: prototipten korunur · v1.0.0 */
+/* critique: görünüm aynı; sayfa ilk dokunuşta kayar, gölgeler ve ışık kenarda kesilmez. */
+
+/* Tek kaydırma alanı sayfanın kendisi. 41. turun `:has(> .stkp)` kuralı içerideki gövdeyi de
+   (birkaç piksellik) ikinci bir dikey kaydırma alanına çeviriyordu; parmak ona takılıyordu. */
+:root:root:root:root:root:root:root .glow-page-body:has(> .stkp) { overflow: visible; touch-action: auto; }
+:root:root:root .stk-page { overflow-x: hidden; overflow-y: auto; touch-action: pan-y pinch-zoom; }
+
+/* Yatay kırpma ekranın kenarında: gölge ve ışık 16 px içeride kesilmesin */
+:root:root:root:root:root:root:root .stkp { margin-inline: -16px; padding-inline: 16px; }
+
+/* Yıl kartı ışığı: her karede yeniden boyanan degrade yerine, hazır degradeyi döndüren katman */
+:root:root:root:root:root:root:root:root .stkp-year::after { content: none; }
+.stkp-halo {
+  position: absolute;
+  inset: -40px;
+  z-index: -1;
+  padding: 36px;
+  pointer-events: none;
+  filter: blur(16px);
+  opacity: 0.75;
+}
+.stkp-halo > span { position: relative; display: block; height: 100%; border-radius: 28px; overflow: hidden; }
+.stkp-halo i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    var(--r33-blue), var(--r33-ice), var(--r33-white), var(--r33-ice),
+    var(--r33-blue), var(--r33-ice), var(--r33-white), var(--r33-ice), var(--r33-blue));
+  animation: r47-turn 9s linear infinite;
+}
+@keyframes r47-turn { to { transform: rotate(360deg); } }
+
+/* Tanıtım turunun kamera adımı */
+.tour-spot.is-round { border-radius: 999px; }
+.tour-actions > :only-child { margin-inline-start: auto; }
+
+/* Kaydırırken yalnızca kaydırma */
+:root:root:root:root:root:root:root .stk-page.is-scrolling :is(.fr-flame, .fr-wave, .fr-core, .fr-spark, .stkp-mist i) { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stkp-halo i { animation: none; }
+}
