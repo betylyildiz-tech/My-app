@@ -58,6 +58,24 @@
 :root:root:root:root .escalator-profile { padding-inline-end: 20px; }
 :root:root:root:root .escalator-profile > span:last-child { font-size: 1rem; line-height: 1.25; }
 
+/* Açık tema: soluk mavi ve nötr gri yerine tek mavi ailesi. Kutular buz mavisi, alev ve çubuk daha doygun,
+   kep siyah değil lacivert. Koyu tema değişmez. */
+:root:not([data-theme="dark"]) .escalator-glow {
+  --r28-ink: #1b2a41;
+  --r28-mute: #5d6b80;
+  --r28-tile: #edf3fb;
+  --r28-dot: #d9e4f2;
+  --r28-bar-core: #3f8be6;
+  --r28-bar-halo: rgb(63 139 230 / 0.28);
+  --r28-blue-1: #2f7bdc;
+  --r28-blue-2: #4f9bf0;
+  --r28-blue-3: #86bdf8;
+  --r28-blue-glow: rgb(63 139 230 / 0.24);
+  --r28-shadow: rgb(27 58 104 / 0.3);
+}
+:root:not([data-theme="dark"]) .crs-cap-top { fill: #234a80; }
+:root:not([data-theme="dark"]) .crs-cap-base { fill: #234a80; opacity: 0.6; }
+
 /* Baş harf: satır kutusuna değil harfin kendisine göre ortalı (yazı tipinden bağımsız) */
 :root:root:root:root .profile-avatar.has-initial { display: grid; place-items: center; line-height: 1; letter-spacing: 0; }
 .profile-avatar.has-initial > b { display: block; font: inherit; line-height: 1; text-box: trim-both cap alphabetic; }
