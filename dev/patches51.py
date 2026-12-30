@@ -1,9 +1,9 @@
 # 51. tur: Premium üç paket (Basic, Plus, Pro). Fiyat ve haklar: Basic 6 €, Plus 12,99 €, Pro 29,99 €.
 # "Sınırsız mesaj" kalktı; her paketin aylık cevap hakkı yazar. Ödeme hâlâ bağlı değil.
 p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, onClose: r, onShare: i }) {", """  var __PLANS = [
-    { id: `basic`, name: `Basic`, price: 6, all: 475, deep: 75, note: `For everyday questions` },
-    { id: `plus`, name: `Plus`, price: 12.99, all: 800, deep: 200, note: `For regular use`, pick: !0 },
-    { id: `pro`, name: `Pro`, price: 29.99, all: 950, deep: 350, note: `The most detailed answers` },
+    { id: `basic`, name: `Basic`, price: 6, all: 475, deep: 75, note: `Say hi and let’s start!` },
+    { id: `plus`, name: `Plus`, price: 12.99, all: 800, deep: 200, note: `By your side every day!`, pick: !0 },
+    { id: `pro`, name: `Pro`, price: 29.99, all: 950, deep: 350, note: `The biggest one of all!` },
   ];
   function __eur(e) {
     let t = document.documentElement.lang || `en`,
@@ -85,11 +85,11 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
                   }),
                   (0, R.jsx)(`ul`, {
                     children: [
-                      I(`{n} answers a month`, { n: e.all }),
-                      I(`{n} of them in-depth`, { n: e.deep }),
-                      I(`Photo and skin scan analysis without credits`),
-                      I(`Gold premium look`),
-                    ].map((e) =>
+                      [I(`{n} questions every month!`, { n: e.all }), I(`About {n} every day`, { n: Math.floor(e.all / 30) })],
+                      [I(`{n} of them get a super answer`, { n: e.deep }), I(`Adorn explains it all, step by step`)],
+                      [I(`Snap, ask, discover!`), I(`Photos don’t use credits`)],
+                      [I(`Shine like gold`), I(`The whole app turns golden for you`)],
+                    ].map(([e, t]) =>
                       (0, R.jsxs)(
                         `li`,
                         {
@@ -99,7 +99,9 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
                               "aria-hidden": `true`,
                               children: (0, R.jsx)(`path`, { d: `M8 12.4l2.7 2.7L16.2 9.4` }),
                             }),
-                            (0, R.jsx)(`span`, { children: e }),
+                            (0, R.jsxs)(`span`, {
+                              children: [e, (0, R.jsx)(`small`, { children: t })],
+                            }),
                           ],
                         },
                         e,
