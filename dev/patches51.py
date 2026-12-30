@@ -20,61 +20,133 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
       return `€${e.toFixed(r)}`;
     }
   }
-  function __Plans({ value: e, onChange: t }) {
-    return (0, R.jsx)(`div`, {
-      className: `plans`,
-      role: `radiogroup`,
-      "aria-label": I(`Choose a plan`),
-      children: __PLANS.map((n) =>
-        (0, R.jsxs)(
-          `label`,
-          {
-            className: `plan ${e === n.id ? `is-on` : ``}`,
-            children: [
-              (0, R.jsx)(`input`, {
-                type: `radio`,
-                name: `adorn-plan`,
-                value: n.id,
-                checked: e === n.id,
-                onChange: () => t(n.id),
-              }),
-              (0, R.jsx)(`span`, { className: `plan-dot`, "aria-hidden": `true` }),
-              (0, R.jsxs)(`span`, {
-                className: `plan-text`,
+  // Yan yana cam kartlar: ortadaki kart seçilidir, kaydırınca seçim de değişir
+  function __Plans({ onPick: t }) {
+    let n = (0, y.useRef)(null),
+      [r, i] = (0, y.useState)(`plus`),
+      a = (e) => {
+        let t = e.getBoundingClientRect();
+        return t.left + t.width / 2;
+      },
+      o = (e, t) => {
+        let r = n.current,
+          o = r?.querySelector(`[data-plan="${e}"]`);
+        if (!o) return;
+        i(e);
+        let s = t && !window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+        r.scrollBy({ left: a(o) - a(r), behavior: s ? `smooth` : `instant` });
+      };
+    (0, y.useLayoutEffect)(() => {
+      n.current.closest(`.credits-sheet`).scrollTop = 0;
+      o(`plus`, !1);
+    }, []);
+    let s = () => {
+      let e = n.current;
+      if (!e || e.scrollWidth <= e.clientWidth + 1) return;
+      let t = a(e),
+        r = [...e.children].sort((e, n) => Math.abs(a(e) - t) - Math.abs(a(n) - t))[0];
+      i(r.dataset.plan);
+      // Başlık kaydırmayla birlikte hafifçe kayar, camdaki yansıma canlı görünür
+      e.parentElement.style.setProperty(`--kay`, ((a(e.children[1]) - t) / e.clientWidth).toFixed(3));
+    };
+    return (0, R.jsxs)(R.Fragment, {
+      children: [
+        (0, R.jsx)(`div`, {
+          className: `plans`,
+          ref: n,
+          onScroll: s,
+          children: __PLANS.map((e, n) =>
+            (0, R.jsxs)(
+              `section`,
+              {
+                className: `plan ${r === e.id ? `is-on` : ``}`,
+                "data-plan": e.id,
+                "aria-label": e.name,
+                style: { "--sira": n },
                 children: [
-                  (0, R.jsxs)(`span`, {
-                    className: `plan-name`,
+                  (0, R.jsxs)(`header`, {
                     children: [
-                      (0, R.jsx)(`strong`, { translate: `no`, children: n.name }),
-                      n.pick && (0, R.jsx)(`em`, { children: I(`Adorn’s pick`) }),
+                      (0, R.jsxs)(`p`, {
+                        className: `plan-name`,
+                        children: [
+                          (0, R.jsx)(`strong`, { translate: `no`, children: e.name }),
+                          e.pick && (0, R.jsx)(`em`, { children: I(`Adorn’s pick`) }),
+                        ],
+                      }),
+                      (0, R.jsxs)(`p`, {
+                        className: `plan-price`,
+                        children: [
+                          (0, R.jsx)(`b`, { children: __eur(e.price) }),
+                          (0, R.jsx)(`span`, { children: I(`/ month`) }),
+                        ],
+                      }),
+                      (0, R.jsx)(`p`, { className: `plan-note`, children: I(e.note) }),
                     ],
                   }),
-                  (0, R.jsx)(`small`, { children: I(n.note) }),
-                  (0, R.jsx)(`small`, {
-                    className: `plan-quota`,
+                  (0, R.jsx)(`ul`, {
                     children: [
-                      I(`{n} answers a month`, { n: n.all }),
-                      I(`{n} of them in-depth`, { n: n.deep }),
-                    ].join(` · `),
+                      I(`{n} answers a month`, { n: e.all }),
+                      I(`{n} of them in-depth`, { n: e.deep }),
+                      I(`Photo and skin scan analysis without credits`),
+                      I(`Gold premium look`),
+                    ].map((e) =>
+                      (0, R.jsxs)(
+                        `li`,
+                        {
+                          children: [
+                            (0, R.jsx)(`svg`, {
+                              viewBox: `0 0 24 24`,
+                              "aria-hidden": `true`,
+                              children: (0, R.jsx)(`path`, { d: `M8 12.4l2.7 2.7L16.2 9.4` }),
+                            }),
+                            (0, R.jsx)(`span`, { children: e }),
+                          ],
+                        },
+                        e,
+                      ),
+                    ),
+                  }),
+                  (0, R.jsx)(`button`, {
+                    type: `button`,
+                    className: `plan-go`,
+                    onClick: () => {
+                      o(e.id, !0), t();
+                    },
+                    children: I(`Choose {plan}`, { plan: e.name }),
                   }),
                 ],
-              }),
-              (0, R.jsxs)(`span`, {
-                className: `plan-price`,
-                children: [
-                  (0, R.jsx)(`b`, { children: __eur(n.price) }),
-                  (0, R.jsx)(`small`, { children: I(`/ month`) }),
-                ],
-              }),
-            ],
-          },
-          n.id,
-        ),
-      ),
+              },
+              e.id,
+            ),
+          ),
+        }),
+        (0, R.jsx)(`div`, {
+          className: `plan-tabs`,
+          role: `group`,
+          "aria-label": I(`Choose a plan`),
+          children: __PLANS.map((e) =>
+            (0, R.jsx)(
+              `button`,
+              {
+                type: `button`,
+                translate: `no`,
+                "aria-pressed": r === e.id,
+                onClick: () => o(e.id, !0),
+                children: e.name,
+              },
+              e.id,
+            ),
+          ),
+        }),
+      ],
     });
   }
   function __Credits({ need: e, start: t = `main`, glow: n, onClose: r, onShare: i }) {""")
-p("51-secim", "      [u, d] = (0, y.useState)(!1),\n      [__invNote,", "      [u, d] = (0, y.useState)(!1),\n      [__plan, __setPlan] = (0, y.useState)(`plus`),\n      [__invNote,")
+p("51-baslik-yazi", """                (0, R.jsx)(`span`, { className: `wordmark`, children: `adorn` }),
+                (0, R.jsx)(`strong`, { className: `credits-plan-name`, children: `Premium` }),
+""", """                (0, R.jsx)(`h2`, { className: `plan-title`, translate: `no`, children: `Premium` }),
+                (0, R.jsx)(__Plans, { onPick: () => d(!0) }),
+""")
 p("51-liste", """                (0, R.jsxs)(`p`, {
                   className: `credits-price`,
                   children: [`€6`, (0, R.jsx)(`small`, { children: I(`/ month`) })],
@@ -82,11 +154,16 @@ p("51-liste", """                (0, R.jsxs)(`p`, {
                 (0, R.jsxs)(`ul`, {
                   children: [
                     (0, R.jsx)(`li`, { children: I(`Unlimited messages`) }),
-""", """                (0, R.jsx)(__Plans, { value: __plan, onChange: __setPlan }),
-                (0, R.jsxs)(`ul`, {
-                  children: [
-""")
-p("51-dugme", "children: I(`Subscribe for €6 a month`)", "children: I(`Subscribe for {price} a month`, { price: __eur(__PLANS.find((e) => e.id === __plan).price) })")
+                    (0, R.jsx)(`li`, { children: I(`Photo and skin scan analysis without credits`) }),
+                    (0, R.jsx)(`li`, { children: I(`Gold premium look`) }),
+                  ],
+                }),
+                (0, R.jsx)(q, {
+                  className: `credits-subscribe`,
+                  onClick: () => d(!0),
+                  children: I(`Subscribe for €6 a month`),
+                }),
+""", "")
 p("51-kart", "(0, R.jsx)(`small`, { children: I(`Unlimited messages`) })", "(0, R.jsx)(`small`, { children: I(`From {price} a month`, { price: __eur(6) }) })")
 p("51-etiket", "          ? I(`Unlimited messages`)\n", "          ? I(`Premium is on`)\n")
 p("51-baslik", "children: p ? I(`Unlimited messages`) : I(`Credits`)", "children: p ? I(`Premium is on`) : I(`Credits`)")
