@@ -64,9 +64,10 @@
 :root:root:root:root:root .stk-page { background: #f6f8f9; }
 :root[data-theme="dark"]:root:root:root:root .stk-page { background: #0f1316; }
 
-/* Seri kartı sade: gökyüzü yalnızca Kurslar'da */
+/* Seri kartı: sol üstten sağ alta püskürtülmüş hafif kuzey ışığı; dolu gökyüzü yalnızca Kurslar'da */
 :root:root:root:root .escalator-glow {
-  --r49-tile: #eff2f5;
+  --r49-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -4.9'/%3E%3CfeComposite in='SourceGraphic' operator='in'/%3E%3C/filter%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='.12' stop-color='%2338c4c4' stop-opacity='0.55'/%3E%3Cstop offset='.8' stop-color='%2338c4c4' stop-opacity='0'/%3E%3C/linearGradient%3E%3Crect width='140' height='140' fill='url%28%23g%29' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,radial-gradient(75% 75% at 0% 0%,rgb(56 196 196 / 0.78),rgb(56 196 196 / 0.34) 45%,transparent 100%),radial-gradient(70% 60% at 58% 34%,rgb(169 133 245 / 0.42),transparent 100%),radial-gradient(70% 70% at 100% 100%,rgb(240 127 180 / 0.26),transparent 100%),#eff2f5;
+  --r50-kart: radial-gradient(75% 150% at 0% 0%, rgb(56 196 196 / 0.34), rgb(169 133 245 / 0.16) 55%, transparent 100%), radial-gradient(45% 110% at 100% 100%, rgb(240 127 180 / 0.16), transparent 100%), #fff;
   --r28-card: #fff;
   --r28-ink: #252c34;
   --r28-mute: #5f6973;
@@ -77,7 +78,8 @@
   --r49-tick: #3b80d2;
 }
 :root[data-theme="dark"]:root:root:root .escalator-glow {
-  --r49-tile: rgb(214 228 240 / 0.08);
+  --r49-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -4.9'/%3E%3CfeComposite in='SourceGraphic' operator='in'/%3E%3C/filter%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='.12' stop-color='%2338c4c4' stop-opacity='0.5'/%3E%3Cstop offset='.8' stop-color='%2338c4c4' stop-opacity='0'/%3E%3C/linearGradient%3E%3Crect width='140' height='140' fill='url%28%23g%29' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,radial-gradient(75% 75% at 0% 0%,rgb(56 196 196 / 0.75),rgb(56 196 196 / 0.33) 45%,transparent 100%),radial-gradient(70% 60% at 58% 34%,rgb(169 133 245 / 0.40),transparent 100%),radial-gradient(70% 70% at 100% 100%,rgb(240 127 180 / 0.25),transparent 100%),#20272d;
+  --r50-kart: radial-gradient(75% 150% at 0% 0%, rgb(56 196 196 / 0.26), rgb(169 133 245 / 0.10) 55%, transparent 100%), radial-gradient(45% 110% at 100% 100%, rgb(240 127 180 / 0.14), transparent 100%), #1a2025;
   --r28-card: #1a2025;
   --r28-ink: rgb(255 255 255 / 0.96);
   --r28-mute: #a3adb7;
@@ -86,6 +88,7 @@
   --r28-bar-halo: rgb(74 144 220 / 0.45);
   --r28-shadow: rgb(0 0 0 / 0.5);
 }
+:root:root:root:root:root:root .escalator-glow > button.stk { background: var(--r50-kart); }
 :root:root:root:root .escalator-glow .stk-tile { color: var(--r28-ink); }
 :root .streak-flame:not(.is-lit) {
   --flame-1: #7c8894;
