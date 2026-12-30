@@ -107,6 +107,7 @@ manifest.webmanifest   Uygulama adı, ikonlar, görünüm
 sw.js                  Servis çalışanı: önbellek, internetsiz açılış
 icons/                 Ana ekran ikonları (prototipteki "adorn" yazısı)
 dev/                   Prototip, yamalar ve yeniden üretme araçları (bkz. dev/README.md)
+.claude/skills/        Claude Code yetenekleri: hallmark (yeni sayfa tasarımı; MIT, Nutlope/hallmark)
 ```
 
 ## Yayınlama
