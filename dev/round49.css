@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · scope: menüde Kurslar kartı, profil düğmesi, yazma çubuğunda mikrofon · palette/fonts: prototipten korunur · v1.0.0 */
-/* critique: seri kartı sakin zemin, Kurslar tek renkli vurgu: büyük kep, tek kelime ve ok. Aynı şarap ışığı alev kutusunda. */
+/* critique: seri kartı sakin zemin, Kurslar tek renkli vurgu: büyük kep, tek kelime ve ok. Aynı gece ışığı alev kutusunda. */
 
 /* ---------------------------------------------------------------- menü: seri + Kurslar */
 :root:root:root:root .escalator-glow {
@@ -15,44 +15,53 @@
   :root:root:root:root .escalator-panel:not(.is-few) .escalator { flex-shrink: 1; min-height: calc(var(--slot) * 1.5); }
 }
 
-/* Renk: "Şarap, kuzey ışığı dokunuşuyla". Kurslar'ın şarap ışığı alev kutusunda da var, iki kart böyle bağlanır;
-   kepin püskülü alevin mavisi. Koyu temada seri kartı siyah kalır. */
+/* Renk: "Kuzey ışığı, gece". Lacivert gökyüzünde turkuaz, mor ve pembe ışık; alev kutusu aynı gökyüzü,
+   iki kart böyle bağlanır. Koyu temada seri kartı siyah kalır, ışıklar kısılır. */
 .escalator-glow {
-  --r49-ink: #fff5f0;
-  --r49-cap: #ffe9e2;
-  --r49-cap-base: #eaa0b0;
-  --r49-tassel: #8ac4fa;
-  --r49-tile: radial-gradient(90% 80% at 50% 28%, #8a2a47, transparent 75%), #4a1022;
+  --r49-ink: #fff;
+  --r49-cap: #fff;
+  --r49-cap-base: #c9c0ff;
+  --r49-tassel: #ffe07a;
+  --r49-tile:
+    radial-gradient(80% 60% at 20% 100%, #1c8fa8, transparent 75%),
+    radial-gradient(90% 70% at 70% 0%, #5a3fc4, transparent 75%),
+    #1a1746;
   --r49-card:
-    radial-gradient(42% 150% at 103% 100%, #7d6ff0, transparent 75%),
-    radial-gradient(62% 180% at 74% 10%, #cf4f78, transparent 70%),
-    linear-gradient(100deg, #4a1022, #7a1d36);
-  --r28-ink: #3f1420;
-  --r28-mute: #85676b;
-  --r28-tile: #fbf3f0;
-  --r28-dot: #f0dcd8;
-  --r28-bar-core: linear-gradient(90deg, #7a1d36, #c4506d);
+    radial-gradient(44% 130% at 50% 108%, #25b4c8, transparent 74%),
+    radial-gradient(46% 150% at 74% -8%, #9a55f2, transparent 74%),
+    radial-gradient(36% 140% at 104% 92%, #ee5a9f, transparent 74%),
+    linear-gradient(100deg, #1a1746, #2c2378);
+  --r28-ink: #231c47;
+  --r28-mute: #6c668a;
+  --r28-tile: #f6f4fc;
+  --r28-dot: #e4dff3;
+  --r28-bar-core: linear-gradient(90deg, #2aa9c4, #7a5cf0);
   --r28-bar-halo: transparent;
-  --r28-shadow: rgb(84 20 42 / 0.4);
-  --r49-tick: #8f2542;
+  --r28-shadow: rgb(80 60 190 / 0.42);
+  --r49-tick: #6450e0;
 }
 :root[data-theme="dark"] .escalator-glow {
-  --r49-tile: radial-gradient(90% 80% at 50% 28%, #6d2039, transparent 75%), #2f0c18;
+  --r49-cap-base: #cfc0ff;
+  --r49-tile:
+    radial-gradient(80% 60% at 20% 100%, #146c80, transparent 75%),
+    radial-gradient(90% 70% at 70% 0%, #432f98, transparent 75%),
+    #110f30;
   --r49-card:
-    radial-gradient(42% 150% at 103% 100%, #6a5cdc, transparent 75%),
-    radial-gradient(62% 180% at 74% 10%, #b03f66, transparent 70%),
-    linear-gradient(100deg, #3a0d1c, #64182d);
+    radial-gradient(44% 130% at 50% 108%, #1b93a6, transparent 74%),
+    radial-gradient(46% 150% at 74% -8%, #7c40cc, transparent 74%),
+    radial-gradient(36% 140% at 104% 92%, #c74684, transparent 74%),
+    linear-gradient(100deg, #13113a, #221b5e);
   --r28-ink: rgb(255 255 255 / 0.96);
-  --r28-mute: rgb(255 240 238 / 0.6);
-  --r28-tile: rgb(255 226 222 / 0.08);
-  --r28-dot: rgb(255 226 222 / 0.12);
-  --r28-bar-core: linear-gradient(90deg, #ffe9e2, #fff);
-  --r28-bar-halo: rgb(234 120 150 / 0.55);
+  --r28-mute: rgb(236 232 255 / 0.62);
+  --r28-tile: rgb(228 222 255 / 0.09);
+  --r28-dot: rgb(228 222 255 / 0.13);
+  --r28-bar-core: linear-gradient(90deg, #6fdcec, #b9a2ff);
+  --r28-bar-halo: rgb(140 120 250 / 0.55);
   --r28-shadow: rgb(0 0 0 / 0.6);
-  --r49-tick: #c4506d;
+  --r49-tick: #7a62ee;
 }
 :root:root:root:root:root .escalator-glow > button.stk { border-color: transparent; }
-:root[data-theme="dark"]:root:root:root:root .escalator-glow > button.stk { border-color: rgb(255 226 222 / 0.1); }
+:root[data-theme="dark"]:root:root:root:root .escalator-glow > button.stk { border-color: rgb(228 222 255 / 0.1); }
 .escalator-glow .stk-tile { background: var(--r49-tile); color: var(--r49-ink); }
 .escalator-glow .stk-bar i { box-shadow: 0 0 10px 1px var(--r28-bar-halo); }
 .escalator-glow .stk-day.is-done i { background: var(--r49-tick); box-shadow: none; }
