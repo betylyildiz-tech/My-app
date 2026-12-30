@@ -90,6 +90,7 @@ Tasarım, renkler, fontlar, ikonlar ve logo prototipteki gibi kaldı. Eklenen ve
 - **Krediler (44):** Günlük 12 kredi 4. mesajda biter: mesaj 3, uzun mesaj 5, ürün fotoğrafı 4, kısa selam/teşekkür 1. Krediler panelindeki "örnek cevaplar ücretsiz" yanlış notu yerine gerçek fiyatlar.
 - **Hitabı Adorn belirler (45):** Profildeki "Güzellik / Yakışıklı" seçimi kalktı. Adorn ilk addan cinsiyeti tahmin eder; emin olmadığı adlarda (Deniz gibi) yalnızca adla seslenir. Hitap sürpriz anlarda gelir: ikinci girişte "Hoş geldin, güzellik", sonra girişlerin yaklaşık beşte birinde selamlamada ve kapanış cevaplarında.
 - **Tanıtımda kamera, seride akıcı kaydırma (47):** Tanıtım turu kamera düğmesini de anlatır; turu önceden bitirenler yalnızca bu adımı bir kez görür. Seri sayfası ilk dokunuşta kayar, ışık ve gölgeler ekranın kenarında kesilmez.
+- **30 günlük seriler ve kutlama (48):** Seri sayfasında görevlerin altında serinin hedefi, ilerleme çubuğu ve kalan gün yazar. 30. günün son görevi bitince mavi alev büyüyüp ekranı doldurur, telefon titrer, Adorn tebrik eder ve işe yarayıp yaramadığını sorar; verilen cevaba göre neyi öğrendiğimizi dürüstçe söyler. Sonra alev uçarak sayfanın altındaki "Serilerin" koleksiyonuna yerleşir. Soru sonraya bırakılabilir.
 - **Merkezi yapılandırma:** `config.js` tüm herkese açık ayarları (sunucu adresi, giriş kimlikleri, ödeme kimlikleri, gizlilik politikası adresi) tek yerde tutar. Gizli anahtarlar sunucudaki `.env` dosyasına yazılır (şablon: `.env.example`). Adımlar: `docs/CANLIYA-GECIS.md`.
 - **Derin profil (9. tur):** Profil'e cilt endişeleri (akne, leke, gözenek, kuruluk, kızarıklık, ince çizgiler), saç teli kalınlığı, saç derisi (çabuk yağlanan / normal / kuru-kepekli), saç işlemleri (boyalı, açıcı/röfle, ısı yıpranması, doğal) ve göz-dudak hassasiyeti eklendi. Türkçede saç yapısı Düz / Dalgalı / Kıvırcık / Afro. Seçilen her şey asistanın profil bağlamına girer.
 - **"Bilmiyorum":** Cilt tonu, cilt tipi, cilt endişeleri, saç, saç derisi, makyaj ve göz-dudak kartlarının altında. Dokununca "Hiç sorun değil, haydi teste başlayalım!" yumuşakça açılır; kartın içinde 2–6 soruluk mini test çözülür ve sonuç profile yazılır (kaydetmek için "Profili kaydet").
@@ -108,6 +109,7 @@ manifest.webmanifest   Uygulama adı, ikonlar, görünüm
 sw.js                  Servis çalışanı: önbellek, internetsiz açılış
 icons/                 Ana ekran ikonları (prototipteki "adorn" yazısı)
 dev/                   Prototip, yamalar ve yeniden üretme araçları (bkz. dev/README.md)
+.claude/skills/        Claude Code yetenekleri: hallmark (yeni sayfa tasarımı; MIT, Nutlope/hallmark)
 ```
 
 ## Yayınlama
