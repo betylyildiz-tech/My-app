@@ -15,30 +15,18 @@ p("r49-courses-card", """  function __StreakCard({ onOpen: __o }) {""", """  // 
       children: [
         (0, R.jsx)(`span`, {
           className: `crs-tile`,
+          // Kep alevden ayrılsın diye mavi değil: kartın yazı renginde, düz ve net; yalnız püskül mavi
           children: (0, R.jsxs)(`svg`, {
             viewBox: `0 0 24 24`,
             className: `crs-cap`,
             "aria-hidden": `true`,
             children: [
-              (0, R.jsx)(`defs`, {
-                children: (0, R.jsxs)(`linearGradient`, {
-                  id: `crs-cap-g`,
-                  x1: 0,
-                  y1: 1,
-                  x2: 0,
-                  y2: 0,
-                  children: [
-                    (0, R.jsx)(`stop`, { offset: `0` }),
-                    (0, R.jsx)(`stop`, { offset: `1` }),
-                  ],
-                }),
-              }),
-              (0, R.jsx)(`path`, { className: `crs-cap-base`, d: `M6 11.5V16a6 3 0 0 0 12 0v-4.5z` }),
+              (0, R.jsx)(`path`, { className: `crs-cap-base`, d: `M6.25 13.9V16.4c0 1.5 2.6 2.7 5.75 2.7s5.75-1.2 5.75-2.7v-2.5l-4.5 2.05a3 3 0 0 1-2.5 0z` }),
               (0, R.jsx)(`path`, {
-                fill: `url(#crs-cap-g)`,
+                className: `crs-cap-top`,
                 d: `M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z`,
               }),
-              (0, R.jsx)(`path`, { className: `crs-cap-tassel`, d: `M21.6 10.4V16` }),
+              (0, R.jsx)(`path`, { className: `crs-cap-tassel`, d: `M21.2 12.2V16.6` }),
             ],
           }),
         }),
@@ -88,3 +76,8 @@ p("r49-profile-count-var", """      [g, _] = (0, y.useState)(Math.max(0, h.index
       v = zc(n),
 """, """      [g, _] = (0, y.useState)(Math.max(0, h.indexOf(e))),
 """)
+
+# Baş harf kendi kutusunda: round49.css onu büyük harf yüksekliğine göre tam ortalar
+p("r49-initial", """          style: { width: t, height: t, fontSize: Math.round(t * 0.42) },
+          children: i,""", """          style: { width: t, height: t, fontSize: Math.round(t * 0.42) },
+          children: i && (0, R.jsx)(`b`, { children: i }),""")

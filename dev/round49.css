@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · scope: menüde Kurslar kartı, profil düğmesi, yazma çubuğunda mikrofon · palette/fonts: prototipten korunur · v1.0.0 */
-/* critique: Kurslar, seri kartının kardeşi: aynı kart, aynı kutu, aynı mavi; daha alçak, tek kelime ve ok. */
+/* critique: Kurslar, seri kartının kardeşi: aynı kart ve aynı genişlikte kutu, alevle aynı eksen. Kep mavi değil yazı renginde ki alevle karışmasın. */
 
 /* ---------------------------------------------------------------- menü: seri + Kurslar */
 :root:root:root:root .escalator-glow {
@@ -21,7 +21,7 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   padding: 8px 20px 8px 8px;
   border: 1px solid var(--r28-dot);
   border-radius: 28px;
@@ -37,20 +37,19 @@
 :root:root:root:root:root .escalator-glow > button.crs-card:active { transform: scale(0.985); }
 :root:root:root:root:root .escalator-glow > button.crs-card:focus-visible { outline: 2px solid var(--r28-blue-2); outline-offset: 3px; }
 .crs-tile {
-  flex: none;
+  /* seri kartındaki alev kutusuyla aynı sütun (%30): alev ve kep aynı eksende, yazılar aynı hizada başlar */
+  flex: 0 0 calc((100% + 12px) * 0.3); /* 12px: kartların sağ iç boşluk farkı */
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 56px;
+  height: 64px;
   border-radius: 20px;
   background: var(--r28-tile);
 }
-.crs-cap { width: 38px; height: 38px; filter: drop-shadow(0 0 10px var(--r28-blue-glow)); }
-.crs-cap stop:first-child { stop-color: var(--r28-blue-1); }
-.crs-cap stop:last-child { stop-color: var(--r28-blue-2); }
-.crs-cap-base { fill: var(--r28-blue-1); opacity: 0.72; }
-.crs-cap-tassel { fill: none; stroke: var(--r28-blue-2); stroke-width: 1.5; stroke-linecap: round; }
-.crs-card strong { flex: 1; min-width: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
+.crs-cap { width: 44px; height: 44px; }
+.crs-cap-top { fill: var(--r28-ink); }
+.crs-cap-base { fill: var(--r28-ink); opacity: 0.55; }
+.crs-cap-tassel { fill: none; stroke: var(--r28-blue-1); stroke-width: 1.7; stroke-linecap: round; }
+.crs-card strong { flex: 1; padding-inline-start: 4px; min-width: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
 .crs-card > svg { flex: none; width: 20px; height: 20px; color: var(--r28-mute); }
 [dir="rtl"] .crs-card { direction: rtl; padding: 8px 8px 8px 20px !important; }
 [dir="rtl"] .crs-card > svg { transform: scaleX(-1); }
@@ -58,6 +57,10 @@
 /* ---------------------------------------------------------------- profil düğmesi: yalnızca ad, dikeyde ortada */
 :root:root:root:root .escalator-profile { padding-inline-end: 20px; }
 :root:root:root:root .escalator-profile > span:last-child { font-size: 1rem; line-height: 1.25; }
+
+/* Baş harf: satır kutusuna değil harfin kendisine göre ortalı (yazı tipinden bağımsız) */
+:root:root:root:root .profile-avatar.has-initial { display: grid; place-items: center; line-height: 1; letter-spacing: 0; }
+.profile-avatar.has-initial > b { display: block; font: inherit; line-height: 1; text-box: trim-both cap alphabetic; }
 
 /* ---------------------------------------------------------------- yazma çubuğu: mikrofon gönder düğmesiyle aynı hizada
    (düğme 32 px, gönder düğmesi 36 + 2×2 px idi; alta yaslandıkları için mikrofon 4 px aşağıda kalıyordu) */
