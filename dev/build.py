@@ -1,6 +1,8 @@
 # index.html üretir: prototip HTML + yamalanmış JS + CSS ekleri + PWA etiketleri.
 # Kullanım: python3 build.py <prototip.html> <app.patched.js> <additions.css> <pwa-head.html> <çıktı.html>
-import subprocess, sys, os
+import re, subprocess, sys, os
+
+from recolor import recolor
 
 proto, js_path, css_add, head_add, out = sys.argv[1:6]
 html = open(proto, encoding="utf-8").read()
@@ -23,5 +25,8 @@ html = html[:st] + "\n" + add_min + html[st:]
 anchor = '<meta name="description" content="Your personal beauty companion for connected skincare, makeup and haircare routines." />'
 assert html.count(anchor) == 1
 html = html.replace(anchor, anchor + open(head_add, encoding="utf-8").read(), 1)
+# 50. tur: kahve/bej arayüz renkleri soğuk nötre döner (bkz. recolor.py)
+i0 = html.index("<body>")
+html = re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m[1] + recolor(m[2]) + m[3], html[:i0], flags=re.S) + html[i0:]
 open(out, "w", encoding="utf-8").write(html)
 print(out, round(len(html.encode()) / 1024), "KB")

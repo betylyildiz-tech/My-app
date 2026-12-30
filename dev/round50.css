@@ -1,0 +1,118 @@
+/* Hallmark · shape: app screen · scope: bütün uygulamanın renkleri · palette/fonts: kahve ve bej çıktı, düzen prototipten korunur · v1.0.0 */
+/* critique: kahve/bej, canlı mavi ve kuzey ışığının yanında yabancı duruyordu. Zemin "Kar" (recolor.py), menü + kurslar + seri "Granit",
+   Premium "Buz", sohbet balonu ise Granit ile Gece gökyüzünün açık tonu. Alev, kredi taşı ve Kurslar kartı değişmedi. */
+
+:root {
+  --r50-buz: linear-gradient(135deg, #14304c, #3f6288);
+  --r50-buz-ink: #14304c;
+  --r50-sohbet: #e5e8f4;
+  --r50-sohbet-ink: #232a45;
+}
+:root[data-theme="dark"] {
+  --r50-buz: linear-gradient(135deg, #1b3a59, #41658c);
+  --r50-sohbet: #c9cfe6;
+  --r50-sohbet-ink: #171c33;
+  --r31-chat: var(--r50-sohbet);
+  --r31-chat-ink: var(--r50-sohbet-ink);
+}
+
+/* ---------------------------------------------------------------- sohbet: açık granit + gece gökyüzü */
+:root:root:root:root:root:root .user-bubble,
+:root:root:root:root:root:root .user-bubble * { color: var(--r50-sohbet-ink); }
+:root:root:root:root:root:root .user-bubble { background: var(--r50-sohbet); }
+
+/* ---------------------------------------------------------------- Granit: menü, kurslar, seri */
+:root:root:root:root:root :is(.escalator-panel, .stk-page, .dialog-content:has(.courses, .lessons, .lesson)) {
+  --ink: #1b2229;
+  --ink-2: #4d5761;
+  --ink-3: #626d77;
+  --foreground: #1b2229;
+  --muted-foreground: #4d5761;
+  --grouped: #edf0f3;
+  --sunk: #edf0f3;
+  --line: rgb(58 74 90 / 0.14);
+  --border: rgb(58 74 90 / 0.14);
+  --fill: rgb(96 114 132 / 0.13);
+  --fill-2: rgb(96 114 132 / 0.2);
+  --tint: #2b3741;
+  --primary: #2b3741;
+  --accent-ink: #2b3741;
+  color: var(--ink);
+}
+:root[data-theme="dark"]:root:root:root:root :is(.escalator-panel, .stk-page, .dialog-content:has(.courses, .lessons, .lesson)) {
+  --ink: #eef1f4;
+  --ink-2: #aeb8c1;
+  --ink-3: #838e98;
+  --foreground: #eef1f4;
+  --muted-foreground: #aeb8c1;
+  --paper: #0f1316;
+  --surface: #1c2227;
+  --card: #1c2227;
+  --grouped: #0f1316;
+  --sunk: #1c2227;
+  --line: rgb(214 228 240 / 0.12);
+  --border: rgb(214 228 240 / 0.12);
+  --fill: rgb(178 196 212 / 0.15);
+  --fill-2: rgb(178 196 212 / 0.23);
+  --tint: #d5dde4;
+  --primary: #d5dde4;
+  --accent-ink: #d5dde4;
+}
+:root:root:root:root:root .escalator-panel { background: rgb(238 241 244 / 0.86); }
+:root[data-theme="dark"]:root:root:root:root .escalator-panel { background: rgb(20 25 29 / 0.88); }
+:root:root:root:root:root .dialog-content:has(.courses, .lessons, .lesson) { background: var(--grouped); }
+:root:root:root:root:root .stk-page { background: #f6f8f9; }
+:root[data-theme="dark"]:root:root:root:root .stk-page { background: #0f1316; }
+
+/* Seri kartı sade: gökyüzü yalnızca Kurslar'da */
+:root:root:root:root .escalator-glow {
+  --r49-tile: #eff2f5;
+  --r28-card: #fff;
+  --r28-ink: #252c34;
+  --r28-mute: #5f6973;
+  --r28-tile: #eff2f5;
+  --r28-dot: #d9dfe5;
+  --r28-bar-core: linear-gradient(90deg, #4a90dc, #8ac4fa);
+  --r28-shadow: rgb(40 58 76 / 0.24);
+  --r49-tick: #3b80d2;
+}
+:root[data-theme="dark"]:root:root:root .escalator-glow {
+  --r49-tile: rgb(214 228 240 / 0.08);
+  --r28-card: #1a2025;
+  --r28-ink: rgb(255 255 255 / 0.96);
+  --r28-mute: #a3adb7;
+  --r28-tile: rgb(214 228 240 / 0.08);
+  --r28-dot: rgb(214 228 240 / 0.14);
+  --r28-bar-halo: rgb(74 144 220 / 0.45);
+  --r28-shadow: rgb(0 0 0 / 0.5);
+}
+:root:root:root:root .escalator-glow .stk-tile { color: var(--r28-ink); }
+:root .streak-flame:not(.is-lit) {
+  --flame-1: #7c8894;
+  --flame-2: #9ba6b1;
+  --flame-3: #c5cdd5;
+  --flame-core-1: #dbe1e6;
+  --flame-core-2: #eef1f4;
+}
+:root:root:root:root:root .escalator-panel .profile-avatar.has-initial { background: #dfe5ea; color: #2b3741; }
+:root[data-theme="dark"]:root:root:root:root .escalator-panel .profile-avatar.has-initial { background: #2c353d; color: #e6ebef; }
+
+/* ---------------------------------------------------------------- Buz: Premium */
+:root:root:root:root:root .credits-premium {
+  background: var(--r50-buz);
+  color: #f3f8fd;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 22px 50px -24px rgb(20 48 76 / 0.8);
+}
+:root:root:root:root:root .credits-premium small { opacity: 0.86; }
+:root:root:root:root:root .credits-premium svg { color: var(--r50-buz-ink); }
+:root:root:root:root:root .credits-sheet:has(.credits-plan) { background: linear-gradient(180deg, #dfebf8, #f7fbff 62%); }
+:root[data-theme="dark"]:root:root:root:root .credits-sheet:has(.credits-plan) { background: linear-gradient(180deg, #15293e, #0b131c 68%); }
+:root:root:root:root:root .credits-plan :is(.wordmark, .credits-price) { color: var(--r50-buz-ink); }
+:root[data-theme="dark"]:root:root:root:root .credits-plan :is(.wordmark, .credits-price) { color: #eaf3fc; }
+:root:root:root:root:root:not([data-premium="true"]) :is(.credits-subscribe, .premium-go) { background: var(--r50-buz); color: #f3f8fd; }
+:root:root:root:root:root .credits-plan li svg,
+:root:root:root:root:root .credits-plan li::before,
+:root:root:root:root:root .credits-reward { color: #2559a0; }
+:root[data-theme="dark"]:root:root:root:root .credits-plan li svg,
+:root[data-theme="dark"]:root:root:root:root .credits-plan li::before,
+:root[data-theme="dark"]:root:root:root:root .credits-reward { color: #8ac4fa; }
