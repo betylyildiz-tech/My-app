@@ -62,10 +62,6 @@ class H(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', KAPI), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 if UDID != 'yerel':
-    for i in range(2):  # kredi taşının çizilme biçimleri (karşılaştırma)
-        subprocess.run(['xcrun', 'simctl', 'openurl', UDID, f'http://localhost:{KAPI}/ios-app/test/tas.html?{i}'], timeout=180)
-        time.sleep(15)
-        cek(f'tas-{i}')
     subprocess.run(['xcrun', 'simctl', 'openurl', UDID, f'http://localhost:{KAPI}/deneme.html'], timeout=180)
 son = time.time() + 600
 while time.time() < son and not durum['bitti']:

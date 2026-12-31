@@ -587,3 +587,11 @@ p("r53-opin-dayanak", """            I(
 p("r53-ders-urun", """__inf ? { ...n, "Skin type": __inf } : n, p, 3, a, {
             kinds: __vit ? [`Concealer`, `Foundation`] : [],""", """__inf ? { ...n, "Skin type": __inf } : n, p, 3, __q ? __q.src.ask : a, {
             kinds: __q ? __q.kinds : __vit ? [`Concealer`, `Foundation`] : [],""")
+
+# Kredi taşı: iPhone Safari, sayfa yenilenince stil dosyasındaki satır içi görseli bazen hiç çizmiyor.
+# Aynı görsel öğenin kendi üzerinde verilince çiziliyor (simülatörde karşılaştırıldı).
+import base64 as _b64
+_tas = _b64.b64encode(open("tas.webp", "rb").read()).decode()
+p("r53-tas", """  function __Coin({ size: e = 18 }) {""", """  var __coinImg = `url("data:image/webp;base64,""" + _tas + """")`;
+  function __Coin({ size: e = 18 }) {""")
+p("r53-tas-stil", """      style: { "--coin": `${e}px` },""", """      style: { "--coin": `${e}px`, backgroundImage: __coinImg },""")
