@@ -41,7 +41,7 @@
       const iz = []; for (const t of [0, 200, 700, 1200]) { await bekle(t); iz.push(orta().join(',')); }
       const acik = ($('.plan.is-on') || { dataset: {} }).dataset.plan;
       await sonuc(`Premium Plus ile açılır (${i + 1})`, acik === 'plus' && Math.abs(orta()[1]) <= 3, iz.join(' | ') + ' ' + acik);
-      if (i === 0) { await cubuk('Premium', 'rgb(216, 231, 246)'); await ekran('3-premium'); await dokun('.credits-head button', 1500); await ekran('3b-premiumdan-geri'); await dokun('.credits-premium', 1200); await dokun('.credits-head button:last-child', 2200); await ekran('3c-premium-kapandi'); }
+      if (i === 0) { await cubuk('Premium', 'rgb(216, 231, 246)'); await ekran('3-premium'); await dokun('.credits-head button', 1500); await cubuk('Premium\'dan krediye', 'rgb(156, 157, 158)'); await ekran('3b-premiumdan-geri'); await dokun('.credits-premium', 1200); await dokun('.credits-head button:last-child', 2200); await ekran('3c-premium-kapandi'); }
     }),
     async () => {
       await dokun('.header-orb, .menu-btn, [aria-label^="Güzellik alan"]'); await ekran('4-menu');

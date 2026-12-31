@@ -47,20 +47,23 @@ p("r55-premium-iz", """      [o, s] = (0, y.useState)(t),
       [c, l] = (0, y.useState)(15),""", """      [o, s] = (0, y.useState)(t),
       __plan = (0, y.useRef)(!1),
       [c, l] = (0, y.useState)(15),""")
-p("r55-premium-kapat", """      [__invNote, __setInvNote] = (0, y.useState)(null),""", """      __kapat = (0, y.useEffect)(
+p("r55-premium-kat", """      [__invNote, __setInvNote] = (0, y.useState)(null),""", """      __kat = (0, y.useEffect)(() => {
+        if (o === `premium`) __plan.current = !0;
+        else if (!__plan.current) return;
+        let e = __durumKat(o === `premium` ? `is-plan` : `is-kredi`);
+        return () => e.remove();
+      }, [o]),
+      __kapat = (0, y.useEffect)(
         () => () => {
           if (!__plan.current) return;
-          let e = document.createElement(`i`);
-          (e.className = `durum-serit is-sayfa`), e.setAttribute(`aria-hidden`, `true`), document.body.append(e);
+          let e = __durumKat(`is-sayfa`);
           window.setTimeout(() => e.remove(), 1200);
         },
         [],
       ),
       [__invNote, __setInvNote] = (0, y.useState)(null),""")
-p("r55-premium", """        className: `credits-sheet`,
-        children: [
-          (0, R.jsxs)(`div`, {""", """        className: `credits-sheet`,
-        children: [
-          (o === `premium` && (__plan.current = !0), __plan.current) &&
-            (0, R.jsx)(`i`, { className: `durum-serit ${o === `premium` ? `is-plan` : `is-kredi`}`, "aria-hidden": !0 }, o),
-          (0, R.jsxs)(`div`, {""")
+p("r55-kat", """  function __durumRenk() {""", """  function __durumKat(e) {
+    let t = document.createElement(`i`);
+    return (t.className = `durum-serit ` + e), t.setAttribute(`aria-hidden`, `true`), document.body.append(t), t;
+  }
+  function __durumRenk() {""")
