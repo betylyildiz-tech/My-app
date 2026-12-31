@@ -16,7 +16,10 @@
 @media (max-width: 699.98px) {
   :root:root .credits-overlay:has(.credits-plan) { background: var(--p-ust); }
   :root:root:root:root:root:root:root .credits-sheet:has(.credits-plan) { background: linear-gradient(var(--p-ust), transparent 90px), var(--p-zemin); border: 0; box-shadow: none; }
-  .credits-sheet:has(.credits-plan) > .durum-serit { display: block; position: fixed; inset: 0 0 auto; height: 6px; z-index: 0; background-color: var(--p-ust); }
+  .durum-serit { display: block; position: fixed; inset: 0 0 auto; height: 6px; z-index: 0; pointer-events: none; background-color: var(--durum); }
+  .durum-serit.is-plan { background-color: var(--p-ust); }
+  .durum-serit.is-kredi { background-color: #9c9d9e; }
+  :root[data-theme="dark"] .durum-serit.is-kredi { background-color: #0b0c0c; }
   :root { --p-ust: #d8e7f6; }
   :root[data-theme="dark"] { --p-ust: #101a24; }
 }

@@ -33,10 +33,34 @@ p("r55-durum", """  var __thMetaT = 0;""", """  var __thMetaT = 0;
     new MutationObserver(t).observe(document.documentElement, { subtree: !0, childList: !0, attributes: !0, attributeFilter: [`data-theme`, `data-state`] });
   }""")
 
-# Kredi penceresinden Premium'a geçince Safari çubukta eski karartmayı tutuyor; en üste yeni bir katman gelince rengi yeniden okur.
+p("r55-tema", """          let t = __thColor();
+          t &&
+            document.querySelectorAll(`meta[name="theme-color"]`).forEach((e) => {
+              e.content = t;
+            });
+        }, 600));""", """          __durumRenk();
+        }, 600));""")
+
+# Safari çubuğun rengini, en üstteki sabit katman değişmedikçe yeniden okumuyor (simülatörde görüldü).
+# Bu yüzden Premium'a girince, kredilere dönünce ve pencere kapanınca en üste o ekranın renginde yeni bir ince katman gelir.
+p("r55-premium-iz", """      [o, s] = (0, y.useState)(t),
+      [c, l] = (0, y.useState)(15),""", """      [o, s] = (0, y.useState)(t),
+      __plan = (0, y.useRef)(!1),
+      [c, l] = (0, y.useState)(15),""")
+p("r55-premium-kapat", """      [__invNote, __setInvNote] = (0, y.useState)(null),""", """      __kapat = (0, y.useEffect)(
+        () => () => {
+          if (!__plan.current) return;
+          let e = document.createElement(`i`);
+          (e.className = `durum-serit is-sayfa`), e.setAttribute(`aria-hidden`, `true`), document.body.append(e);
+          window.setTimeout(() => e.remove(), 1200);
+        },
+        [],
+      ),
+      [__invNote, __setInvNote] = (0, y.useState)(null),""")
 p("r55-premium", """        className: `credits-sheet`,
         children: [
           (0, R.jsxs)(`div`, {""", """        className: `credits-sheet`,
         children: [
-          o !== `main` && (0, R.jsx)(`i`, { className: `durum-serit`, "aria-hidden": !0 }),
+          (o === `premium` && (__plan.current = !0), __plan.current) &&
+            (0, R.jsx)(`i`, { className: `durum-serit ${o === `premium` ? `is-plan` : `is-kredi`}`, "aria-hidden": !0 }, o),
           (0, R.jsxs)(`div`, {""")
