@@ -330,3 +330,14 @@ p("r56-cilt", """          why: e.why,
           shade: i ? `${i} (${h})` : h,""")
 p("r56-aqua", """    { brand: `Glossier`, name: `Perfecting Skin Tint`,""", """    { brand: `Dr. Althea`, name: `Aqua Marine Watery Cream`, kind: `Moisturizer`, category: `Skincare`, tier: `Mid-range`, skin: [`Oily`, `Combination`, `Normal`], why: `Water-based and airy; it sinks in without a greasy feel.` },
     { brand: `Glossier`, name: `Perfecting Skin Tint`,""")
+
+# Marka adı ve logolar yalnızca ürünü tanıtmak için
+p("r56-marka", """                                            `To show product photos, Adorn looks up the brand and name of products in your bag on Open Beauty Facts. Photos: Open Beauty Facts contributors, CC BY-SA.`,
+                                          ),
+""", """                                            `To show product photos, Adorn looks up the brand and name of products in your bag on Open Beauty Facts. Photos: Open Beauty Facts contributors, CC BY-SA.`,
+                                          ),
+                                          ` `,
+                                          I(
+                                            `Brand names, logos and packaging belong to their owners and are shown only to identify the product. Adorn isn’t affiliated with these brands.`,
+                                          ),
+""")
