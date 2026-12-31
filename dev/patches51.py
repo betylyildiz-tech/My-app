@@ -179,3 +179,6 @@ p("51-metal", "(document.documentElement.dataset.gold = String(i.isPremium)),", 
 p("51-metal-sil", "delete document.documentElement.dataset.gold;", "delete document.documentElement.dataset.gold, delete document.documentElement.dataset.plan;")
 # Üyede cevap sınırsız: üst çubuktaki kredi taşı ve sayısı görünmez
 p("51-tas", "                  (0, R.jsx)(__CoinChip, { onOpen: () => __cro({}) }),", "                  !r && (0, R.jsx)(__CoinChip, { onOpen: () => __cro({}) }),")
+p("51-tas-tur", """        [`.header-tray-handle`, `More`, `Chat history and adding products are tucked in here.`],
+      ],""", """        [`.header-tray-handle`, `More`, `Chat history and adding products are tucked in here.`],
+      ].filter(([e]) => e !== `.coin-chip` || !__adornPremium),""")
