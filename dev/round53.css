@@ -21,6 +21,6 @@
 :root:root body:has(.onboarding)::before { display: none; }
 :root:root body:has(.glow-page)::before { display: none; }
 @supports (animation-timeline: scroll()) {
-  :root:root body::before { animation: r53-durum linear both; animation-timeline: scroll(root); animation-range: 0 36px; }
+  :root:root body::before { opacity: 0; animation: r53-durum linear both; animation-timeline: scroll(root); animation-range: 0 36px; }
   @keyframes r53-durum { from { opacity: 0; } to { opacity: 1; } }
 }
