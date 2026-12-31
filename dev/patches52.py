@@ -84,21 +84,23 @@ p("r52-gift", """  function __CoinChip({ onOpen: e }) {
     let t = __crGet();
     return __crSave({ ...t, bal: t.bal + __GIFT, bn: (t.bn || 0) + __GIFT }), !0;
   }
-  // Her elmas bir öncekinden bölünür: [x, y, hangisinden, ne zaman (ms)]. On ikisi birlikte bir elmas biçimi verir.
+  // Elmaslar boşlukta birden belirir, sonra düşüp üst üste yığılır:
+  // [yığındaki x, y, eğim, belirdiği x, y, ne zaman (ms)]. Yığın alttan yukarı kurulur.
   var __GEMS = [
-    [-0.5, 0, 0, 0],
-    [0.5, 0, 0, 520],
-    [0, -1, 0, 1020],
-    [0, 1, 1, 1140],
-    [-1.5, 0, 0, 1600],
-    [1.5, 0, 1, 1700],
-    [-1, -1, 2, 1800],
-    [1, 1, 3, 1900],
-    [1, -1, 2, 2300],
-    [-1, 1, 3, 2390],
-    [0, -2, 2, 2480],
-    [0, 2, 3, 2570],
-  ];
+      [-4, 88, 6, -20, -70, 0],
+      [-46, 92, -34, -112, -30, 190],
+      [42, 90, 28, 104, -58, 370],
+      [-82, 100, -66, -66, -104, 540],
+      [80, 99, 62, 60, -112, 700],
+      [-26, 62, -16, -132, -84, 850],
+      [22, 60, 18, 128, -14, 990],
+      [-58, 66, -44, -84, 4, 1120],
+      [57, 64, 42, 22, -28, 1240],
+      [-4, 34, -5, 84, -92, 1350],
+      [31, 32, 25, -44, -36, 1450],
+      [-32, 34, -24, 4, -116, 1540],
+    ],
+    __GEM_LAND = 520;
   function __Gift({ onClose: e }) {
     let [t, n] = (0, y.useState)(`ask`),
       [r, i] = (0, y.useState)(0),
@@ -120,20 +122,22 @@ p("r52-gift", """  function __CoinChip({ onOpen: e }) {
           t = [...(o.current?.querySelectorAll(`.gift-gem`) || [])];
         if (!e || !e.width || !t.length || !t[0].animate) return d();
         n(`fly`),
-          t.forEach((t, n) => {
+          // Yığın üstten başlayarak dağılır
+          t.reverse().forEach((t, n) => {
             let r = t.getBoundingClientRect(),
-              i = getComputedStyle(t).transform,
+              i = new DOMMatrix(getComputedStyle(t).transform),
               s = e.left + e.width / 2 - r.left - r.width / 2,
               c = e.top + e.height / 2 - r.top - r.height / 2,
-              u = i === `none` ? `` : i,
-              d = Math.max(0.2, e.width / r.width),
+              // Kayma ekran yönünde, küçülme elmasın kendi merkezinde
+              u = (e, t, n) => `matrix(${i.a},${i.b},${i.c},${i.d},${i.e + e},${i.f + t}) scale(${n})`,
+              d = Math.max(0.2, e.width / t.offsetWidth),
               f = n * 55;
             t.animate(
               [
-                { transform: `translate(0px,0px) scale(1) ${u}`, opacity: 1 },
-                { transform: `translate(${s * 0.25 - c * 0.12}px,${c * 0.45}px) scale(${(1 + d) / 2}) ${u}`, opacity: 1, offset: 0.5 },
-                { transform: `translate(${s}px,${c}px) scale(${d}) ${u}`, opacity: 1, offset: 0.94 },
-                { transform: `translate(${s}px,${c}px) scale(${d}) ${u}`, opacity: 0 },
+                { transform: u(0, 0, 1), opacity: 1 },
+                { transform: u(s * 0.25 - c * 0.12, c * 0.45, (1 + d) / 2), opacity: 1, offset: 0.5 },
+                { transform: u(s, c, d), opacity: 1, offset: 0.94 },
+                { transform: u(s, c, d), opacity: 0 },
               ],
               { duration: 620, delay: f, easing: `cubic-bezier(.5,0,.3,1)`, fill: `both` },
             ),
@@ -159,10 +163,10 @@ p("r52-gift", """  function __CoinChip({ onOpen: e }) {
         __GEMS.forEach((e, t) =>
           l(() => {
             i(t + 1), to(t === __GEMS.length - 1 ? `success` : `tap`);
-          }, 160 + e[3]),
+          }, 260 + e[5] + __GEM_LAND),
         );
         // Sayı son değerinde bir an durur
-        l(f, 160 + 2570 + 1250);
+        l(f, 260 + 1540 + __GEM_LAND + 1300);
       };
     (0, y.useEffect)(() => {
       let e = document.activeElement,
@@ -200,17 +204,26 @@ p("r52-gift", """  function __CoinChip({ onOpen: e }) {
             children: [
               (0, R.jsx)(`span`, { className: `gift-glow`, style: { "--p": r / __GEMS.length } }),
               h && t === `go` && (0, R.jsx)(`span`, { className: `gift-ring` }),
-              __GEMS.slice(0, Math.max(1, r)).map((e, t) =>
-                (0, R.jsx)(
-                  `span`,
-                  {
-                    className: `gift-gem ${t ? `` : `is-first`}`,
-                    style: { "--x": e[0], "--y": e[1], "--px": __GEMS[e[2]][0], "--py": __GEMS[e[2]][1], "--i": t },
-                    children: (0, R.jsx)(__Coin, { size: 50 }),
-                  },
-                  t,
+              t !== `fly` && (0, R.jsx)(`span`, { className: `gift-big`, children: (0, R.jsx)(__Coin, { size: 136 }) }),
+              t !== `ask` &&
+                __GEMS.map((e, t) =>
+                  (0, R.jsx)(
+                    `span`,
+                    {
+                      className: `gift-gem`,
+                      style: {
+                        "--x": e[0],
+                        "--y": e[1],
+                        "--r": `${e[2]}deg`,
+                        "--px": e[3],
+                        "--py": e[4],
+                        animationDelay: `${260 + e[5]}ms`,
+                      },
+                      children: (0, R.jsx)(__Coin, { size: 58 }),
+                    },
+                    t,
+                  ),
                 ),
-              ),
             ],
           }),
           (0, R.jsxs)(`div`, {

@@ -1,7 +1,6 @@
 /* ===== 52. tur: hoş geldin ödülü ===== */
 .gift {
-  --u: 46px; /* elmaslar arası */
-  --v: 50px;
+  --s: 1px; /* yığın ölçeği */
   position: fixed;
   inset: 0;
   z-index: 95;
@@ -26,7 +25,7 @@
   transition: opacity 0.6s ease 0.15s;
 }
 .gift.is-fly .gift-bg { opacity: 0; }
-.gift-stage { position: relative; flex: 0 0 auto; width: 100%; height: calc(var(--v) * 5 + 10px); pointer-events: none; }
+.gift-stage { position: relative; flex: 0 0 auto; width: 100%; height: calc(var(--s) * 264); pointer-events: none; }
 .gift-glow {
   position: absolute;
   left: 50%;
@@ -51,23 +50,22 @@
   box-shadow: inset 0 0 0 1.5px rgba(138, 196, 250, 0.9);
   animation: gift-ring 0.9s cubic-bezier(0.15, 0.7, 0.3, 1) both;
 }
+.gift-gem, .gift-big { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; }
+/* Ödül alınmadan önceki tek elmas; dokununca ışığa karışır */
+.gift-big { width: 85px; height: 142px; margin: -71px 0 0 -43px; transition: transform 0.24s ease-in, opacity 0.22s ease-in; }
+/* Işık ve halka yığının çevresine iner */
+.gift:not(.is-ask) :is(.gift-glow, .gift-ring) { top: 72%; }
+.gift-glow { transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.9s ease; }
+.gift.is-ask .gift-big .adorn-coin { animation: gift-float 3.6s ease-in-out infinite; }
+.gift.is-go .gift-big { transform: scale(1.35); opacity: 0; }
 .gift-gem {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  display: grid;
-  place-items: center;
-  transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--v)));
-  animation: gift-split 0.62s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+  width: 36px;
+  height: 60px;
+  margin: -30px 0 0 -18px;
+  transform: translate(calc(var(--x) * var(--s)), calc(var(--y) * var(--s))) rotate(var(--r));
+  animation: gift-drop 0.72s linear both;
 }
-/* Uçuş ölçüsü için gerçek boyut: kutu elmas kadar, merkezi sıfır noktasında */
-.gift-gem { width: 32px; height: 52px; margin: -26px 0 0 -16px; }
-.gift-gem.is-first { animation: none; transition: transform 0.62s cubic-bezier(0.3, 1.25, 0.4, 1); }
-.gift.is-ask .gift-gem.is-first { transform: scale(2.7); }
-.gift.is-ask .gift-gem .adorn-coin { animation: gift-float 3.6s ease-in-out infinite; }
-.gift.is-full.is-go .gift-gem .adorn-coin { animation: gift-shine 0.7s ease-out both; animation-delay: calc((var(--y) + 2) * 70ms); }
+.gift.is-full.is-go .gift-gem .adorn-coin { animation: gift-shine 0.6s ease-out both; }
 
 .gift-body { position: relative; width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; transition: opacity 0.3s ease; }
 .gift.is-fly .gift-body, .gift.is-fly .gift-glow { opacity: 0; }
@@ -88,9 +86,14 @@
 .gift-actions > button { width: 100%; min-height: 50px; height: auto; white-space: normal; line-height: 1.25; }
 .gift:not(.is-ask) .gift-actions { opacity: 0; pointer-events: none; }
 
-@keyframes gift-split {
-  from { transform: translate(calc(var(--px) * var(--u)), calc(var(--py) * var(--v))) scale(0.85); }
-  to { transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--v))) scale(1); }
+/* Birden belirir (%0-22), bir an havada kalır, düşer (%72), hafifçe seker ve durur */
+@keyframes gift-drop {
+  0% { transform: translate(calc(var(--px) * var(--s)), calc(var(--py) * var(--s))) scale(0); animation-timing-function: cubic-bezier(0.1, 0.9, 0.3, 1); }
+  14% { transform: translate(calc(var(--px) * var(--s)), calc(var(--py) * var(--s))) scale(1.28); animation-timing-function: ease-out; }
+  26% { transform: translate(calc(var(--px) * var(--s)), calc(var(--py) * var(--s) - 4px)) scale(1); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+  72% { transform: translate(calc(var(--x) * var(--s)), calc(var(--y) * var(--s))) rotate(var(--r)); animation-timing-function: ease-out; }
+  84% { transform: translate(calc(var(--x) * var(--s)), calc(var(--y) * var(--s) - 7px)) rotate(calc(var(--r) * 0.86)); animation-timing-function: ease-in; }
+  100% { transform: translate(calc(var(--x) * var(--s)), calc(var(--y) * var(--s))) rotate(var(--r)); }
 }
 @keyframes gift-float { 50% { transform: translateY(-3px); } }
 @keyframes gift-shine { 40% { transform: scale(1.14); } }
@@ -98,8 +101,8 @@
 @keyframes gift-tick { from { transform: translateY(0.18em); opacity: 0.35; } }
 
 @media (max-height: 620px) {
-  .gift { --u: 38px; --v: 41px; gap: 8px; }
-  .gift-gem .adorn-coin { zoom: 0.82; }
+  .gift { --s: 0.8px; gap: 8px; }
+  .gift-gem .adorn-coin, .gift-big .adorn-coin { zoom: 0.82; }
   .gift-count strong { font-size: 50px; }
   .gift h2 { margin-top: 8px; font-size: 23px; }
   .gift-actions { margin-top: 12px; }
