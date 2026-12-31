@@ -511,3 +511,79 @@ p("r53-ai3", """            r,
             n,
             `Their daily streak is ${__stkCount(__stkRead().days)} days, with ${(__stkRead().done[ru()] || []).length} of today's small steps done. Mention it only when it helps, without pressure.`,
             __adornMk""")
+
+# ---------------------------------------------------------------- üçüncü test turu
+# Ders, seri ve trendden sorulan hazır soru uygulamanın dilinde gider (İngilizce gidiyordu)
+p("r53-ask-dil", """      We(null), window.setTimeout(() => yn(e, !0), 250);""", """      We(null), window.setTimeout(() => yn(I(e), !0), 250);""")
+# "4 Min.." çift nokta: süre kısaltması noktayla bitiyorsa cümlenin noktası eklenmez
+p("r53-cift-nokta", """                                    od(
+                                      Zt.time,
+                                      zt.pace,
+                                      Zt.steps.length,
+                                      Qt.length,
+                                    ),
+                                  ),
+                                  Zt.custom""", """                                    od(
+                                      Zt.time,
+                                      zt.pace,
+                                      Zt.steps.length,
+                                      Qt.length,
+                                    ),
+                                  ).replace(/\\.$/, ``),
+                                  Zt.custom""")
+# Kurs ve trendlerdeki hazır sorular: soru bilindiği için cevap da o dersin kendi (çevrili) içeriğinden gelir.
+# "Hangi ürün" soruları ürün önerir; "nasıl yapılır" soruları ürün satmaya çalışmaz.
+p("r53-ders-bul", """  // Örnek modda anlaşılmayan mesaj: konu, tür ya da bakım sözcüğü yoksa
+  function __lost(a, r, topic) {
+    let t = String(a ?? ``).trim().toLowerCase();
+    return !(""", """  var __askKinds = {
+    "Which moisturiser and SPF should I wear under makeup for my skin type?": [`Sunscreen`, `Moisturizer`],
+    "Which base would you recommend for my skin type, tone and budget?": [`Foundation`, `Tinted moisturizer`],
+    "Which lip shades flatter my undertone?": [`Lipstick`],
+    "Which makeup remover suits my skin?": [`Makeup remover`],
+    "Which berry or oxblood lip suits my undertone, and how do I make it look blurred?": [`Lipstick`],
+  };
+  function __askOf(a) {
+    let t = String(a ?? ``).trim(),
+      n = (e) => e.ask === t || I(e.ask) === t,
+      r = Yl.flatMap((e) => e.lessons).find(n) ?? Sf.find(n);
+    if (!r) return;
+    let i = /^(Which|Should I use) /.test(r.ask) ? (__askKinds[r.ask] ?? __askedKinds(r.ask.toLowerCase())) : [];
+    return { src: r, kinds: i.filter((e) => $u.some((t) => t.kind === e)) };
+  }
+  // Dersin özeti ve bugünkü denemesi görünür; ayrıntısı "Cevabın tamamını oku" arkasında
+  function __askReply(e) {
+    if (e.how) return { text: e.how.map((e) => I(e)).join(` `), more: I(e.what), picks: [] };
+    return {
+      text: [e.summary, e.practice].filter(Boolean).map((e) => I(e)).join(` `),
+      more: (e.sections ?? [])
+        .map((e) => [I(e.heading) + `:`, ...(e.body ? [I(e.body)] : []), ...(e.points ?? []).map((e) => I(e))].join(` `))
+        .join(`\\n\\n`),
+      picks: [],
+    };
+  }
+  // Örnek modda anlaşılmayan mesaj: konu, tür ya da bakım sözcüğü yoksa
+  function __lost(a, r, topic) {
+    if (__askOf(a)) return !1;
+    let t = String(a ?? ``).trim().toLowerCase();
+    return !(""")
+p("r53-ders-cevap", """    // 53: hassas konular her şeyden önce; hazır sorular bu süzgece girmez
+    if (!e.preset) {""", """    let __q = __askOf(a);
+    if (__q && !__q.kinds.length) return __askReply(__q.src);
+    // 53: hassas konular her şeyden önce; hazır sorular bu süzgece girmez
+    if (!e.preset && !__q) {""")
+p("r53-ders-tur", """      __ak = __askedKinds(__lo),
+      __tp = [],""", """      __ak = __q ? __q.kinds : __askedKinds(__lo),
+      __tp = [],""")
+p("r53-ders-rutin", """    let o = Wc(a, e.routines) ?? (e.topic ? Gc(e.topic) : Hc[0]);""", """    let o = __q
+      ? (Hc.find((e) => e.id === (__ak.includes(`Sunscreen`) ? `morning-skincare` : __ak.includes(`Makeup remover`) ? `evening-removal` : `everyday-makeup`)) ?? Hc[2])
+      : (Wc(a, e.routines) ?? (e.topic ? Gc(e.topic) : Hc[0]));""")
+p("r53-opin-dayanak", """            I(
+              `Estimated from widely published customer and expert reviews that Claude learned from, not a live count. Formulas change; check the current ingredient list on the pack.`,
+            ),""", """            __opin(e) &&
+              I(
+                `Estimated from widely published customer and expert reviews that Claude learned from, not a live count. Formulas change; check the current ingredient list on the pack.`,
+              ),""")
+p("r53-ders-urun", """__inf ? { ...n, "Skin type": __inf } : n, p, 3, a, {
+            kinds: __vit ? [`Concealer`, `Foundation`] : [],""", """__inf ? { ...n, "Skin type": __inf } : n, p, 3, __q ? __q.src.ask : a, {
+            kinds: __q ? __q.kinds : __vit ? [`Concealer`, `Foundation`] : [],""")
