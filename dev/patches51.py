@@ -177,3 +177,5 @@ p("51-ayar-not", "I(`€6 a month. Messages don’t use credits.`)", "I(`From {p
 p("51-metal", "(document.documentElement.dataset.gold = String(i.isPremium)),", """(document.documentElement.dataset.gold = String(i.isPremium)),
           i.isPremium && (document.documentElement.dataset.plan = __planId()),""")
 p("51-metal-sil", "delete document.documentElement.dataset.gold;", "delete document.documentElement.dataset.gold, delete document.documentElement.dataset.plan;")
+# Üyede cevap sınırsız: üst çubuktaki kredi taşı ve sayısı görünmez
+p("51-tas", "                  (0, R.jsx)(__CoinChip, { onOpen: () => __cro({}) }),", "                  !r && (0, R.jsx)(__CoinChip, { onOpen: () => __cro({}) }),")
