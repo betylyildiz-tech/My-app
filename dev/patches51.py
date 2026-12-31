@@ -77,10 +77,7 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
                       (0, R.jsxs)(`p`, {
                         className: `plan-name`,
                         children: [
-                          (0, R.jsxs)(`strong`, {
-                            translate: `no`,
-                            children: [(0, R.jsx)(`span`, { className: `plan-mark`, children: `adorn` }), ` `, e.name],
-                          }),
+                          (0, R.jsx)(`strong`, { translate: `no`, children: e.name }),
                           e.pick && (0, R.jsx)(`em`, { children: I(`Adorn’s pick`) }),
                         ],
                       }),
