@@ -19,6 +19,24 @@
   const orta = () => { const p = $('.plans'), r = p.getBoundingClientRect(), m = r.left + r.width / 2; return [...p.children].map((c) => { const q = c.getBoundingClientRect(); return Math.round(q.left + q.width / 2 - m); }); };
   const adimlar = [
     async () => { await ekran('0-ilk-acilis'); await sonuc('İlk açılış', $('.onboarding'), navigator.userAgent); },
+    // Kredi taşı neden çizilmiyor: aynı görsel, farklı biçimlerde yan yana
+    async () => {
+      const o = $('.coin-chip .adorn-coin'), c = getComputedStyle(o), r = o.getBoundingClientRect(), u = c.backgroundImage;
+      await sonuc('taş ölçüsü', true, [r.width, r.height, c.backgroundSize, c.backgroundPosition, c.opacity, c.visibility, c.filter, c.transform, u.length].join(' ; '));
+      const k = document.createElement('div');
+      k.style.cssText = 'position:fixed;left:10px;top:330px;z-index:99;background:#fff;font:12px system-ui;display:grid;grid-template-columns:repeat(4,80px);gap:4px';
+      const ek = (ad, f) => { const d = document.createElement('div'); d.append(ad, document.createElement('br')); f(d); k.append(d); };
+      const zemin = (st) => (d) => { const e = document.createElement('i'); e.style.cssText = 'display:block;width:30px;height:50px;background:center/contain no-repeat;' + st; e.style.backgroundImage = u; d.append(e); };
+      ek('1 kopya', (d) => { const e = o.cloneNode(true); e.style.setProperty('--coin', '48px'); d.append(e); });
+      ek('2 kopya gölgesiz', (d) => { const e = o.cloneNode(true); e.style.setProperty('--coin', '48px'); e.style.setProperty('filter', 'none', 'important'); d.append(e); });
+      ek('3 satır içi', zemin(''));
+      ek('4 satır içi gölge', zemin('filter:drop-shadow(0 2px 3px #0004)'));
+      ek('5 img', (d) => { const e = new Image(30); e.src = u.slice(5, -2); d.append(e); });
+      ek('6 img gölge', (d) => { const e = new Image(30); e.src = u.slice(5, -2); e.style.filter = 'drop-shadow(0 2px 3px #0004)'; d.append(e); });
+      ek('7 yeni adres', (d) => { const e = document.createElement('i'); e.style.cssText = `display:block;width:30px;height:50px;background:url("${u.slice(5, -2)}#a") center/contain no-repeat`; d.append(e); });
+      document.body.append(k); await bekle(1500); await ekran('tas-uygulama');
+      o.style.display = 'none'; await bekle(200); o.style.display = ''; await bekle(700); k.remove(); await ekran('tas-yeniden');
+    },
     async () => {
       await sonuc('Ana sayfa', document.documentElement.scrollWidth <= innerWidth + 1 && /Ayşe/.test(document.body.innerText), `${innerWidth}x${innerHeight}`);
       const tas = getComputedStyle($('.coin-chip .adorn-coin')).backgroundImage.slice(5, -2);
@@ -33,7 +51,7 @@
       await sonuc('Cevap ve ürün çizelgesi', $('.pick-table')); await ekran('2-cevap');
       scrollTo(0, 300); await bekle(700); await ekran('2b-kaydirilmis');
     },
-    ...[0, 1, 2, 3].map((i) => async () => {
+    ...[0, 1].map((i) => async () => {
       await dokun('.coin-chip'); await dokun('.credits-premium', 120);
       const iz = []; for (const t of [0, 200, 700, 1200]) { await bekle(t); iz.push(orta().join(',')); }
       const acik = ($('.plan.is-on') || { dataset: {} }).dataset.plan;

@@ -32,12 +32,14 @@ jobs:
         working-directory: ios-app
         run: npm ci && bash hazirla.sh && npx cap sync ios
       - name: Simülatör için derle
+        if: "!contains(github.event.head_commit.message, '[yalnız safari]')"
         working-directory: ios-app/ios/App
         run: |
           xcodebuild -version
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
       - name: Aç ve görüntüle
+        if: "!contains(github.event.head_commit.message, '[yalnız safari]')"
         run: |
           mkdir -p cikti
           xcrun simctl list devices available | grep iPhone
@@ -56,7 +58,7 @@ jobs:
       - name: Ana akışları gerçek Safari'de dene
         if: always()
         run: |
-          HATA=0; N=0
+          mkdir -p cikti; HATA=0; N=0
           for C in 'iPhone 17 Pro Max' 'iPhone 17e'; do
             D=$(xcrun simctl list devices available | grep -m1 -F "    $C (" | grep -oE '[0-9A-F-]{36}') || { echo "::warning::$C bu makinede yok"; continue; }
             xcrun simctl boot "$D" 2>/dev/null || true; xcrun simctl bootstatus "$D" -b | tail -1
