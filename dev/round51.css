@@ -112,7 +112,7 @@
 .credits-plan .plan ul { flex: 1; margin: 0; padding: 24px 22px 30px; gap: 18px; font-size: 16px; line-height: 21px; color: inherit; }
 .credits-plan .plan li { display: flex; align-items: center; gap: 12px; }
 .credits-plan .plan li::before { content: none; }
-.credits-plan .plan li span { font-weight: 500; }
+.credits-plan .plan li span { font-weight: 500; text-wrap: balance; }
 :root:root:root:root:root:root .credits-plan .plan li svg {
   flex: none;
   width: 26px;
