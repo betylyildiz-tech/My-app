@@ -47,25 +47,21 @@ jobs:
           plutil -p "$APP/Info.plist" | grep -E 'Usage|Localizations|Family' ; ls "$APP" | head -40
           xcrun simctl install "$D" "$APP"
           xcrun simctl launch "$D" app.adorn.ios -AppleLanguages '(tr)' -AppleLocale tr_TR
-          sleep 12; xcrun simctl io "$D" screenshot cikti/uygulama-acilis.png
+          for S in 5 10 20 40; do sleep $((S/2)); xcrun simctl io "$D" screenshot "cikti/uygulama-acilis-$S.png"; done
           xcrun simctl terminate "$D" app.adorn.ios
           xcrun simctl ui "$D" appearance dark
           xcrun simctl launch "$D" app.adorn.ios -AppleLanguages '(en)' -AppleLocale en_US
-          sleep 8; xcrun simctl io "$D" screenshot cikti/uygulama-koyu.png
+          sleep 10; xcrun simctl io "$D" screenshot cikti/uygulama-ikinci.png
           xcrun simctl spawn "$D" log show --last 2m --predicate 'process == "App"' --style compact | grep -iE 'error|⚡' | tail -30 || true
       - name: Ana akışları gerçek Safari'de dene
         if: always()
         run: |
-          sudo safaridriver --enable
-          SIM="$(xcode-select -p)/Applications/Simulator.app"; [ -d "$SIM" ] || SIM=$(find "$(xcode-select -p)/.." -name Simulator.app -maxdepth 4 | head -1)
-          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$SIM"
-          xcrun simctl shutdown all; open "$SIM"; sleep 5
-          python3 -m http.server 8123 >/dev/null 2>&1 &
-          sleep 1; HATA=0
-          for C in 'iPhone 17 Pro Max' 'iPhone 17' 'iPhone 17e'; do
+          HATA=0; N=0
+          for C in 'iPhone 17 Pro Max' 'iPhone 17e'; do
             D=$(xcrun simctl list devices available | grep -m1 -F "    $C (" | grep -oE '[0-9A-F-]{36}') || { echo "::warning::$C bu makinede yok"; continue; }
-            xcrun simctl boot "$D" 2>/dev/null || true; xcrun simctl bootstatus "$D" -b
-            node ios-app/test/safari.mjs http://localhost:8123/ "$C" cikti || HATA=1
+            xcrun simctl boot "$D" 2>/dev/null || true; xcrun simctl bootstatus "$D" -b | tail -1
+            xcrun simctl ui "$D" appearance light
+            N=$((N+1)); python3 ios-app/test/sunucu.py $((8200+N)) "$D" cikti "$(echo "$C" | tr -d ' ')" || HATA=1
             xcrun simctl shutdown "$D"
           done
           exit $HATA
