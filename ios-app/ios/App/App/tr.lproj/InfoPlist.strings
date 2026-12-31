@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Adorn, bir ürünün ya da cildinin fotoğrafını çekip tavsiye alabilmen için kamerayı kullanır.";
+"NSPhotoLibraryUsageDescription" = "Adorn, bir ürüne ya da cildine bakmak için yalnızca seçtiğin fotoğrafı açar.";
+"NSMicrophoneUsageDescription" = "Adorn, sorunu yazmak yerine söyleyebilmen için mikrofonu kullanır.";
+"NSSpeechRecognitionUsageDescription" = "Adorn, sesle sorabilmen için konuşmanı yazıya çevirir.";

@@ -1,0 +1,18 @@
+{
+  "name": "adorn-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adorn'un App Store paketi (Capacitor). Web dosyaları kökten hazirla.sh ile kopyalanır.",
+  "scripts": {
+    "hazirla": "bash hazirla.sh",
+    "sync": "bash hazirla.sh && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/ios": "^8.7.2",
+    "@capacitor/local-notifications": "^8.3.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2"
+  }
+}

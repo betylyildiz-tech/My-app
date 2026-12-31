@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Adorn 使用相机，让你拍摄产品或皮肤并获得建议。";
+"NSPhotoLibraryUsageDescription" = "Adorn 只会打开你选择的照片，用来查看产品或皮肤。";
+"NSMicrophoneUsageDescription" = "Adorn 使用麦克风，让你可以直接说出问题而不用打字。";
+"NSSpeechRecognitionUsageDescription" = "Adorn 将你的语音转换为文字，方便你用声音提问。";

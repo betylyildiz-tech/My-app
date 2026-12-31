@@ -1,0 +1,26 @@
+/* 53. tur — Premium altındaki yenileme bilgisi, ürün çizelgesi başlığı. Renk paleti değişmez. */
+.credits-plan .plan-foot { max-width: 34ch; margin: 14px auto 0; font-size: 12px; line-height: 17px; color: var(--p-yazi); opacity: 0.86; text-wrap: balance; }
+.credits-plan .plan-foot span { display: flex; justify-content: center; gap: 4px; margin-top: 2px; }
+.credits-plan .plan-foot a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* Yalnız ürün adı kalan başlık, satırlarla aynı hizada başlar */
+:root:root:root:root .pick-table.no-fit .pick-table-head { justify-content: start; text-align: start; }
+/* Okunurluk: "Tıbbi tavsiye değildir" 4,5:1; menü çarkındaki soluk başlıklar 3:1'e yakın (yine yarı saydam) */
+:root:root:root:root .med-note-toggle { color: color-mix(in srgb, var(--l-text-3) 78%, var(--foreground)); }
+:root:root:root:root .esc-peek { opacity: calc(0.42 + 0.2 * var(--focus)); }
+/* Seri sayfası kaydırılınca başlık ve kapatma düğmesi üstte kalır */
+:root:root:root .glow-page-head { position: sticky; top: 0; z-index: 6; }
+:root:root:root .glow-page-head::before { content: ""; position: absolute; inset: calc(-14px - env(safe-area-inset-top, 0px)) -40px -14px; z-index: -1; pointer-events: none; background: #f6f8f9; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+:root[data-theme="dark"]:root:root .glow-page-head::before { background: #0f1316; }
+/* Kaydedilsin mi penceresi: uzun dillerde düğmeler taşmaz, alt satıra iner */
+.leave-ask-actions { flex-wrap: wrap; }
+.leave-ask-actions button { max-width: 100%; }
+/* iPhone çentiği: sayfa zemini durum çubuğunun altına kadar uzanır, arada beyaz şerit kalmaz */
+:root:root:root .adorn-app { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); min-height: calc(100dvh - env(safe-area-inset-bottom, 0px)); }
+:root:root body::before { background: color-mix(in oklab, #fafafa 94%, transparent); }
+:root[data-theme="dark"]:root body::before { background: color-mix(in oklab, #000 90%, transparent); }
+:root:root body:has(.onboarding)::before { display: none; }
+:root:root body:has(.glow-page)::before { display: none; }
+@supports (animation-timeline: scroll()) {
+  :root:root body::before { opacity: 0; animation: r53-durum linear both; animation-timeline: scroll(root); animation-range: 0 36px; }
+  @keyframes r53-durum { from { opacity: 0; } to { opacity: 1; } }
+}
