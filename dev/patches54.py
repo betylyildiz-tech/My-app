@@ -41,3 +41,23 @@ p("r54-cevap", """    // 53: hassas konular her şeyden önce; hazır sorular bu
 """, """    __q || e.preset || (a = __trTam(a));
     // 53: hassas konular her şeyden önce; hazır sorular bu süzgece girmez
 """)
+
+# ---------------------------------------------------------------- daha sıcak cevap
+# Tek cümle yerine altı şefkatli cevap; art arda aynısı çıkmaz.
+p("r54-sicak", """      let r = __soft(a, n);
+      if (r) return { text: r.text };""", """      let r = __soft(a, n);
+      if (r && r.key === `low`) {
+        __lowN = (__lowN + 1) % __lowTx.length;
+        return { text: I(__lowTx[__lowN]) };
+      }
+      if (r) return { text: r.text };""")
+p("r54-sicak-metin", """  function __soft(a, n) {""", """  var __lowTx = [
+      `Come, let’s take a breath together first. Some days, looking in the mirror is really hard, and feeling this way is very human. But that voice isn’t the truth about you, it’s just the voice of a tired day.\\n\\nToday, treat yourself the way you’d treat your dearest friend. If they told you this, you’d hug them. You deserve that same kindness.\\n\\nIf this feeling comes often, tell someone you trust or a professional. You don’t have to carry it alone.`,
+      `It can’t have been easy to write that. Thank you for telling me. Seeing yourself this way hurts, and I hear you.\\n\\nI’d like you to know this: your worth doesn’t fit in a mirror or in a single day. When the people who love you look at you, they aren’t looking for flaws, they see you.\\n\\nYou don’t need to change anything right now. If the feeling stays, opening up to someone you love or a professional can help.`,
+      `I’m here, take your time. Looking at yourself this way hurts, and it was brave to say it.\\n\\nWhat you see in the mirror is only a very small part of you. Someone who loves you sees your smile, your voice, the way you care.\\n\\nToday, try to look at yourself through their eyes. If it gets heavy, tell someone you trust or a professional, and don’t carry it alone.`,
+      `Come, let’s slow down a little. Feeling this way doesn’t mean something is wrong with you. Many of us are very hard on ourselves some days.\\n\\nIf someone you love told you what’s going through your mind right now, you’d hold their hand. Today, let that hand be for you.\\n\\nIf this feeling keeps coming back, someone you trust or a professional can walk beside you.`,
+      `Thank you for telling me this. I can hear that it hurts.\\n\\nYou don’t have to feel beautiful today. Your worth was there before the mirror, and it will still be there after today.\\n\\nIf you like, send someone you trust one short line: “Today is a hard day.” If it’s often like this, a professional can be there for you too.`,
+      `Take a breath, I’m here. A day when you don’t like yourself doesn’t make you any less lovable.\\n\\nFor today, put a little distance between you and the mirror, and talk to yourself as you would to your closest friend: gently, without hurry.\\n\\nIf the feeling doesn’t pass, tell someone you love or a professional. Asking for support is a way of caring for yourself too.`,
+    ],
+    __lowN = Math.floor(Math.random() * 6);
+  function __soft(a, n) {""")
