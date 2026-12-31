@@ -1,9 +1,9 @@
 # 51. tur: Premium üç paket (Basic, Plus, Pro). Fiyat ve haklar: Basic 6 €, Plus 12,99 €, Pro 29,99 €.
-# Kartlarda üçer kısa madde yazar: Plus ve Pro limitsiz mesaj, Pro ayrıca profesyonel eğitim. Ödeme hâlâ bağlı değil.
+# Bütün paketler sınırsız cevap; Plus daha zeki, Pro ileri model. Ödeme hâlâ bağlı değil.
 p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, onClose: r, onShare: i }) {", """  var __PLANS = [
-    { id: `basic`, name: `Basic`, price: 6, has: [`Your daily questions never stop halfway`, `Snap a product, see if it suits you`, `Know before you buy, waste no money`] },
-    { id: `plus`, name: `Plus`, price: 12.99, has: [`Ask whenever it crosses your mind, no limit`, `Answers that know your skin, hair and bag`, `Get ready together for work, parties and trips`], pick: !0 },
-    { id: `pro`, name: `Pro`, price: 29.99, has: [`Learn professional makeup at home, step by step`, `Stuck? Send a photo and hear the next step`, `By your side from start to finish, no limit`] },
+    { id: `basic`, name: `Basic`, price: 6, has: [`Unlimited answers`] },
+    { id: `plus`, name: `Plus`, price: 12.99, has: [`Unlimited answers`, `Smarter answers`, `Extended thinking`], pick: !0 },
+    { id: `pro`, name: `Pro`, price: 29.99, has: [`Unlimited answers`, `Advanced AI model`, `Professional assistant`, `Makeup artist`] },
   ];
   function __eur(e) {
     let t = document.documentElement.lang || `en`,
