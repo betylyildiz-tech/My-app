@@ -41,19 +41,43 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
           o = r?.querySelector(`[data-plan="${e}"]`);
         if (!o) return;
         i(e);
-        let s = t && !window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
-        r.scrollBy({ left: a(o) - a(r), behavior: s ? `smooth` : `instant` });
-      };
+        // Göreli kaydırma (scrollBy) yaslama noktasıyla birlikte bazı telefonlarda bir kart ileri atlayabilir; hedef mutlak verilir
+        let s = r.scrollLeft + a(o) - a(r);
+        t && !window.matchMedia(`(prefers-reduced-motion: reduce)`).matches
+          ? r.scrollTo({ left: s, behavior: `smooth` })
+          : (r.scrollLeft = s);
+      },
+      c = (0, y.useRef)(!0);
+    // Sayfa hep Plus ile açılır: kişi dokunana kadar (en çok 1,2 sn) tarayıcı kaydırsa da Plus'a dönülür
     (0, y.useLayoutEffect)(() => {
-      n.current.closest(`.credits-sheet`).scrollTop = 0;
-      o(`plus`, !1);
+      let e = n.current,
+        t = e.closest(`.credits-sheet`),
+        r = () => c.current && Math.abs(a(e.children[1]) - a(e)) > 2 && e.scrollWidth > e.clientWidth + 1 && o(`plus`, !1),
+        i = () => {
+          c.current = !1;
+        },
+        s = [`pointerdown`, `touchstart`, `wheel`, `keydown`];
+      t.scrollTop = 0;
+      e.style.scrollSnapType = `none`;
+      r();
+      s.forEach((e) => t.addEventListener(e, i, { passive: !0 }));
+      let l = [
+        window.setTimeout(() => {
+          r(), (e.style.scrollSnapType = ``), r();
+        }, 60),
+        ...[160, 400, 800, 1200].map((e) => window.setTimeout(r, e)),
+        window.setTimeout(i, 1250),
+      ];
+      return () => {
+        l.forEach((e) => window.clearTimeout(e)), s.forEach((e) => t.removeEventListener(e, i));
+      };
     }, []);
     let s = () => {
       let e = n.current;
       if (!e || e.scrollWidth <= e.clientWidth + 1) return;
       let t = a(e),
         r = [...e.children].sort((e, n) => Math.abs(a(e) - t) - Math.abs(a(n) - t))[0];
-      i(r.dataset.plan);
+      c.current || i(r.dataset.plan);
       // Başlık kaydırmayla birlikte hafifçe kayar, camdaki yansıma canlı görünür
       e.parentElement.style.setProperty(`--kay`, ((a(e.children[1]) - t) / e.clientWidth).toFixed(3));
     };
@@ -112,7 +136,7 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
                     type: `button`,
                     className: `plan-go`,
                     onClick: () => {
-                      o(e.id, !0), t();
+                      (c.current = !1), o(e.id, !0), t();
                     },
                     children: I(`Choose {plan}`, { plan: e.name }),
                   }),
@@ -133,7 +157,9 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
                 type: `button`,
                 translate: `no`,
                 "aria-pressed": r === e.id,
-                onClick: () => o(e.id, !0),
+                onClick: () => {
+                  (c.current = !1), o(e.id, !0);
+                },
                 children: e.name,
               },
               e.id,
