@@ -17,13 +17,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Mac makineleri kısıtlı olduğu için tek işte sırayla; iki sürümden hangisi boşsa sonuç verir
+  # Mac makineleri kısıtlı olduğu için her şey tek işte, sırayla
   dene:
-    strategy:
-      fail-fast: false
-      matrix:
-        mac: [macos-26, macos-15]
-    runs-on: ${{ matrix.mac }}
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -61,6 +57,9 @@ jobs:
         if: always()
         run: |
           sudo safaridriver --enable
+          SIM="$(xcode-select -p)/Applications/Simulator.app"; [ -d "$SIM" ] || SIM=$(find "$(xcode-select -p)/.." -name Simulator.app -maxdepth 4 | head -1)
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$SIM"
+          xcrun simctl shutdown all; open "$SIM"; sleep 5
           python3 -m http.server 8123 >/dev/null 2>&1 &
           sleep 1; HATA=0
           for C in 'iPhone 17 Pro Max' 'iPhone 17' 'iPhone 17e'; do
@@ -70,6 +69,13 @@ jobs:
             xcrun simctl shutdown "$D"
           done
           exit $HATA
+      - name: Küçük görüntüleri günlüğe yaz
+        if: always()
+        run: |
+          for F in cikti/*.png; do
+            sips -s format jpeg -s formatOptions 45 --resampleWidth 420 "$F" --out /tmp/k.jpg >/dev/null
+            echo "GORSEL $(basename "$F") $(base64 -i /tmp/k.jpg | tr -d '\n')"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "sonuc-${{ matrix.mac }}", path: cikti }
+        with: { name: sonuc, path: cikti }
