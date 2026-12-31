@@ -21,6 +21,9 @@
     async () => { await ekran('0-ilk-acilis'); await sonuc('İlk açılış', $('.onboarding'), navigator.userAgent); },
     async () => {
       await sonuc('Ana sayfa', document.documentElement.scrollWidth <= innerWidth + 1 && /Ayşe/.test(document.body.innerText), `${innerWidth}x${innerHeight}`);
+      const tas = getComputedStyle($('.coin-chip .adorn-coin')).backgroundImage.slice(5, -2);
+      const im = new Image(); im.src = tas;
+      await sonuc('Kredi taşı görünür', await im.decode().then(() => im.naturalWidth > 0, () => false), tas.slice(0, 22));
       await ekran('1-ana-sayfa');
       const t = $('.composer textarea');
       await sonuc('Yazı alanı yakınlaştırmaz (16 px+)', parseFloat(getComputedStyle(t).fontSize) >= 16);
