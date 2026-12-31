@@ -1,0 +1,20 @@
+/* 55. tur — iPhone'da durum çubuğu (saat, pil) ile sayfa arasında renk çizgisi kalmaz.
+   Safari durum çubuğunu gövdenin ya da üstteki sabit katmanın düz rengiyle boyar. Bu yüzden
+   --durum her ekranın en üst rengidir ve sayfa zemini üstte bu renkten başlayıp yumuşakça açılır. */
+:root { --durum: #fafafa; }
+:root[data-theme="dark"] { --durum: #080808; }
+:root:has(.onboarding) { --durum: #ffffff; }
+:root[data-theme="dark"]:has(.onboarding) { --durum: #080808; }
+:root:has(.glow-page) { --durum: #f6f8f9; }
+:root[data-theme="dark"]:has(.glow-page) { --durum: #0f1316; }
+:root:root:root:root:root:root, :root:root:root:root:root:root body { background-color: var(--durum); }
+:root:root:root:root .adorn-app { background-image: linear-gradient(var(--durum), transparent 120px), radial-gradient(110% 48% at 85% -12%, var(--r16-glow), transparent 62%); }
+:root:root .onboarding { background-color: var(--durum); }
+:root:root .onboarding::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(150px + env(safe-area-inset-top, 0px)); z-index: 0; pointer-events: none; background: linear-gradient(var(--durum), transparent); }
+/* Telefonda Premium tam sayfadır: arkadaki karartma yerine sayfanın kendi üst rengi */
+@media (max-width: 699.98px) {
+  :root:root .credits-overlay:has(.credits-plan) { background: var(--p-ust); }
+  :root:root:root:root:root:root:root .credits-sheet:has(.credits-plan) { background: linear-gradient(var(--p-ust), transparent 90px), var(--p-zemin); border: 0; box-shadow: none; }
+  :root { --p-ust: #d8e7f6; }
+  :root[data-theme="dark"] { --p-ust: #101a24; }
+}

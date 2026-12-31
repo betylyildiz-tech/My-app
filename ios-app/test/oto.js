@@ -17,13 +17,16 @@
     for (const k in L) localStorage.setItem(k, L[k]);
   };
   const orta = () => { const p = $('.plans'), r = p.getBoundingClientRect(), m = r.left + r.width / 2; return [...p.children].map((c) => { const q = c.getBoundingClientRect(); return Math.round(q.left + q.width / 2 - m); }); };
+  // Durum çubuğu rengi sayfanın üst rengiyle aynı mı (arada şerit kalmasın)
+  const cubuk = async (ad, renk) => { await bekle(700); const r = $('meta[name="theme-color"]').content; await sonuc('Durum çubuğu rengi: ' + ad, r === renk, r); };
   const adimlar = [
-    async () => { await ekran('0-ilk-acilis'); await sonuc('İlk açılış', $('.onboarding'), navigator.userAgent); },
+    async () => { await ekran('0-ilk-acilis'); await sonuc('İlk açılış', $('.onboarding'), navigator.userAgent); await cubuk('karşılama', 'rgb(255, 255, 255)'); },
     async () => {
       await sonuc('Ana sayfa', document.documentElement.scrollWidth <= innerWidth + 1 && /Ayşe/.test(document.body.innerText), `${innerWidth}x${innerHeight}`);
       const tas = getComputedStyle($('.coin-chip .adorn-coin')).backgroundImage.slice(5, -2);
       const im = new Image(); im.src = tas;
       await sonuc('Kredi taşı görünür', await im.decode().then(() => im.naturalWidth > 0, () => false), tas.slice(0, 22));
+      await cubuk('ana sayfa', 'rgb(250, 250, 250)');
       await ekran('1-ana-sayfa');
       const t = $('.composer textarea');
       await sonuc('Yazı alanı yakınlaştırmaz (16 px+)', parseFloat(getComputedStyle(t).fontSize) >= 16);
@@ -38,11 +41,11 @@
       const iz = []; for (const t of [0, 200, 700, 1200]) { await bekle(t); iz.push(orta().join(',')); }
       const acik = ($('.plan.is-on') || { dataset: {} }).dataset.plan;
       await sonuc(`Premium Plus ile açılır (${i + 1})`, acik === 'plus' && Math.abs(orta()[1]) <= 3, iz.join(' | ') + ' ' + acik);
-      if (i === 0) await ekran('3-premium');
+      if (i === 0) { await cubuk('Premium', 'rgb(216, 231, 246)'); await ekran('3-premium'); }
     }),
     async () => {
       await dokun('.header-orb, .menu-btn, [aria-label^="Güzellik alan"]'); await ekran('4-menu');
-      await dokun('.stk-tile, .stk', 1500); await ekran('5-seri');
+      await dokun('.stk-tile, .stk', 1500); await cubuk('seri', 'rgb(246, 248, 249)'); await ekran('5-seri');
       for (let i = 0; i < 3; i++) await dokun('.stkp-task:not(.is-done):not(.is-going)', 1900);
       await bekle(1500);
       const d = Object.values(JSON.parse(localStorage['adorn:streak']).done || {}).map((a) => a.length).join();
@@ -52,7 +55,8 @@
       const k = JSON.parse(localStorage['adorn:credits']).bal;
       await sonuc('Seri ödülü +2 alınır', k === 14, k); await ekran('6-kredi');
     },
-    async () => { await ekran('7-koyu'); await sonuc('Koyu tema açılır', document.documentElement.dataset.theme === 'dark'); },
+    async () => { await ekran('7-koyu'); await sonuc('Koyu tema açılır', document.documentElement.dataset.theme === 'dark'); await cubuk('koyu ana sayfa', 'rgb(8, 8, 8)');
+      await dokun('.coin-chip'); await dokun('.credits-premium', 1500); await cubuk('koyu Premium', 'rgb(16, 26, 36)'); await ekran('8-koyu-premium'); },
   ];
   addEventListener('load', async () => {
     const n = +(sessionStorage.getItem('oto') ?? -1) + 1;
