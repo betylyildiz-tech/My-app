@@ -437,6 +437,9 @@ p("r53-prod", """  function __cfg() {
   function __prod() {
     return __cfg().env === `production`;
   }
+  function __opin(e) {
+    return !__prod() || !!e.source;
+  }
   function __payOn() {
     return !__prod() || (__cfg().payments?.provider || `none`) !== `none`;
   }
@@ -454,6 +457,17 @@ p("r53-prod-prem", """                !p &&
                   (0, R.jsxs)(`button`, {
                     type: `button`,
                     className: `credits-premium`,""")
+# Yayın modunda kaynağı olmayan "diğer kullanıcılar" yüzdeleri gösterilmez (gerçek veri gelince e.source dolar)
+p("r53-opin-head", """        (0, R.jsx)(`h4`, { className: `review-others`,""", """        __opin(e) && (0, R.jsx)(`h4`, { className: `review-others`,""")
+p("r53-opin-sat", """        (0, R.jsxs)(`div`, {
+          className: `review-sat`,""", """        __opin(e) && (0, R.jsxs)(`div`, {
+          className: `review-sat`,""")
+p("r53-opin-bar", """        (0, R.jsxs)(`div`, {
+          className: `review-bar`,""", """        __opin(e) && (0, R.jsxs)(`div`, {
+          className: `review-bar`,""")
+p("r53-opin-why", """        (0, R.jsxs)(`div`, {
+          className: `review-why`,""", """        __opin(e) && (0, R.jsxs)(`div`, {
+          className: `review-why`,""")
 p("r53-prod-row", """                              (0, R.jsx)(__PremiumRow, {}),""", """                              __payOn() && (0, R.jsx)(__PremiumRow, {}),""")
 p("r53-prod-need", """                        ? I(`This message needs {n} credits. Earn more below or go Premium.`, {
                             n: e,
