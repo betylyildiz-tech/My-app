@@ -5,6 +5,14 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
     { id: `plus`, name: `Plus`, price: 12.99, has: [`Unlimited answers`, `Smarter answers`, `Extended thinking`], pick: !0 },
     { id: `pro`, name: `Pro`, price: 29.99, has: [`Unlimited answers`, `Advanced AI model`, `Professional assistant`, `Makeup artist`] },
   ];
+  // Üyenin paketi: Basic gümüş, Plus ve Pro altın görünür. Ödeme bağlanınca bu anahtar yazılacak.
+  function __planId() {
+    try {
+      let e = localStorage.getItem(`adorn:plan`);
+      if (__PLANS.some((t) => t.id === e)) return e;
+    } catch {}
+    return `plus`;
+  }
   function __eur(e) {
     let t = document.documentElement.lang || `en`,
       n = { tr: `de`, ar: `ar-u-nu-latn` }[t] || t,
@@ -69,7 +77,10 @@ p("51-paketler", "  function __Credits({ need: e, start: t = `main`, glow: n, on
                       (0, R.jsxs)(`p`, {
                         className: `plan-name`,
                         children: [
-                          (0, R.jsx)(`strong`, { translate: `no`, children: e.name }),
+                          (0, R.jsxs)(`strong`, {
+                            translate: `no`,
+                            children: [(0, R.jsx)(`span`, { className: `plan-mark`, children: `adorn` }), ` `, e.name],
+                          }),
                           e.pick && (0, R.jsx)(`em`, { children: I(`Adorn’s pick`) }),
                         ],
                       }),
@@ -163,3 +174,6 @@ p("51-etiket", "          ? I(`Unlimited messages`)\n", "          ? I(`Premium 
 p("51-baslik", "children: p ? I(`Unlimited messages`) : I(`Credits`)", "children: p ? I(`Premium is on`) : I(`Credits`)")
 p("51-ayar", "__adornPremium ? I(`Premium is on`) : I(`Unlimited messages`)", "__adornPremium ? I(`Premium is on`) : I(`Choose a plan`)")
 p("51-ayar-not", "I(`€6 a month. Messages don’t use credits.`)", "I(`From {price} a month. Messages don’t use credits.`, { price: __eur(6) })")
+p("51-metal", "(document.documentElement.dataset.gold = String(i.isPremium)),", """(document.documentElement.dataset.gold = String(i.isPremium)),
+          i.isPremium && (document.documentElement.dataset.plan = __planId()),""")
+p("51-metal-sil", "delete document.documentElement.dataset.gold;", "delete document.documentElement.dataset.gold, delete document.documentElement.dataset.plan;")

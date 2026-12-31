@@ -174,6 +174,28 @@
   background: var(--p-dolu);
   color: var(--p-dolu-yazi);
 }
+/* Metal: Basic gümüş, Plus ve Pro altın. Kartta örneği, üye olunca uygulamadaki altın yerleri (adorn yazısı, mesaj çubuğu, hüzme) */
+:root { --gold-altin: #7a5f2c, #a88643, #cfb172, #a88643, #8c6f38; --gold-gumus: #4d5863, #7d8893, #aab4bd, #7d8893, #616c77; --gold-altin-cizgi: #97793f; --gold-gumus-cizgi: #6b7681; }
+:root[data-theme="dark"] { --gold-altin: #b39a68, #dcc593, #fbf0d3, #dcc593, #b79f6c; --gold-gumus: #8b96a1, #c3ccd4, #f8fafc, #c3ccd4, #98a3ad; --gold-altin-cizgi: #dcc593; --gold-gumus-cizgi: #c6cfd7; }
+.plan { --metal: var(--gold-altin); --metal-cizgi: var(--gold-altin-cizgi); }
+.plan[data-plan="basic"] { --metal: var(--gold-gumus); --metal-cizgi: var(--gold-gumus-cizgi); }
+.plan-name strong { white-space: nowrap; }
+.plan-mark {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: transparent;
+  background: linear-gradient(112deg, var(--metal)) 0 0 / 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.plan.is-on .plan-mark { background-position: 70% 0; }
+:root:root:root:root:root:root .credits-plan .plan li svg { stroke: var(--metal-cizgi); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--metal-cizgi) 55%, transparent); }
+:root:root:root:root[data-plan="basic"] { --gold-a: #4d5863; --gold-b: #7d8893; --gold-c: #b4bdc6; --gold-d: #616c77; --gold-line: #8d98a38c; --gold-glow: #8d98a338; }
+:root:root:root:root[data-theme="dark"][data-plan="basic"] { --gold-a: #8b96a1; --gold-b: #c3ccd4; --gold-c: #f8fafc; --gold-d: #98a3ad; --gold-line: #c3ccd480; --gold-glow: #c3ccd429; }
+:root[data-plan="basic"] .adorn-beam::before { background: radial-gradient(ellipse at 50% 100%, rgb(214 224 233 / 0.6), rgb(158 170 182 / 0.24) 45%, transparent 72%); }
+:root[data-plan="basic"] .adorn-beam::after { background: conic-gradient(from var(--adorn-beam-a), transparent 0 62%, rgb(158 170 182 / 0.9) 74%, #fff 80%, rgb(214 224 233 / 0.95) 86%, transparent 96%); }
 @media (min-width: 860px) {
   :root:root:root:root:root:root .credits-sheet:has(.credits-plan) { width: min(1040px, calc(100% - 48px)); height: auto; max-height: calc(100dvh - 32px); padding: 14px 28px 30px; border-radius: 36px; }
   .plans { margin-inline: 0; padding-inline: 0; justify-content: center; overflow: visible; }
@@ -185,8 +207,10 @@
   .credits-plan .plan ul { padding: 14px 18px 16px; gap: 10px; }
   .plan-price b { font-size: 36px; line-height: 42px; }
   .plan-price span { font-size: 24px; }
+  .plan-mark { font-size: 18px; }
+  .plan-name em { padding-inline: 8px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .plan-title, .plan { animation: none; transition: none; }
+  .plan-title, .plan, .plan-mark { animation: none; transition: none; }
   .plan-title { transform: none; }
 }
