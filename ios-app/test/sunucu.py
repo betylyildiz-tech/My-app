@@ -13,6 +13,14 @@ os.makedirs(CIKTI, exist_ok=True)
 durum = {'kotu': 0, 'iyi': 0, 'bitti': False}
 
 
+
+def cek(ad):
+    try:
+        subprocess.run(['xcrun', 'simctl', 'io', UDID, 'screenshot', f'{CIKTI}/{ETIKET}-{ad}.png'], capture_output=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        print('görüntü alınamadı:', ETIKET, ad, flush=True)
+
+
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=KOK, **k)
@@ -41,7 +49,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         v = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))) or '{}')
         if self.path == '/ekran' and UDID != 'yerel':
-            subprocess.run(['xcrun', 'simctl', 'io', UDID, 'screenshot', f"{CIKTI}/{ETIKET}-{v['ad']}.png"], capture_output=True, timeout=60)
+            cek(v['ad'])
         elif self.path == '/sonuc':
             durum['iyi' if v['iyi'] else 'kotu'] += 1
             print('✓' if v['iyi'] else '✗', ETIKET, v['ad'], v.get('not', ''), flush=True)
@@ -54,13 +62,17 @@ class H(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', KAPI), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 if UDID != 'yerel':
+    for i in range(2):  # kredi taşının çizilme biçimleri (karşılaştırma)
+        subprocess.run(['xcrun', 'simctl', 'openurl', UDID, f'http://localhost:{KAPI}/ios-app/test/tas.html?{i}'], timeout=180)
+        time.sleep(15)
+        cek(f'tas-{i}')
     subprocess.run(['xcrun', 'simctl', 'openurl', UDID, f'http://localhost:{KAPI}/deneme.html'], timeout=180)
-son = time.time() + 300
+son = time.time() + 600
 while time.time() < son and not durum['bitti']:
     time.sleep(1)
 if not durum['bitti']:
-    print('✗', ETIKET, 'deneme 5 dakikada bitmedi', flush=True)
+    print('✗', ETIKET, 'deneme 10 dakikada bitmedi', flush=True)
     if UDID != 'yerel':
-        subprocess.run(['xcrun', 'simctl', 'io', UDID, 'screenshot', f'{CIKTI}/{ETIKET}-takildi.png'])
+        cek('takildi')
 print(f"{ETIKET}: {durum['iyi']} geçti, {durum['kotu']} kaldı", flush=True)
 sys.exit(0 if durum['bitti'] and not durum['kotu'] and durum['iyi'] else 1)

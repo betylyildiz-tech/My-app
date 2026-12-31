@@ -4,7 +4,7 @@
   addEventListener('error', (e) => hata.push(e.message));
   addEventListener('unhandledrejection', (e) => hata.push(String(e.reason).slice(0, 200)));
   const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
-  const yolla = (y, v = {}) => fetch('/' + y, { method: 'POST', body: JSON.stringify(v) });
+  const yolla = (y, v = {}) => fetch('/' + y, { method: 'POST', body: JSON.stringify(v) }).catch(() => {});
   const sonuc = (ad, iyi, not = '') => yolla('sonuc', { ad, iyi: !!iyi, not: String(not) });
   const ekran = (ad) => yolla('ekran', { ad });
   const $ = (c) => document.querySelector(c);
