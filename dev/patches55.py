@@ -7,7 +7,9 @@ p("r55-durum", """  var __thMetaT = 0;""", """  var __thMetaT = 0;
         let [t, n, r, i = 1] = (e.match(/[\\d.]+/g) ?? []).map(Number);
         return /^rgb/.test(e) ? [t, n, r, i] : null;
       },
-      t = e(getComputedStyle(document.body).backgroundColor);
+      // --durum doğrudan okunur: gövdenin rengi geçiş sürerken ara değerde olabilir
+      t = getComputedStyle(document.documentElement).getPropertyValue(`--durum`).trim().match(/^#(..)(..)(..)$/);
+    t && (t = [...t.slice(1).map((e) => parseInt(e, 16)), 1]);
     if (!t) return;
     // Karartma katmanı açıkken çubuk da aynı oranda koyulaşır
     for (let n of document.querySelectorAll(`[class*="overlay"], [data-vaul-overlay]`)) {
@@ -30,3 +32,11 @@ p("r55-durum", """  var __thMetaT = 0;""", """  var __thMetaT = 0;
       };
     new MutationObserver(t).observe(document.documentElement, { subtree: !0, childList: !0, attributes: !0, attributeFilter: [`data-theme`, `data-state`] });
   }""")
+
+# Kredi penceresinden Premium'a geçince Safari çubukta eski karartmayı tutuyor; en üste yeni bir katman gelince rengi yeniden okur.
+p("r55-premium", """        className: `credits-sheet`,
+        children: [
+          (0, R.jsxs)(`div`, {""", """        className: `credits-sheet`,
+        children: [
+          o !== `main` && (0, R.jsx)(`i`, { className: `durum-serit`, "aria-hidden": !0 }),
+          (0, R.jsxs)(`div`, {""")
