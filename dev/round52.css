@@ -1,0 +1,114 @@
+/* ===== 52. tur: hoş geldin ödülü ===== */
+.gift {
+  --u: 46px; /* elmaslar arası */
+  --v: 50px;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: max(16px, env(safe-area-inset-top, 0px)) 24px max(20px, env(safe-area-inset-bottom, 0px));
+  color: var(--ink, var(--foreground));
+  text-align: center;
+  outline: none;
+  overflow: hidden;
+}
+.gift-bg {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--paper, var(--card)) 86%, transparent);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  animation: adorn-fade 0.35s ease both;
+  transition: opacity 0.6s ease 0.15s;
+}
+.gift.is-fly .gift-bg { opacity: 0; }
+.gift-stage { position: relative; flex: 0 0 auto; width: 100%; height: calc(var(--v) * 5 + 10px); pointer-events: none; }
+.gift-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(138, 196, 250, 0.5) 0, rgba(138, 196, 250, 0.16) 38%, rgba(138, 196, 250, 0) 68%);
+  opacity: calc(0.35 + 0.65 * var(--p));
+  transform: scale(calc(0.7 + 0.3 * var(--p)));
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gift-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 250px;
+  height: 250px;
+  margin: -125px 0 0 -125px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(138, 196, 250, 0.9);
+  animation: gift-ring 0.9s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+.gift-gem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  display: grid;
+  place-items: center;
+  transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--v)));
+  animation: gift-split 0.62s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+/* Uçuş ölçüsü için gerçek boyut: kutu elmas kadar, merkezi sıfır noktasında */
+.gift-gem { width: 32px; height: 52px; margin: -26px 0 0 -16px; }
+.gift-gem.is-first { animation: none; transition: transform 0.62s cubic-bezier(0.3, 1.25, 0.4, 1); }
+.gift.is-ask .gift-gem.is-first { transform: scale(2.7); }
+.gift.is-ask .gift-gem .adorn-coin { animation: gift-float 3.6s ease-in-out infinite; }
+.gift.is-full.is-go .gift-gem .adorn-coin { animation: gift-shine 0.7s ease-out both; animation-delay: calc((var(--y) + 2) * 70ms); }
+
+.gift-body { position: relative; width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; transition: opacity 0.3s ease; }
+.gift.is-fly .gift-body, .gift.is-fly .gift-glow { opacity: 0; }
+.gift-count { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+.gift-count strong {
+  display: inline-block;
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  animation: gift-tick 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.gift-count span { font-size: 17px; font-weight: 500; color: var(--ink-2, var(--muted-foreground)); }
+.gift h2 { margin: 14px 0 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.gift-sub { margin: 6px 0 0; min-height: 24px; font-size: 17px; line-height: 24px; color: var(--ink-2, var(--muted-foreground)); text-wrap: balance; }
+.gift-actions { display: grid; gap: 6px; width: 100%; margin-top: 20px; transition: opacity 0.25s ease; }
+.gift-actions > button { width: 100%; min-height: 50px; height: auto; white-space: normal; line-height: 1.25; }
+.gift:not(.is-ask) .gift-actions { opacity: 0; pointer-events: none; }
+
+@keyframes gift-split {
+  from { transform: translate(calc(var(--px) * var(--u)), calc(var(--py) * var(--v))) scale(0.85); }
+  to { transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--v))) scale(1); }
+}
+@keyframes gift-float { 50% { transform: translateY(-3px); } }
+@keyframes gift-shine { 40% { transform: scale(1.14); } }
+@keyframes gift-ring { from { transform: scale(0.35); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes gift-tick { from { transform: translateY(0.18em); opacity: 0.35; } }
+
+@media (max-height: 620px) {
+  .gift { --u: 38px; --v: 41px; gap: 8px; }
+  .gift-gem .adorn-coin { zoom: 0.82; }
+  .gift-count strong { font-size: 50px; }
+  .gift h2 { margin-top: 8px; font-size: 23px; }
+  .gift-actions { margin-top: 12px; }
+}
+/* Yan tutulan telefon: elmaslar solda, yazı sağda */
+@media (max-height: 460px) and (orientation: landscape) {
+  .gift { flex-direction: row; }
+  .gift-stage { width: 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift *, .gift .gift-gem .adorn-coin { animation: none !important; transition: none !important; }
+}
