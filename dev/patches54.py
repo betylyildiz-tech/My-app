@@ -61,3 +61,4 @@ p("r54-sicak-metin", """  function __soft(a, n) {""", """  var __lowTx = [
     ],
     __lowN = Math.floor(Math.random() * 6);
   function __soft(a, n) {""")
+p("r54-eski-metin", """      low: `I’m sorry it feels heavy right now. Nothing about you needs fixing before you’re allowed to feel good. Something small can help today: a warm shower, a glass of water, a message to someone who likes you. If the feeling stays, talking to a doctor or someone you trust is a good step.`,""", """      low: ``, // metni __lowTx verir""")
