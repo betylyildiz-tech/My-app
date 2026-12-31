@@ -229,6 +229,7 @@ p("r53-ed-np", """      np = !!x.inferred || ![`Skin type`, """, """      // 53:
       np = !!x.inferred || ![`Skin type`, `Sensitive skin`, """)
 p("r53-ed-sc", """          __al && (t += e.af ? 3 : -1),
 """, """          __al && (t += e.af ? 3 : -1),
+          c === `Dry` && e.dryLip && (t -= 3),
           /Acne/.test(__cn) && (e.kind === `Exfoliant` || e.kind === `Serum`) && (t += 2),
           /[Pp]ores/.test(__cn) && e.kind === `Serum` && (t += 2),
           /Dark spots/.test(__cn) && e.kind === `Sunscreen` && (t += 2),
@@ -244,11 +245,9 @@ p("r53-ed-all", """        .filter((e) => !(x.buy && ok.has(e.kind.toLowerCase()
         );
     // 53: cilt ya da saç tipine uymayan ürün, sorulmadıkça gösterilmez (az ve gerekli olan)
     {
-      let e = all.filter(
-        (e) =>
-          ak.includes(e.kind) ||
+      let i = (e) =>
           !((c && e.skin && !e.skin.includes(c)) || (l && e.hair && !e.hair.includes(l)) || (e.hairColor && !(u && e.hairColor.includes(u)))),
-      );
+        e = all.filter((e) => i(e) || (ak.includes(e.kind) && !all.some((t) => t.kind === e.kind && i(t))));
       e.length && (all = e);
     }
     // 53: kokusuz tercihinde aynı türün kokusuz / alerji testli olanı varsa yalnızca o; hiç yoksa sorulan tür kalır
@@ -257,6 +256,15 @@ p("r53-ed-all", """        .filter((e) => !(x.buy && ok.has(e.kind.toLowerCase()
       e.length && (all = e);
     }
     let d = all""")
+
+p("r53-ed-loop", """      if (f.has(e.kind)) continue;
+      f.add(e.kind);
+""", """      // 53: bir tür sorulduysa yalnızca o türün seçenekleri gelir (ruj sorana allık ve kapatıcı önerilmez)
+      if (ak.length && !x.buy) {
+        if (!ak.includes(e.kind) || p.filter((t) => t.kind === e.kind).length >= Math.ceil(r / ak.length)) continue;
+      } else if (f.has(e.kind)) continue;
+      f.add(e.kind);
+""")
 
 # ---------------------------------------------------------------- sohbet: yeni sohbete eski cevap düşmez, ücretsiz mesajlar, ad
 p("r53-gen", """    let en = (0, y.useRef)(0);
@@ -389,6 +397,7 @@ p("r53-greet", """    (0, y.useEffect)(() => {
         window.clearInterval(n), document.removeEventListener(`visibilitychange`, t);
       };
     }, []);""")
+p("r53-es-topic", """`Pregunta lo que quieras sobre {topic}. Adorn mantiene este chat centrado en ello.`""", """`Adorn mantendrá este chat centrado en este tema.`""")
 p("r53-support", """“Clear everything” gives you a fresh start without losing your credits.`""", """“Clear everything” gives you a fresh start.`""")
 p("r53-sample", """`Without live answers, nothing is sent: Adorn shows built-in sample replies, which don’t use credits.`""", """`Without live answers, nothing is sent: Adorn shows built-in sample replies.`""")
 
@@ -445,6 +454,7 @@ p("r53-prod-prem", """                !p &&
                   (0, R.jsxs)(`button`, {
                     type: `button`,
                     className: `credits-premium`,""")
+p("r53-prod-row", """                              (0, R.jsx)(__PremiumRow, {}),""", """                              __payOn() && (0, R.jsx)(__PremiumRow, {}),""")
 p("r53-prod-need", """                        ? I(`This message needs {n} credits. Earn more below or go Premium.`, {
                             n: e,
                           })""", """                        ? I(
