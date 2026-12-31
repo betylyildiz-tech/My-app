@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Adorn usa la fotocamera per farti fotografare un prodotto o la tua pelle e ricevere consigli.";
+"NSPhotoLibraryUsageDescription" = "Adorn apre solo la foto che scegli, per guardare un prodotto o la tua pelle.";
+"NSMicrophoneUsageDescription" = "Adorn usa il microfono per farti dire la domanda invece di scriverla.";
+"NSSpeechRecognitionUsageDescription" = "Adorn trasforma la tua voce in testo per farti chiedere parlando.";

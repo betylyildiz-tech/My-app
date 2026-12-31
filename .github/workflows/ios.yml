@@ -1,0 +1,77 @@
+name: iPhone derlemesi ve simülatör denemesi
+
+# iOS paketini derler, iPhone simülatöründe açar ve ana akışları gerçek Safari motorunda dener.
+# Yalnızca elle ya da iOS / uygulama dosyaları değişen çalışma dallarında başlar; yayını etkilemez.
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['ios-app/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uygulama:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Paketi hazırla
+        working-directory: ios-app
+        run: npm ci && bash hazirla.sh && npx cap sync ios
+      - name: Simülatör için derle
+        working-directory: ios-app/ios/App
+        run: |
+          xcodebuild -version
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Aç ve görüntüle
+        run: |
+          mkdir -p cikti
+          xcrun simctl list devices available | grep iPhone
+          D=$(xcrun simctl list devices available | grep -m1 'iPhone 17 Pro Max' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$D" && xcrun simctl bootstatus "$D" -b
+          APP=$(find ios-app/ios/App/build/Build/Products -name 'App.app' -maxdepth 2 | head -1)
+          plutil -p "$APP/Info.plist" | grep -E 'Usage|Localizations|Family' ; ls "$APP" | head -40
+          xcrun simctl install "$D" "$APP"
+          xcrun simctl launch "$D" app.adorn.ios -AppleLanguages '(tr)' -AppleLocale tr_TR
+          sleep 12; xcrun simctl io "$D" screenshot cikti/uygulama-acilis.png
+          xcrun simctl terminate "$D" app.adorn.ios
+          xcrun simctl ui "$D" appearance dark
+          xcrun simctl launch "$D" app.adorn.ios -AppleLanguages '(en)' -AppleLocale en_US
+          sleep 8; xcrun simctl io "$D" screenshot cikti/uygulama-koyu.png
+          xcrun simctl spawn "$D" log show --last 2m --predicate 'process == "App"' --style compact | grep -iE 'error|⚡' | tail -30 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: uygulama, path: cikti }
+
+  safari:
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        cihaz: ['iPhone 17 Pro Max', 'iPhone 17', 'iPhone 17e']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Ana akışları dene
+        run: |
+          sudo safaridriver --enable
+          C='${{ matrix.cihaz }}'
+          D=$(xcrun simctl list devices available | grep -m1 -F "    $C (" | grep -oE '[0-9A-F-]{36}') || { xcrun simctl list devices available; exit 1; }
+          xcrun simctl boot "$D" && xcrun simctl bootstatus "$D" -b
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 1; node ios-app/test/safari.mjs http://localhost:8123/ "$C" cikti
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "safari-${{ matrix.cihaz }}", path: cikti }

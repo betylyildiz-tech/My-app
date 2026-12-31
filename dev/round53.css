@@ -1,0 +1,6 @@
+/* 53. tur — Premium altındaki yenileme bilgisi, ürün çizelgesi başlığı. Renk paleti değişmez. */
+.credits-plan .plan-foot { max-width: 34ch; margin: 14px auto 0; font-size: 12px; line-height: 17px; color: var(--p-yazi); opacity: 0.86; text-wrap: balance; }
+.credits-plan .plan-foot span { display: flex; justify-content: center; gap: 4px; margin-top: 2px; }
+.credits-plan .plan-foot a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* Yalnız ürün adı kalan başlık, satırlarla aynı hizada başlar */
+:root:root:root:root .pick-table.no-fit .pick-table-head { justify-content: start; text-align: start; }

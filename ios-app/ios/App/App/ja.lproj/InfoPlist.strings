@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "製品や肌を撮影してアドバイスを受けられるように、カメラを使用します。";
+"NSPhotoLibraryUsageDescription" = "製品や肌を確認するために、選んだ写真だけを開きます。";
+"NSMicrophoneUsageDescription" = "入力の代わりに声で質問できるように、マイクを使用します。";
+"NSSpeechRecognitionUsageDescription" = "声で質問できるように、音声を文字に変換します。";

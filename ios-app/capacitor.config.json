@@ -1,0 +1,8 @@
+{
+  "appId": "app.adorn.ios",
+  "appName": "Adorn",
+  "webDir": "www",
+  "backgroundColor": "#FFFFFF",
+  "ios": { "contentInset": "never", "preferredContentMode": "mobile" },
+  "plugins": { "LocalNotifications": { "presentationOptions": ["banner", "sound"] } }
+}
