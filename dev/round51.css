@@ -96,7 +96,7 @@
 .plan p { margin: 0; }
 .plan-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
 .plan-name strong { font-size: 16px; line-height: 22px; font-weight: 600; }
-.plan-name em { padding: 3px 10px; border-radius: 999px; background: var(--p-dolu); color: var(--p-dolu-yazi); font-size: 12px; line-height: 16px; font-style: normal; font-weight: 600; }
+.plan-name em { white-space: nowrap; padding: 3px 10px; border-radius: 999px; background: var(--p-dolu); color: var(--p-dolu-yazi); font-size: 12px; line-height: 16px; font-style: normal; font-weight: 600; }
 .plan .plan-price { display: flex; align-items: baseline; gap: 3px; margin-top: 14px; white-space: nowrap; }
 .plan-price b { font-size: 42px; line-height: 48px; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
 .plan-price span {
@@ -196,6 +196,9 @@
 :root:root:root:root[data-theme="dark"][data-plan="basic"] { --gold-a: #8b96a1; --gold-b: #c3ccd4; --gold-c: #f8fafc; --gold-d: #98a3ad; --gold-line: #c3ccd480; --gold-glow: #c3ccd429; }
 :root[data-plan="basic"] .adorn-beam::before { background: radial-gradient(ellipse at 50% 100%, rgb(214 224 233 / 0.6), rgb(158 170 182 / 0.24) 45%, transparent 72%); }
 :root[data-plan="basic"] .adorn-beam::after { background: conic-gradient(from var(--adorn-beam-a), transparent 0 62%, rgb(158 170 182 / 0.9) 74%, #fff 80%, rgb(214 224 233 / 0.95) 86%, transparent 96%); }
+/* Plus: logo "adorn+" olur; artı, yazının altın geçişini paylaşır */
+.plan[data-plan="plus"] .plan-mark::after,
+:root[data-gold="true"][data-plan="plus"] .wordmark::after { content: "+"; margin-inline-start: 0.04em; font-weight: 600; }
 @media (min-width: 860px) {
   :root:root:root:root:root:root .credits-sheet:has(.credits-plan) { width: min(1040px, calc(100% - 48px)); height: auto; max-height: calc(100dvh - 32px); padding: 14px 28px 30px; border-radius: 36px; }
   .plans { margin-inline: 0; padding-inline: 0; justify-content: center; overflow: visible; }
@@ -208,6 +211,8 @@
   .plan-price b { font-size: 36px; line-height: 42px; }
   .plan-price span { font-size: 24px; }
   .plan-mark { font-size: 18px; }
+  .plan-name { gap: 4px; }
+  .plan-name strong { font-size: 15px; }
   .plan-name em { padding-inline: 8px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
