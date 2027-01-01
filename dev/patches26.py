@@ -13,11 +13,13 @@ import os as _os
 
 _D = _os.path.dirname(_os.path.abspath(__file__))
 _img = _json.load(open(_os.path.join(_D, "catalog26-img.json"), encoding="utf-8"))
+# Önerilen ürünlerin uygulamayla gelen beyaz zeminli fotoğrafları (56. tur) önceliklidir
+_urun = {k: f"icons/urun/{v}.webp" for k, v in _json.load(open(_os.path.join(_D, "urun-foto.json"), encoding="utf-8")).items()}
 _cat = []
 for _line in open(_os.path.join(_D, "catalog26.txt"), encoding="utf-8"):
     if _line.strip() and not _line.startswith("#"):
         _b, _n, _k, _c = [x.strip() for x in _line.split("|")]
-        _u = _img.get(f"{_b}|{_n}", "")
+        _u = _urun.get(f"{_b}|{_n}") or _img.get(f"{_b}|{_n}", "")
         _cat.append([_b, _n, _k, _c, "" if _u == "-" else _u])  # "-": gözle denetlenip elenmiş fotoğraf
 _CAT_JS = _json.dumps(_cat, ensure_ascii=False, separators=(",", ":")).replace("`", "\\`").replace("${", "\\${")
 
