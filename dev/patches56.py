@@ -341,3 +341,13 @@ p("r56-marka", """                                            `To show product p
                                             `Brand names, logos and packaging belong to their owners and are shown only to identify the product. Adorn isn’t affiliated with these brands.`,
                                           ),
 """)
+
+# Önerilen ürünlerin beyaz zeminli ambalaj fotoğrafları (dev/urun-foto.json, icons/urun/): öneri
+# listesindeki adlar katalogdakinden farklı olabildiği için adıyla doğrudan eşlenir
+p("r56-urun-foto", """      for (let e of __pcatAll()) e.img && (__pcatKey[e.key] = e.img);
+""", """      for (let e of __pcatAll()) e.img && (__pcatKey[e.key] = e.img);
+      for (let [e, t] of """ + _json.dumps(list(_urun.items()), ensure_ascii=False, separators=(",", ":")) + """) {
+        let n = e.indexOf(`|`);
+        __pcatKey[__pimgNorm(e.slice(0, n)) + `|` + __pimgNorm(e.slice(n + 1))] = t;
+      }
+""")
