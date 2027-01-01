@@ -19,6 +19,7 @@
   var connect = ["'self'", 'https://api.anthropic.com', 'https://world.openbeautyfacts.org', 'https://images.openbeautyfacts.org'], script = ["'self'", "'unsafe-inline'"];
   var style = ["'self'", "'unsafe-inline'"], img = ["'self'", 'data:', 'blob:', 'https://images.openbeautyfacts.org'], frame = [], form = ["'self'"];
   if (api.baseUrl && origin(api.baseUrl)) connect.push(origin(api.baseUrl));
+  if (api.productImageUrl && origin(api.productImageUrl)) { connect.push(origin(api.productImageUrl)); img.push(origin(api.productImageUrl)); }
   if (auth.googleClientId) {
     script.push('https://accounts.google.com'); style.push('https://accounts.google.com');
     connect.push('https://accounts.google.com', 'https://www.googleapis.com');

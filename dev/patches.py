@@ -642,6 +642,7 @@ exec(open(__import__("os").path.join(__import__("os").path.dirname(__import__("o
 exec(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "patches54.py"), encoding="utf-8").read())
 exec(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "patches55.py"), encoding="utf-8").read())
 exec(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "patches56.py"), encoding="utf-8").read())
+exec(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "patches57.py"), encoding="utf-8").read())
 
 # ---------------------------------------------------------------- uygula
 out = src

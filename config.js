@@ -25,6 +25,10 @@ window.ADORN_CONFIG = {
     // Sunucudaki uç noktalar (baseUrl'e eklenir)
     chat: '/api/chat',
     capabilities: '/api/capabilities',
+    // Ürün fotoğrafı sunucusu (server/), ör. 'https://adorn-urun-foto.<hesap>.workers.dev'. Sohbet sunucusundan
+    // bağımsızdır, tek başına açılabilir. Boşken yalnızca gömülü fotoğraflar ve Open Beauty Facts kullanılır.
+    // Kurulum: docs/URUN-FOTOGRAFLARI.md
+    productImageUrl: '',
     deleteAccount: '/api/account', // DELETE: hesabı ve sunucudaki tüm verileri siler
     // Sunucusuz demo modunda kullanılan Claude modeli
     model: 'claude-opus-5-5'

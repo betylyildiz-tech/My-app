@@ -1,0 +1,20 @@
+# Cloudflare Workers ayarı. Kurulum adımları: docs/URUN-FOTOGRAFLARI.md
+name = "adorn-urun-foto"
+main = "index.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://betylyildiz-tech.github.io,capacitor://localhost"
+# Günde en çok bu kadar YENİ ürün aranır. 30: Channel3'ün ayda 1.000 ücretsiz aramasını aşmaz.
+GUNLUK_ARAMA = "30"
+ULKE = "US"
+
+# "wrangler kv namespace create URUN" komutunun verdiği kimlik
+[[kv_namespaces]]
+binding = "URUN"
+id = "BURAYA_KV_KIMLIGI"
+
+[[ratelimits]]
+name = "HIZ"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
